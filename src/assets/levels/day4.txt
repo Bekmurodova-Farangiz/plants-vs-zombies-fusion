@@ -1,0 +1,8 @@
+# Day 4 - the original three waves of the game plus a fourth, harder one. 4 waves.
+name   = Classic Defense
+theme  = DAY
+coins  = 30
+wave   = 6  | 4.5 | NORMAL:0.85, FAST:0.15
+wave   = 10 | 3.0 | NORMAL:0.40, FAST:0.25, FAT:0.20, PARASITE:0.10, SUMMONER:0.05
+wave   = 14 | 2.2 | NORMAL:0.25, FAST:0.20, FAT:0.20, TANK:0.15, PARASITE:0.10, SUMMONER:0.10
+wave   = 16 | 2.0 | NORMAL:0.20, FAST:0.20, FAT:0.15, TANK:0.20, PARASITE:0.10, SUMMONER:0.10, JUMPER:0.05

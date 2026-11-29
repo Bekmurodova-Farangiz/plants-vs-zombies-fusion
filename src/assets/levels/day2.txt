@@ -1,0 +1,7 @@
+# Day 2 - fast zombies appear. 3 waves.
+name   = Running Dead
+theme  = DAY
+coins  = 20
+wave   = 6  | 4.5 | NORMAL:0.80, FAST:0.20
+wave   = 8  | 3.8 | NORMAL:0.55, FAST:0.30, FAT:0.15
+wave   = 10 | 3.2 | NORMAL:0.40, FAST:0.35, FAT:0.25

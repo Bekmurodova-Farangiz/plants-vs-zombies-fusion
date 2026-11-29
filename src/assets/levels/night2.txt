@@ -1,0 +1,11 @@
+# Night 2 - parasites infect your plants. 4 waves.
+name   = Infection
+theme  = NIGHT
+coins  = 30
+graves = 5
+graveColumns = 3-8
+graveChance  = 0.25, 0.35
+wave   = 6  | 4.5 | NORMAL:0.70, PARASITE:0.30
+wave   = 9  | 3.6 | NORMAL:0.45, FAST:0.20, PARASITE:0.35
+wave   = 12 | 3.0 | NORMAL:0.30, FAST:0.20, FAT:0.15, PARASITE:0.35
+wave   = 14 | 2.6 | NORMAL:0.25, FAST:0.20, FAT:0.15, TANK:0.10, PARASITE:0.30

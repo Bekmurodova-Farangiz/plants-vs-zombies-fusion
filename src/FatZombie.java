@@ -18,4 +18,9 @@ public class FatZombie extends Zombie {
     public void specialAbility(GameBoard board) {
         // Fat zombies express their role through durability rather than an active ability.
     }
+
+    @Override
+    public int getScoreValue() {
+        return 30;
+    }
 }

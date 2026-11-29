@@ -1,11 +1,13 @@
 import javafx.application.Application;
 import javafx.animation.AnimationTimer;
+import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -15,6 +17,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
 
 public class GameApp extends Application {
 
@@ -25,10 +31,20 @@ public class GameApp extends Application {
     private static final double BOARD_OFFSET_X = 40;
     private static final double BOARD_OFFSET_Y = -15;
     private static final double WAVE_BOX_X = 1200;
-    private static final double WAVE_BOX_Y = 640;
+    private static final double WAVE_BOX_Y = 585;
     private static final double WIN_OVERLAY_X = 600;
     private static final double WIN_OVERLAY_Y = 220;
     private static final double LAYOUT_SPACING = 10;
+    private static final long AUTOSAVE_INTERVAL_MILLIS = 5_000;
+
+    // Long-lived services, created once in start() and closed in stop().
+    private GameProgress progress;
+    private SaveManager saveManager;
+    private AutoSaver autoSaver;
+    private SoundManager soundManager;
+    private Shop shop;
+    private LevelCatalog catalog;
+    private final GameBoard[] boardRef = {null};
 
     @Override
     public void start(Stage stage) {
@@ -38,14 +54,27 @@ public class GameApp extends Application {
         final double DESIGN_WIDTH = 1600;
         final double DESIGN_HEIGHT = 900;
 
+        // ---- Package A/B/D/E services: save file, autosave thread, sound, shop, levels ----
+        saveManager = new SaveManager(SaveManager.defaultSaveFile());
+        progress = saveManager.load();
+        soundManager = new SoundManager();
+        soundManager.setVolume(progress.getVolume());
+        soundManager.setMuted(progress.isMuted());
+        shop = new Shop();
+        catalog = LevelCatalog.loadDefault();
+
         // Pages
         MenuPage menu = new MenuPage();
         SettingsPage settingsPage = new SettingsPage();
-        // We keep the current GameBoard inside an array so inner lambdas can modify it.
+        LevelSelectPage levelSelectPage = new LevelSelectPage(catalog, progress);
+        ShopPage shopPage = new ShopPage(shop, progress);
+        AlmanacPage almanacPage = new AlmanacPage();
+        SeedSelectPage seedSelectPage = new SeedSelectPage();
+        // We keep the current level / difficulty / score tracker inside arrays so inner lambdas can modify them.
         // This is a common trick in Java when lambdas need a mutable reference.
-        final GameBoard[] boardRef = {null};
-        final LevelType[] activeLevelTypeRef = {LevelType.DAY};
-        final Difficulty[] activeDifficultyRef = {Difficulty.MEDIUM};
+        final Level[] activeLevelRef = {null};
+        final Difficulty[] activeDifficultyRef = {progress.getDifficulty()};
+        final ScoreTracker[] scoreRef = {null};
         final Level menuLevel = Levels.create(LevelType.DAY);
         final LevelVisualTheme menuTheme = menuLevel.getVisualTheme();
         final String menuBackgroundPath = menuLevel.getBackgroundPath();
@@ -69,8 +98,12 @@ public class GameApp extends Application {
         contentLayer.setPrefSize(DESIGN_WIDTH, DESIGN_HEIGHT);
         StackPane.setAlignment(contentLayer, Pos.TOP_LEFT);
 
+        // Small "Progress saved" message in the bottom-right corner (updated by the autosave thread).
+        Label saveStatusLabel = createSaveStatusLabel();
+        StackPane.setAlignment(saveStatusLabel, Pos.BOTTOM_RIGHT);
+
         // Put background first, then changing content on top
-        gameSurface.getChildren().addAll(globalBg, contentLayer);
+        gameSurface.getChildren().addAll(globalBg, contentLayer, saveStatusLabel);
 
         // Group lets us scale the whole game world together
         Group gameGroup = new Group(gameSurface);
@@ -83,18 +116,65 @@ public class GameApp extends Application {
         // Show menu first
         contentLayer.getChildren().setAll(menu);
 
-        menu.getDayModeButton().setOnAction(e -> {
-            activeLevelTypeRef[0] = LevelType.DAY;
+        // Background thread that saves the progress file every few seconds (only if something changed).
+        autoSaver = new AutoSaver(progress, saveManager, AUTOSAVE_INTERVAL_MILLIS,
+                message -> showSaveStatus(saveStatusLabel, message));
+        autoSaver.start();
+
+        // Runs after every new match is created: wires the win handling for the campaign.
+        Consumer<Level> startLevel = level -> {
+            activeLevelRef[0] = level;
             activeDifficultyRef[0] = settingsPage.getSelectedDifficulty();
-            launchGame(activeLevelTypeRef[0], activeDifficultyRef[0], boardRef,
-                    globalBg, contentLayer, hud, DESIGN_WIDTH, DESIGN_HEIGHT);
+            scoreRef[0] = launchGame(level, activeDifficultyRef[0], globalBg, contentLayer, hud,
+                    DESIGN_WIDTH, DESIGN_HEIGHT);
+        };
+
+        // Day / Night now open the campaign screen of that track.
+        menu.getDayModeButton().setOnAction(e -> {
+            levelSelectPage.showTrack(LevelType.DAY);
+            showScreen(contentLayer, globalBg, menuBackgroundPath, levelSelectPage);
         });
 
         menu.getNightModeButton().setOnAction(e -> {
-            activeLevelTypeRef[0] = LevelType.NIGHT;
-            activeDifficultyRef[0] = settingsPage.getSelectedDifficulty();
-            launchGame(activeLevelTypeRef[0], activeDifficultyRef[0], boardRef,
-                    globalBg, contentLayer, hud, DESIGN_WIDTH, DESIGN_HEIGHT);
+            levelSelectPage.showTrack(LevelType.NIGHT);
+            showScreen(contentLayer, globalBg, Levels.create(LevelType.NIGHT).getBackgroundPath(), levelSelectPage);
+        });
+
+        // Choosing a level first opens the "Choose your plants" screen.
+        Consumer<Level> openSeedSelect = level -> {
+            activeLevelRef[0] = level;
+            seedSelectPage.show(level, progress.getLastLoadout(), shop.createModifiers(progress));
+            showScreen(contentLayer, globalBg, level.getBackgroundPath(), seedSelectPage);
+        };
+        levelSelectPage.setOnLevelChosen(openSeedSelect);
+
+        seedSelectPage.setOnStart(loadout -> {
+            progress.setLastLoadout(loadout); // remembered (and saved) for next time
+            soundManager.play(SoundEffect.CLICK);
+            startLevel.accept(activeLevelRef[0]);
+        });
+        seedSelectPage.getBackButton().setOnAction(e -> {
+            levelSelectPage.refresh();
+            showScreen(contentLayer, globalBg, activeLevelRef[0].getBackgroundPath(), levelSelectPage);
+        });
+        levelSelectPage.getBackButton().setOnAction(e -> {
+            showScreen(contentLayer, globalBg, menuBackgroundPath, menu);
+        });
+
+        menu.getShopButton().setOnAction(e -> {
+            shopPage.refresh();
+            showScreen(contentLayer, globalBg, menuBackgroundPath, shopPage);
+        });
+        shopPage.setOnPurchase(() -> soundManager.play(SoundEffect.COIN));
+        shopPage.getBackButton().setOnAction(e -> {
+            showScreen(contentLayer, globalBg, menuBackgroundPath, menu);
+        });
+
+        menu.getAlmanacButton().setOnAction(e -> {
+            showScreen(contentLayer, globalBg, menuBackgroundPath, almanacPage);
+        });
+        almanacPage.getBackButton().setOnAction(e -> {
+            showScreen(contentLayer, globalBg, menuBackgroundPath, menu);
         });
 
         menu.getSettingsButton().setOnAction(e -> {
@@ -105,9 +185,37 @@ public class GameApp extends Application {
             showScreen(contentLayer, globalBg, menuBackgroundPath, menu);
         });
 
+        // Settings are loaded from the save file and written back when they change.
+        settingsPage.setSelectedDifficulty(progress.getDifficulty());
+        settingsPage.setVolume(progress.getVolume());
+        settingsPage.setMuted(progress.isMuted());
+        settingsPage.getMuteCheckBox().selectedProperty().addListener((obs, oldValue, muted) -> {
+            progress.setMuted(muted);
+            soundManager.setMuted(muted);
+        });
+        settingsPage.getDifficultySelector().valueProperty().addListener((obs, oldValue, newValue) -> {
+            progress.setDifficulty(newValue);
+        });
+        settingsPage.getVolumeSlider().valueProperty().addListener((obs, oldValue, newValue) -> {
+            progress.setVolume(settingsPage.getVolume());
+            soundManager.setVolume(settingsPage.getVolume());
+        });
+        settingsPage.getVolumeSlider().setOnMouseReleased(e -> soundManager.play(SoundEffect.CLICK));
+
         hud.getRestartButton().setOnAction(e -> {
-            launchGame(activeLevelTypeRef[0], activeDifficultyRef[0], boardRef,
-                    globalBg, contentLayer, hud, DESIGN_WIDTH, DESIGN_HEIGHT);
+            if (activeLevelRef[0] != null) {
+                startLevel.accept(activeLevelRef[0]);
+            }
+        });
+
+        hud.getNextLevelButton().setOnAction(e -> {
+            if (activeLevelRef[0] != null) {
+                catalog.getNextLevel(activeLevelRef[0]).ifPresent(next -> {
+                    disposeCurrentBoard(boardRef);
+                    hud.resetForMenu();
+                    openSeedSelect.accept(next);
+                });
+            }
         });
 
         // Quit button closes app
@@ -121,6 +229,9 @@ public class GameApp extends Application {
             public void handle(long now) {
                 if (boardRef[0] != null) {
                     hud.update(boardRef[0]);
+                    if (scoreRef[0] != null && boardRef[0].getGameState() != GameState.WON) {
+                        hud.showScore(scoreRef[0].getScore());
+                    }
                 }
             }
         };
@@ -188,6 +299,21 @@ public class GameApp extends Application {
     }
 
     /**
+     * Called by JavaFX when the window closes: stop the match, stop the autosave
+     * thread (it saves one last time) and stop the sound thread.
+     */
+    @Override
+    public void stop() {
+        disposeCurrentBoard(boardRef);
+        if (autoSaver != null) {
+            autoSaver.stop();
+        }
+        if (soundManager != null) {
+            soundManager.shutdown();
+        }
+    }
+
+    /**
      * Builds the visible gameplay layout:
      * top bar + battlefield pane + overlays
      */
@@ -244,10 +370,14 @@ public class GameApp extends Application {
         return layout;
     }
 
-    private void launchGame(
-            LevelType levelType,
+    /**
+     * Starts a level and returns the ScoreTracker of the new match.
+     * Observer pattern: the board gets three listeners (score, sound, campaign result);
+     * the board itself does not know any of these classes.
+     */
+    private ScoreTracker launchGame(
+            Level level,
             Difficulty difficulty,
-            GameBoard[] boardRef,
             ImageView globalBg,
             Pane contentLayer,
             GameHud hud,
@@ -257,23 +387,64 @@ public class GameApp extends Application {
         // Stop the previous match before starting a new one (Restart).
         disposeCurrentBoard(boardRef);
 
-        Level level = Levels.create(levelType);
         LevelVisualTheme visualTheme = level.getVisualTheme();
-        GameBoard board = createGameBoard(level, difficulty);
+        MatchModifiers modifiers = shop.createModifiers(progress);
+        GameBoard board = createGameBoard(level, difficulty, modifiers);
         boardRef[0] = board;
+
+        // Only the plants chosen on the seed screen can be used in this match.
+        List<PlantType> loadout = progress.getLastLoadout().isEmpty()
+                ? List.of(PlantType.values())
+                : progress.getLastLoadout();
+        board.setAllowedPlants(loadout);
+
+        ScoreTracker scoreTracker = new ScoreTracker();
+        board.addGameEventListener(scoreTracker);
+        board.addGameEventListener(soundManager);
+        // Anonymous class: an object of an unnamed class that implements the interface on the spot.
+        // (A lambda is not possible here: GameEventListener has several methods.)
+        board.addGameEventListener(new GameEventListener() {
+            @Override
+            public void onGameWon() {
+                handleLevelWon(level, board, scoreTracker, hud);
+            }
+        });
 
         configureBackground(globalBg, visualTheme.getBackgroundPath(), designWidth, designHeight);
         hud.applyLevelTheme(visualTheme);
+        hud.setWaveCount(board.getTotalWaves());
+        hud.showLevelName(level.getDisplayName());
+        hud.setNextLevelAvailable(false);
         hud.showResources(board.getSunPoints(), board.getWaterPoints());
         hud.resetGameplayUi();
+        hud.setLoadout(loadout);
         hud.resetPlantSelection(board);
         hud.setupPlantButtons(boardRef);
+        hud.refreshPlantCosts(board);
 
         VBox gameLayout = buildGameLayout(board, hud, designWidth, designHeight);
         contentLayer.getChildren().setAll(gameLayout);
+        return scoreTracker;
     }
 
-    private void disposeCurrentBoard(GameBoard[] boardRef) {
+    /** Campaign rewards: coins, best score, unlock the next level. The AutoSaver writes it to disk. */
+    private void handleLevelWon(Level level, GameBoard board, ScoreTracker scoreTracker, GameHud hud) {
+        int coins = level.getCoinReward();
+        int finalScore = scoreTracker.getFinalScore(board.getSunPoints());
+
+        progress.addCoins(coins);
+        boolean newRecord = progress.submitScore(level.getId(), finalScore);
+
+        Optional<Level> nextLevel = catalog.getNextLevel(level);
+        nextLevel.ifPresent(next -> progress.unlockUpTo(next.getType(), next.getNumber()));
+
+        hud.setNextLevelAvailable(nextLevel.isPresent());
+        hud.showScore(finalScore);
+        hud.showWinSummary("+" + coins + " coins     Score: " + finalScore
+                + (newRecord ? "     NEW RECORD!" : "     Best: " + progress.getBestScore(level.getId())));
+    }
+
+    private static void disposeCurrentBoard(GameBoard[] boardRef) {
         if (boardRef[0] != null) {
             boardRef[0].dispose();
             boardRef[0] = null;
@@ -373,21 +544,49 @@ public class GameApp extends Application {
     // Dependency Inversion: GameApp (the client) decides which helper objects
     // the match uses and injects them into GameBoard through its constructor.
     // To change a helper (e.g. a short demo wave list), only this method changes.
-    private static GameBoard createGameBoard(Level level, Difficulty difficulty) {
+    private static GameBoard createGameBoard(Level level, Difficulty difficulty, MatchModifiers modifiers) {
         Difficulty chosenDifficulty = difficulty != null ? difficulty : Difficulty.MEDIUM;
         DifficultySettings settings = chosenDifficulty.getSettings();
 
         ResourceManager resources = new ResourceManager(
-                settings.getStartingSun(),
+                settings.getStartingSun() + modifiers.getBonusStartingSun(),
                 settings.getStartingWater()
         );
+        for (PlantType type : PlantType.values()) {
+            resources.setSunDiscount(type, modifiers.getSunDiscount(type));
+        }
+        // The waves now come from the level file instead of one fixed list.
         WaveManager waveManager = new WaveManager(
-                WaveManager.createDefaultWaves(),
+                level.getWaves(),
                 settings.getSpawnIntervalMultiplier()
         );
         MatchTimers timers = new MatchTimers();
-        CageAbility cage = new CageAbility();
+        CageAbility cage = new CageAbility(modifiers.getCageTrapSeconds());
 
-        return new GameBoard(level, chosenDifficulty, resources, waveManager, timers, cage);
+        return new GameBoard(level, chosenDifficulty, resources, waveManager, timers, cage, modifiers);
+    }
+
+    private static Label createSaveStatusLabel() {
+        Label label = new Label("");
+        label.setStyle(
+                "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;" +
+                "-fx-background-color: rgba(0,0,0,0.6); -fx-background-radius: 10; -fx-padding: 6 14 6 14;"
+        );
+        label.setTranslateX(-20);
+        label.setTranslateY(-16);
+        label.setOpacity(0);
+        label.setMouseTransparent(true);
+        return label;
+    }
+
+    /** Runs on the JavaFX thread (the AutoSaver uses Platform.runLater to get here). */
+    private static void showSaveStatus(Label label, String message) {
+        label.setText(message);
+        FadeTransition fade = new FadeTransition(Duration.seconds(2.5), label);
+        fade.setFromValue(1.0);
+        fade.setToValue(0.0);
+        fade.setDelay(Duration.seconds(1.0));
+        label.setOpacity(1.0);
+        fade.playFromStart();
     }
 }

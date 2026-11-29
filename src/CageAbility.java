@@ -7,11 +7,28 @@ public final class CageAbility {
 
     public static final int SUN_COST = 50;
     public static final int WATER_COST = 50;
-    private static final double TRAP_DURATION_SECONDS = 10.0;
+    private static final double DEFAULT_TRAP_SECONDS = 10.0;
     private static final long COOLDOWN_MILLIS = 8_000L;
 
+    private final double trapSeconds;
     private boolean active;
     private long cooldownEndMillis;
+
+    public CageAbility() {
+        this(DEFAULT_TRAP_SECONDS);
+    }
+
+    /** The trap time can be longer when the player owns the "Strong Cage" upgrade. */
+    public CageAbility(double trapSeconds) {
+        if (trapSeconds <= 0) {
+            throw new IllegalArgumentException("Trap time must be positive.");
+        }
+        this.trapSeconds = trapSeconds;
+    }
+
+    public double getTrapSeconds() {
+        return trapSeconds;
+    }
 
     public boolean isActive() {
         return active;
@@ -35,7 +52,7 @@ public final class CageAbility {
 
     /** Traps the zombie, disarms the cage and starts its cooldown. */
     public void trap(Zombie zombie) {
-        zombie.trapForSeconds(TRAP_DURATION_SECONDS);
+        zombie.trapForSeconds(trapSeconds);
         active = false;
         cooldownEndMillis = System.currentTimeMillis() + COOLDOWN_MILLIS;
     }

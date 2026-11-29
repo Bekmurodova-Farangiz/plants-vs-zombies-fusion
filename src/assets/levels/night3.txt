@@ -1,0 +1,11 @@
+# Night 3 - the old night level of the game with one more wave. 4 waves.
+name   = Graveyard Shift
+theme  = NIGHT
+coins  = 35
+graves = 6
+graveColumns = 3-8
+graveChance  = 0.25, 0.40
+wave   = 6  | 4.5 | NORMAL:0.85, FAST:0.15
+wave   = 10 | 3.0 | NORMAL:0.40, FAST:0.25, FAT:0.20, PARASITE:0.10, SUMMONER:0.05
+wave   = 14 | 2.2 | NORMAL:0.25, FAST:0.20, FAT:0.20, TANK:0.15, PARASITE:0.10, SUMMONER:0.10
+wave   = 16 | 2.0 | NORMAL:0.20, FAST:0.15, FAT:0.15, TANK:0.20, HEALER:0.10, PARASITE:0.10, SUMMONER:0.10

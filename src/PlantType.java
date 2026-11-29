@@ -1,11 +1,18 @@
 import java.util.Optional;
 
 public enum PlantType {
-    PEA_SHOOTER("PeaShooter", "Pea Shooter", 50, 20, 1.5, "/assets/peashooter.png"),
-    WALL_PLANT("WallPlant", "Wall Plant", 50, 40, 3.0, "/assets/wallplant.png"),
-    SUNFLOWER("Sunflower", "Sunflower", 50, 10, 2.5, "/assets/sunflower.png"),
-    WATER_PLANT("WaterPlant", "Water Plant", 50, 0, 2.5, "/assets/waterplant1.png"),
-    BOMB_PLANT("BombPlant", "Bomb Plant", 100, 0, 5.0, "/assets/bombplant.png");
+    PEA_SHOOTER("PeaShooter", "Pea Shooter", 50, 20, 1.5, "/assets/peashooter.png",
+            "Shoots a pea at the first zombie in its lane. Fuse a second Pea Shooter on it to fire two peas."),
+    WALL_PLANT("WallPlant", "Wall Plant", 50, 40, 3.0, "/assets/wallplant.png",
+            "A tough wall with lots of health. It does not attack, it just holds zombies back."),
+    SUNFLOWER("Sunflower", "Sunflower", 50, 10, 2.5, "/assets/sunflower.png",
+            "Makes 25 sun every 10 seconds. Fuse a second Sunflower on it to double the sun."),
+    WATER_PLANT("WaterPlant", "Water Plant", 50, 0, 2.5, "/assets/waterplant1.png",
+            "Drops water every 10 seconds. Click the drop to collect it."),
+    BOMB_PLANT("BombPlant", "Bomb Plant", 100, 0, 5.0, "/assets/bombplant.png",
+            "Explodes after a short fuse and hurts every zombie around it."),
+    ICE_PLANT("IcePlant", "Ice Plant", 75, 25, 3.0, "/assets/iceplant.png",
+            "Shoots ice peas. A frozen zombie walks at half speed for a few seconds.");
 
     private final String identifier;
     private final String displayName;
@@ -13,14 +20,17 @@ public enum PlantType {
     private final int waterCost;
     private final double cooldown;
     private final String imagePath;
+    private final String description;
 
-    PlantType(String identifier, String displayName, int sunCost, int waterCost, double cooldown, String imagePath) {
+    PlantType(String identifier, String displayName, int sunCost, int waterCost, double cooldown,
+              String imagePath, String description) {
         this.identifier = identifier;
         this.displayName = displayName;
         this.sunCost = sunCost;
         this.waterCost = waterCost;
         this.cooldown = cooldown;
         this.imagePath = imagePath;
+        this.description = description;
     }
 
     public String getIdentifier() {
@@ -45,6 +55,11 @@ public enum PlantType {
 
     public String getImagePath() {
         return imagePath;
+    }
+
+    /** Text shown in the Almanac. */
+    public String getDescription() {
+        return description;
     }
 
     public static PlantType fromIdentifier(String identifier) {

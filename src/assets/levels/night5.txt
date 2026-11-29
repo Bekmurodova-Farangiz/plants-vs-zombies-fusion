@@ -1,0 +1,12 @@
+# Night 5 - the final level. Everything, 5 waves, many graves.
+name   = Endless Night
+theme  = NIGHT
+coins  = 60
+graves = 8
+graveColumns = 3-8
+graveChance  = 0.30, 0.50
+wave   = 10 | 3.8 | NORMAL:0.50, FAST:0.20, JUMPER:0.15, PARASITE:0.15
+wave   = 12 | 3.3 | NORMAL:0.35, FAST:0.15, FAT:0.15, JUMPER:0.15, PARASITE:0.20
+wave   = 14 | 3.0 | NORMAL:0.25, FAT:0.15, TANK:0.15, HEALER:0.15, PARASITE:0.15, JUMPER:0.15
+wave   = 16 | 2.4 | NORMAL:0.15, FAST:0.15, TANK:0.20, HEALER:0.15, SUMMONER:0.15, PARASITE:0.10, JUMPER:0.10
+wave   = 20 | 2.0 | NORMAL:0.10, FAST:0.15, FAT:0.10, TANK:0.20, HEALER:0.15, SUMMONER:0.15, PARASITE:0.05, JUMPER:0.10

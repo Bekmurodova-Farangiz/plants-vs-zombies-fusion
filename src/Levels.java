@@ -75,6 +75,16 @@ public final class Levels {
     private Levels() {
     }
 
+    /** The look (background, colours) of a level type. Used by LevelLoader. */
+    public static LevelVisualTheme themeFor(LevelType levelType) {
+        return levelType == LevelType.NIGHT ? NIGHT_THEME : DAY_THEME;
+    }
+
+    /** Grave pictures available for a level type (only nights have graves). */
+    public static List<String> graveImagesFor(LevelType levelType) {
+        return levelType == LevelType.NIGHT ? NIGHT_GRAVE_IMAGES : Collections.emptyList();
+    }
+
     public static Level create(LevelType levelType) {
         switch (levelType) {
             case NIGHT:

@@ -16,4 +16,9 @@ public class FastZombie extends Zombie {
     public void specialAbility(GameBoard board) {
         // Fast zombies rely on their higher speed rather than an active ability.
     }
+
+    @Override
+    public int getScoreValue() {
+        return 15;
+    }
 }

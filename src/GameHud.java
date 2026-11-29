@@ -11,6 +11,10 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * The in-game HUD (heads-up display): resource counters, plant cards, wave progress,
@@ -20,11 +24,17 @@ import javafx.scene.paint.Color;
  * with the GameBoard. GameApp keeps the application lifecycle (window, screens, matches).
  * Composition: GameApp HAS a GameHud instead of passing ~30 widgets around as parameters.
  * Information hiding: all widgets are private; GameApp only gets what it needs.
+ *
+ * Open/Closed: the plant cards are built by looping over PlantType.values(),
+ * so a new plant type gets its card automatically (no new field, no new line here).
  */
 public final class GameHud {
 
     private static final String CAGE_CARD_ID = "CageAbility";
     private static final String CAGE_IMAGE_PATH = "/assets/cage.png";
+    private static final String SHOVEL_CARD_ID = "Shovel";
+    private static final String SHOVEL_IMAGE_PATH = "/assets/shovel.png";
+    private static final double FLAG_BAR_WIDTH = 170;
 
     private final ImageView sunStorageIcon;
     private final Label sunLabel;
@@ -33,25 +43,27 @@ public final class GameHud {
     private final Label waterLabel;
     private final HBox waterBox;
     private final ProgressBar waveProgressBar;
-    private final Label flag1;
-    private final Label flag2;
-    private final Label flag3;
+    private final List<Label> flags = new ArrayList<>();
+    private final HBox flagBar;
+    private final Label levelNameLabel;
+    private final Label scoreLabel;
     private final Button restartButton;
     private final Button gameOverMenuButton;
     private final VBox gameOverOverlay;
     private final Label winLabel;
+    private final Label winSummaryLabel;
+    private final Button nextLevelButton;
+    private boolean nextLevelAvailable;
     private final Button winRestartButton;
     private final Button winMenuButton;
     private final VBox winOverlay;
     private final Button pauseButton;
     private final Button resumeButton;
     private final Button mainMenuButton;
-    private final PlantCard peaShooterCard;
-    private final PlantCard wallPlantCard;
-    private final PlantCard sunflowerCard;
-    private final PlantCard waterPlantCard;
-    private final PlantCard bombPlantCard;
+    // One card per PlantType. EnumMap keeps them in the enum's order.
+    private final Map<PlantType, PlantCard> plantCards = new EnumMap<>(PlantType.class);
     private final PlantCard cageCard;
+    private final PlantCard shovelCard;
     private final VBox waveBox;
     private final HBox plantPanel;
     private final HBox topBar;
@@ -88,17 +100,16 @@ public final class GameHud {
         waveProgressBar.setPrefWidth(180);
         waveProgressBar.setStyle(menuTheme.getWaveProgressBarStyle());
 
-        flag1 = new Label("⚑");
-        flag2 = new Label("⚑");
-        flag3 = new Label("⚑");
-
-        flag1.setStyle(menuTheme.getInactiveFlagStyle());
-        flag2.setStyle(menuTheme.getInactiveFlagStyle());
-        flag3.setStyle(menuTheme.getInactiveFlagStyle());
-
-        HBox flagBar = new HBox(flag1, flag2, flag3);
-        flagBar.setSpacing(55);
+        // One flag per wave. Levels have different wave counts, so setWaveCount() rebuilds them.
+        flagBar = new HBox();
         flagBar.setAlignment(Pos.CENTER_LEFT);
+        setWaveCount(3);
+
+        levelNameLabel = new Label("");
+        levelNameLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white;");
+
+        scoreLabel = new Label("Score: 0");
+        scoreLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #ffe680;");
 
         ImageView gameOverImage = new ImageView(ImageAssets.load("/assets/Gameover.png"));
         gameOverImage.setFitWidth(620);
@@ -138,6 +149,20 @@ public final class GameHud {
         winLabel.setStyle("-fx-font-size: 42px; -fx-text-fill: gold; -fx-font-weight: bold;");
         winLabel.setVisible(false);
 
+        winSummaryLabel = new Label("");
+        winSummaryLabel.setStyle(
+                "-fx-font-size: 22px; -fx-text-fill: white; -fx-font-weight: bold;" +
+                "-fx-background-color: rgba(0,0,0,0.55); -fx-background-radius: 14; -fx-padding: 10 22 10 22;"
+        );
+
+        nextLevelButton = new Button("Next Level");
+        nextLevelButton.setStyle(
+                "-fx-font-size: 22px; -fx-font-weight: bold; -fx-background-color: #7bd65a;" +
+                "-fx-text-fill: #10300a; -fx-background-radius: 16; -fx-padding: 10 30 10 30;"
+        );
+        nextLevelButton.setFocusTraversable(false);
+        nextLevelButton.setVisible(false);
+
         winRestartButton = new Button("Restart");
         winRestartButton.setStyle("-fx-font-size: 18px;");
         winRestartButton.setVisible(false);
@@ -145,7 +170,7 @@ public final class GameHud {
         winMenuButton = createIconButton("/assets/menu_icon.png", 55);
         winMenuButton.setVisible(false);
 
-        winOverlay = new VBox(winLabel, winRestartButton, winMenuButton);
+        winOverlay = new VBox(winLabel, winSummaryLabel, nextLevelButton, winRestartButton, winMenuButton);
         winOverlay.setSpacing(18);
         winOverlay.setAlignment(Pos.CENTER);
         winOverlay.setVisible(false);
@@ -163,11 +188,10 @@ public final class GameHud {
         restartButton.setFocusTraversable(false);
         gameOverMenuButton.setFocusTraversable(false);
 
-        peaShooterCard = createPlantCard(PlantType.PEA_SHOOTER);
-        wallPlantCard = createPlantCard(PlantType.WALL_PLANT);
-        sunflowerCard = createPlantCard(PlantType.SUNFLOWER);
-        waterPlantCard = createPlantCard(PlantType.WATER_PLANT);
-        bombPlantCard = createPlantCard(PlantType.BOMB_PLANT);
+        for (PlantType type : PlantType.values()) {
+            plantCards.put(type, createPlantCard(type));
+        }
+        shovelCard = new PlantCard(SHOVEL_CARD_ID, SHOVEL_IMAGE_PATH, "Shovel");
         cageCard = new PlantCard(
                 CAGE_CARD_ID,
                 CAGE_IMAGE_PATH,
@@ -176,10 +200,10 @@ public final class GameHud {
         );
 
         // Default selected style
-        peaShooterCard.setSelected(true);
+        plantCards.get(PlantType.PEA_SHOOTER).setSelected(true);
 
         // Top bar shown during gameplay
-        waveBox = new VBox(waveProgressBar, flagBar);
+        waveBox = new VBox(levelNameLabel, waveProgressBar, flagBar, scoreLabel);
         waveBox.setSpacing(4);
         waveBox.setStyle(menuTheme.getWaveBoxStyle());
         waveBox.setPrefWidth(240);
@@ -191,16 +215,11 @@ public final class GameHud {
         pauseResumeSlot.setPrefWidth(50);
         pauseResumeSlot.setPrefHeight(50);
         
-        plantPanel = new HBox(
-        peaShooterCard,
-        wallPlantCard,
-        sunflowerCard,
-        waterPlantCard,
-        bombPlantCard,
-        cageCard
-        );
+        plantPanel = new HBox();
+        plantPanel.getChildren().addAll(plantCards.values());
+        plantPanel.getChildren().addAll(cageCard, shovelCard);
 
-        plantPanel.setSpacing(10);
+        plantPanel.setSpacing(4);
         plantPanel.setAlignment(Pos.CENTER_LEFT);
 
         plantPanel.setStyle(menuTheme.getPlantPanelStyle());
@@ -214,7 +233,7 @@ public final class GameHud {
                 mainMenuButton
         );
         topBar.setAlignment(Pos.CENTER_LEFT);
-        topBar.setSpacing(20);
+        topBar.setSpacing(12);
         topBar.setPadding(new Insets(10, 0, 0, 20));
 
     }
@@ -265,6 +284,23 @@ public final class GameHud {
         return winMenuButton;
     }
 
+    public Button getNextLevelButton() {
+        return nextLevelButton;
+    }
+
+    /**
+     * Shows only the plants chosen on the seed screen (in the chosen order),
+     * followed by the two tools (cage and shovel) that are always there.
+     */
+    public void setLoadout(List<PlantType> loadout) {
+        plantPanel.getChildren().clear();
+
+        for (PlantType type : loadout) {
+            plantPanel.getChildren().add(plantCards.get(type));
+        }
+        plantPanel.getChildren().addAll(cageCard, shovelCard);
+    }
+
     // ---------- keeping the HUD in sync with the game ----------
 
     /** Called every frame: copies the board's current state into the HUD. */
@@ -278,11 +314,9 @@ public final class GameHud {
 
         updateFlagStyles(activeTheme, currentWave);
         showResources(board.getSunPoints(), board.getWaterPoints());
-        peaShooterCard.setOnCooldown(board.getRemainingCooldownMillis(PlantType.PEA_SHOOTER) > 0);
-        wallPlantCard.setOnCooldown(board.getRemainingCooldownMillis(PlantType.WALL_PLANT) > 0);
-        sunflowerCard.setOnCooldown(board.getRemainingCooldownMillis(PlantType.SUNFLOWER) > 0);
-        waterPlantCard.setOnCooldown(board.getRemainingCooldownMillis(PlantType.WATER_PLANT) > 0);
-        bombPlantCard.setOnCooldown(board.getRemainingCooldownMillis(PlantType.BOMB_PLANT) > 0);
+        for (Map.Entry<PlantType, PlantCard> entry : plantCards.entrySet()) {
+            entry.getValue().setOnCooldown(board.getRemainingCooldownMillis(entry.getKey()) > 0);
+        }
         cageCard.setOnCooldown(board.getRemainingCageCooldownMillis() > 0);
         syncSelectionState(board);
         waveProgressBar.setProgress(board.getWaveProgress());
@@ -292,12 +326,52 @@ public final class GameHud {
 
         winOverlay.setVisible(isWon);
         winLabel.setVisible(isWon);
+        winSummaryLabel.setVisible(isWon);
+        nextLevelButton.setVisible(isWon && nextLevelAvailable);
         winRestartButton.setVisible(isWon);
         winMenuButton.setVisible(isWon);
 
         pauseButton.setVisible(gameState == GameState.RUNNING);
         resumeButton.setVisible(isPaused);
         mainMenuButton.setVisible(!isLost && !isWon);
+    }
+
+    /** Builds one flag per wave of the current level. */
+    public void setWaveCount(int waveCount) {
+        int count = Math.max(1, waveCount);
+        flags.clear();
+
+        for (int i = 0; i < count; i++) {
+            flags.add(new Label("⚑"));
+        }
+
+        flagBar.getChildren().setAll(flags);
+        // Spread the flags over the same width as the progress bar.
+        flagBar.setSpacing(count > 1 ? (FLAG_BAR_WIDTH - count * 15) / (count - 1) : 0);
+    }
+
+    public void showLevelName(String name) {
+        levelNameLabel.setText(name);
+    }
+
+    public void showScore(int score) {
+        scoreLabel.setText("Score: " + score);
+    }
+
+    /** Text under "YOU WON" (coins, score, record). */
+    public void showWinSummary(String summary) {
+        winSummaryLabel.setText(summary);
+    }
+
+    public void setNextLevelAvailable(boolean available) {
+        nextLevelAvailable = available;
+    }
+
+    /** Shows the real sun price on each card (upgrades can make a plant cheaper). */
+    public void refreshPlantCosts(GameBoard board) {
+        for (Map.Entry<PlantType, PlantCard> entry : plantCards.entrySet()) {
+            entry.getValue().setSunCost(board.getSunCost(entry.getKey()));
+        }
     }
 
     public void showResources(int sunPoints, int waterPoints) {
@@ -349,10 +423,19 @@ public final class GameHud {
         waveBox.setStyle(theme.getWaveBoxStyle());
         waveProgressBar.setStyle(theme.getWaveProgressBarStyle());
         updateFlagStyles(theme, 0);
+        showScore(0);
     }
 
     public void resetPlantSelection(GameBoard board) {
-        board.setSelectedPlantType(PlantType.PEA_SHOOTER);
+        // Select the first plant card on the bar (the first plant the player chose).
+        PlantType first = PlantType.PEA_SHOOTER;
+        for (javafx.scene.Node child : plantPanel.getChildren()) {
+            if (child instanceof PlantCard && plantCards.containsValue(child)) {
+                first = PlantType.fromIdentifier(((PlantCard) child).getPlantType());
+                break;
+            }
+        }
+        board.setSelectedPlantType(first);
         syncSelectionState(board);
     }
 
@@ -361,11 +444,21 @@ public final class GameHud {
      * boardRef always points to the match in progress, so the cards keep working after Restart.
      */
     public void setupPlantButtons(GameBoard[] boardRef) {
-        connectPlantCard(peaShooterCard, PlantType.PEA_SHOOTER, boardRef);
-        connectPlantCard(wallPlantCard, PlantType.WALL_PLANT, boardRef);
-        connectPlantCard(sunflowerCard, PlantType.SUNFLOWER, boardRef);
-        connectPlantCard(waterPlantCard, PlantType.WATER_PLANT, boardRef);
-        connectPlantCard(bombPlantCard, PlantType.BOMB_PLANT, boardRef);
+        for (Map.Entry<PlantType, PlantCard> entry : plantCards.entrySet()) {
+            connectPlantCard(entry.getValue(), entry.getKey(), boardRef);
+        }
+
+        shovelCard.setOnMouseClicked(e -> {
+            if (boardRef[0] != null) {
+                // Click again to put the shovel away.
+                if (boardRef[0].isShovelModeActive()) {
+                    boardRef[0].deactivateShovelMode();
+                } else {
+                    boardRef[0].activateShovelMode();
+                }
+                syncSelectionState(boardRef[0]);
+            }
+        });
 
         cageCard.setOnMouseClicked(e -> {
             if (boardRef[0] != null) {
@@ -388,20 +481,22 @@ public final class GameHud {
 
     private void syncSelectionState(GameBoard board) {
         boolean cageSelected = board != null && board.isCageModeActive();
+        boolean shovelSelected = board != null && board.isShovelModeActive();
+        boolean toolSelected = cageSelected || shovelSelected;
         PlantType selectedPlantType = board != null ? board.getSelectedPlantType() : null;
 
-        peaShooterCard.setSelected(!cageSelected && selectedPlantType == PlantType.PEA_SHOOTER);
-        wallPlantCard.setSelected(!cageSelected && selectedPlantType == PlantType.WALL_PLANT);
-        sunflowerCard.setSelected(!cageSelected && selectedPlantType == PlantType.SUNFLOWER);
-        waterPlantCard.setSelected(!cageSelected && selectedPlantType == PlantType.WATER_PLANT);
-        bombPlantCard.setSelected(!cageSelected && selectedPlantType == PlantType.BOMB_PLANT);
+        for (Map.Entry<PlantType, PlantCard> entry : plantCards.entrySet()) {
+            entry.getValue().setSelected(!toolSelected && selectedPlantType == entry.getKey());
+        }
         cageCard.setSelected(cageSelected);
+        shovelCard.setSelected(shovelSelected);
     }
 
     private void updateFlagStyles(LevelVisualTheme theme, int currentWave) {
-        flag1.setStyle(currentWave >= 1 ? theme.getActiveFlagStyle() : theme.getInactiveFlagStyle());
-        flag2.setStyle(currentWave >= 2 ? theme.getActiveFlagStyle() : theme.getInactiveFlagStyle());
-        flag3.setStyle(currentWave >= 3 ? theme.getActiveFlagStyle() : theme.getInactiveFlagStyle());
+        for (int i = 0; i < flags.size(); i++) {
+            boolean reached = currentWave >= i + 1;
+            flags.get(i).setStyle(reached ? theme.getActiveFlagStyle() : theme.getInactiveFlagStyle());
+        }
     }
 
     private DropShadow createResourceCounterEffect(LevelVisualTheme theme) {
@@ -417,7 +512,7 @@ public final class GameHud {
     }
 
     // Divide and conquer: one helper builds every plant card (written once, reused for each PlantType).
-    private static PlantCard createPlantCard(PlantType type) {
+    static PlantCard createPlantCard(PlantType type) {
         return new PlantCard(
                 type.getIdentifier(),
                 type.getImagePath(),

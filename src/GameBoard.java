@@ -36,6 +36,12 @@ public class GameBoard extends Pane {
     private final List<Grave> graves = new ArrayList<>();
     private Consumer<Plant> plantRemovedHandler;
     private boolean disposed;
+    private final MatchModifiers modifiers;
+    private boolean shovelModeActive;
+    // The plants the player chose on the seed screen. Empty = every plant is allowed.
+    private final java.util.Set<PlantType> allowedPlants = java.util.EnumSet.noneOf(PlantType.class);
+    // Observer pattern: GameBoard is the "subject"; these objects are notified of game events.
+    private final List<GameEventListener> listeners = new ArrayList<>();
     
     // Constructor (Dependency Inversion Principle):
     // GameBoard does NOT create its helpers with "new". The client (GameApp)
@@ -46,8 +52,19 @@ public class GameBoard extends Pane {
                      WaveManager waveManager,
                      MatchTimers timers,
                      CageAbility cage) {
+        // Constructor chaining: no upgrades -> default MatchModifiers.
+        this(level, difficulty, resources, waveManager, timers, cage, new MatchModifiers());
+    }
+
+    public GameBoard(Level level,
+                     Difficulty difficulty,
+                     ResourceManager resources,
+                     WaveManager waveManager,
+                     MatchTimers timers,
+                     CageAbility cage,
+                     MatchModifiers modifiers) {
         if (level == null || difficulty == null || resources == null
-                || waveManager == null || timers == null || cage == null) {
+                || waveManager == null || timers == null || cage == null || modifiers == null) {
             throw new IllegalArgumentException("GameBoard dependencies must not be null.");
         }
         this.level = level;
@@ -57,6 +74,7 @@ public class GameBoard extends Pane {
         this.waveManager = waveManager;
         this.timers = timers;
         this.cage = cage;
+        this.modifiers = modifiers;
         setPrefSize(COLUMNS * CELL_WIDTH, ROWS * CELL_HEIGHT);
         setPickOnBounds(false);
         initializeCells();
@@ -83,6 +101,28 @@ public class GameBoard extends Pane {
         graves.clear();
         graves.addAll(level.generateGravesForMatch());
     }
+    // ---------- Observer pattern: register listeners and notify them ----------
+
+    public void addGameEventListener(GameEventListener listener) {
+        if (listener == null) {
+            throw new IllegalArgumentException("Listener must not be null.");
+        }
+        if (!listeners.contains(listener)) {
+            listeners.add(listener);
+        }
+    }
+
+    public void removeGameEventListener(GameEventListener listener) {
+        listeners.remove(listener);
+    }
+
+    // Each notify method loops over a copy, so a listener may safely remove itself.
+    private void notifyListeners(Consumer<GameEventListener> event) {
+        for (GameEventListener listener : new ArrayList<>(listeners)) {
+            event.accept(listener);
+        }
+    }
+
     // Overloading polymorphism: same method name, different parameter lists.
     public Zombie spawnZombie() {
         ZombieSpawnLocation spawnLocation = chooseZombieSpawnLocation();
@@ -220,11 +260,31 @@ public class GameBoard extends Pane {
             return;
         }
 
-        Bullet bullet = new Bullet(bulletX, bulletY);
+        addBullet(new Bullet(bulletX, bulletY, modifiers.getBulletDamage()));
+    }
+
+    /** Ice Plant shot: same position as a pea, but an IceBullet that also slows. */
+    public void fireIceBulletFromPlant(Plant plant) {
+        if (isMatchEnded() || plant == null || plant.isInfected()) {
+            return;
+        }
+
+        double bulletX = plant.getShootOriginX() - (Bullet.WIDTH / 2.0);
+        double bulletY = plant.getShootOriginY() - (Bullet.HEIGHT / 2.0);
+
+        addBullet(new IceBullet(bulletX, bulletY, modifiers.getBulletDamage(), modifiers.getSlowSeconds()));
+    }
+
+    /** Every kind of bullet enters the board here (one place for the list, the view and the event). */
+    public void addBullet(Bullet bullet) {
+        if (isMatchEnded() || bullet == null) {
+            return;
+        }
+
         bullet.getView().setMouseTransparent(true);
         bullets.add(bullet);
-
         getChildren().add(bullet.getView());
+        notifyListeners(GameEventListener::onBulletFired);
     }
     public void shootFromPlant(Plant plant) {
         if (isMatchEnded() || plant == null || plant.isInfected()) {
@@ -262,7 +322,8 @@ public class GameBoard extends Pane {
                 Zombie zombie = zombies.get(j);
 
                 if (CollisionSystem.bulletHitsZombie(bullet, zombie)) {
-                    zombie.takeDamage(bullet.getDamage());
+                    // Dynamic binding: a Bullet only damages, an IceBullet also slows.
+                    bullet.hit(zombie);
 
                     getChildren().remove(bullet.getView());
                     bullets.remove(i);
@@ -304,6 +365,7 @@ public class GameBoard extends Pane {
         getChildren().remove(zombie.getView());
         zombies.remove(zombieIndex);
         GameLogger.info("Zombie died!");
+        notifyListeners(listener -> listener.onZombieKilled(zombie));
     }
     private void scheduleCurrentWaveStart(double delaySeconds, String announcement) {
         stopWaveStartDelay();
@@ -322,6 +384,9 @@ public class GameBoard extends Pane {
         }
 
         GameLogger.info("Starting wave " + waveManager.getCurrentWave());
+        int wave = waveManager.getCurrentWave();
+        int total = waveManager.getTotalWaves();
+        notifyListeners(listener -> listener.onWaveStarted(wave, total));
         startZombieSpawner();
     }
 
@@ -416,6 +481,7 @@ public class GameBoard extends Pane {
     }
     public void setSelectedPlantType(PlantType type) {
         deactivateCageMode();
+        deactivateShovelMode();
         this.selectedPlantType = type;
         GameLogger.info("Selected plant: " + type.getIdentifier());
     }
@@ -523,6 +589,7 @@ public class GameBoard extends Pane {
             return false;
         }
 
+        deactivateShovelMode();
         cage.activate();
         return true;
     }
@@ -533,6 +600,55 @@ public class GameBoard extends Pane {
 
     public boolean isCageModeActive() {
         return cage.isActive();
+    }
+
+    /** Only these plant types can be placed in this match (the seed-screen choice). */
+    public void setAllowedPlants(List<PlantType> plantTypes) {
+        allowedPlants.clear();
+        allowedPlants.addAll(plantTypes);
+
+        if (!allowedPlants.isEmpty() && !allowedPlants.contains(selectedPlantType)) {
+            selectedPlantType = plantTypes.get(0);
+        }
+    }
+
+    public boolean isPlantAllowed(PlantType type) {
+        return allowedPlants.isEmpty() || allowedPlants.contains(type);
+    }
+
+    // ---------- Shovel: dig up a plant to free its cell ----------
+
+    public boolean activateShovelMode() {
+        if (!isRunning()) {
+            return false;
+        }
+
+        cage.deactivate();
+        shovelModeActive = true;
+        return true;
+    }
+
+    public void deactivateShovelMode() {
+        shovelModeActive = false;
+    }
+
+    public boolean isShovelModeActive() {
+        return shovelModeActive;
+    }
+
+    /** Removes the plant in this cell (no refund). The shovel is used once, then put away. */
+    public boolean digUpPlantAt(int row, int col) {
+        BoardCell cell = cells[row][col];
+        shovelModeActive = false;
+
+        if (!cell.isOccupied()) {
+            GameLogger.info("Nothing to dig up here.");
+            return false;
+        }
+
+        removePlant(cell.getOccupant());
+        GameLogger.info("Dug up the plant at row " + row + ", col " + col);
+        return true;
     }
 
     public long getRemainingCageCooldownMillis() {
@@ -710,6 +826,11 @@ public class GameBoard extends Pane {
             return null;
         }
 
+        if (shovelModeActive) {
+            digUpPlantAt(row, col);
+            return null;
+        }
+
         if (cage.isActive()) {
             return null;
         }
@@ -727,6 +848,11 @@ public class GameBoard extends Pane {
                 return null;
             }
             return tryFusePlant(cell);
+        }
+
+        if (!isPlantAllowed(selectedPlantType)) {
+            GameLogger.info(selectedPlantType.getIdentifier() + " was not chosen for this level.");
+            return null;
         }
 
         if (isOnCooldown(selectedPlantType)) {
@@ -748,6 +874,7 @@ public class GameBoard extends Pane {
 
         startShooting(plant);
         plant.onPlaced(this);
+        notifyListeners(listener -> listener.onPlantPlaced(plant));
 
         GameLogger.info("Placed " + selectedPlantType.getIdentifier() + " at row " + row + ", col " + col);
 
@@ -775,9 +902,19 @@ public class GameBoard extends Pane {
         consumeResourcesFor(selectedPlantType);
         applyCooldownFor(selectedPlantType);
         occupant.fuse();
+        notifyListeners(listener -> listener.onPlantPlaced(occupant));
 
         GameLogger.info("Fused " + selectedPlantType.getIdentifier() + " at row " + cell.getRow() + ", col " + cell.getCol());
         return occupant;
+    }
+
+    /** Sun price after upgrades (the HUD shows this number on the card). */
+    public int getSunCost(PlantType plantType) {
+        return resources.getSunCost(plantType);
+    }
+
+    public int getBulletDamage() {
+        return modifiers.getBulletDamage();
     }
 
     private boolean hasEnoughResources(PlantType plantType) {
@@ -831,6 +968,7 @@ public class GameBoard extends Pane {
         if (plantRemovedHandler != null) {
             plantRemovedHandler.accept(plant);
         }
+        notifyListeners(listener -> listener.onPlantRemoved(plant));
     }
 
     private void endGameAsLost() {
@@ -840,6 +978,7 @@ public class GameBoard extends Pane {
 
         gameState = GameState.LOST;
         stopAllGameplay();
+        notifyListeners(GameEventListener::onGameLost);
     }
 
     private void endGameAsWon() {
@@ -849,11 +988,13 @@ public class GameBoard extends Pane {
 
         gameState = GameState.WON;
         stopAllGameplay();
+        notifyListeners(GameEventListener::onGameWon);
     }
 
     private void stopAllGameplay() {
         waveManager.finishSpawning();
         cage.deactivate();
+        shovelModeActive = false;
         timers.stopAll();
 
         for (Plant plant : plants) {
@@ -882,6 +1023,7 @@ public class GameBoard extends Pane {
 
         disposed = true;
         stopAllGameplay();
+        listeners.clear();
     }
 
     private boolean isMatchEnded() {

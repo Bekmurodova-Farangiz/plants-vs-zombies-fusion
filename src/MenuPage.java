@@ -3,6 +3,7 @@ import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
@@ -13,6 +14,8 @@ public class MenuPage extends VBox {
 
     private final Button dayModeButton;
     private final Button nightModeButton;
+    private final Button shopButton;
+    private final Button almanacButton;
     private final Button settingsButton;
     private final Button quitButton;
 
@@ -27,6 +30,8 @@ public class MenuPage extends VBox {
 
         dayModeButton = createMenuButton("/assets/menu_buttons/day_mode_button.png", "Day Mode");
         nightModeButton = createMenuButton("/assets/menu_buttons/night_mode_button.png", "Night Mode");
+        shopButton = createTextMenuButton("Shop");
+        almanacButton = createTextMenuButton("Almanac");
         settingsButton = createMenuButton("/assets/menu_buttons/settings_button.png", "Settings");
         quitButton = createMenuButton("/assets/menu_buttons/quit_button.png", "Quit");
 
@@ -35,7 +40,10 @@ public class MenuPage extends VBox {
         setPrefSize(1600, 900);
         setMaxSize(1600, 900); // giving it the full game-surface size
 
-        getChildren().addAll(titleLabel, dayModeButton, nightModeButton, settingsButton, quitButton);
+        HBox extraButtons = new HBox(16, shopButton, almanacButton);
+        extraButtons.setAlignment(Pos.CENTER);
+
+        getChildren().addAll(titleLabel, dayModeButton, nightModeButton, extraButtons, settingsButton, quitButton);
     }
 
     private Button createMenuButton(String imagePath, String accessibleText) {
@@ -86,12 +94,49 @@ public class MenuPage extends VBox {
         return button;
     }
 
+    /** Text buttons for the new screens (Shop, Almanac), styled like the menu. */
+    static Button createTextMenuButton(String text) {
+        Button button = new Button(text);
+        String normal =
+                "-fx-font-size: 22px; -fx-font-weight: bold;" +
+                "-fx-text-fill: #3a2405;" +
+                "-fx-background-color: linear-gradient(to bottom, #fff2a8, #e8b93a);" +
+                "-fx-background-radius: 16; -fx-border-radius: 16;" +
+                "-fx-border-color: #7a4e10; -fx-border-width: 3;" +
+                "-fx-padding: 8 18 8 18;";
+        button.setStyle(normal);
+        button.setMinWidth(170);
+        button.setFocusTraversable(false);
+
+        DropShadow shadow = new DropShadow(14, Color.rgb(0, 0, 0, 0.45));
+        shadow.setOffsetY(6);
+        button.setEffect(shadow);
+
+        button.setOnMouseEntered(event -> {
+            button.setScaleX(1.05);
+            button.setScaleY(1.05);
+        });
+        button.setOnMouseExited(event -> {
+            button.setScaleX(1.0);
+            button.setScaleY(1.0);
+        });
+        return button;
+    }
+
     public Button getDayModeButton() {
         return dayModeButton;
     }
 
     public Button getNightModeButton() {
         return nightModeButton;
+    }
+
+    public Button getShopButton() {
+        return shopButton;
+    }
+
+    public Button getAlmanacButton() {
+        return almanacButton;
     }
 
     public Button getSettingsButton() {

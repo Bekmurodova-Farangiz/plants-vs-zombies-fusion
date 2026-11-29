@@ -1,0 +1,10 @@
+# Night 1 - graves appear on the lawn. 3 waves.
+name   = First Night
+theme  = NIGHT
+coins  = 25
+graves = 4
+graveColumns = 4-8
+graveChance  = 0.20, 0.30
+wave   = 5  | 5.0 | NORMAL:0.90, FAST:0.10
+wave   = 8  | 4.0 | NORMAL:0.60, FAST:0.25, FAT:0.15
+wave   = 10 | 3.5 | NORMAL:0.45, FAST:0.25, FAT:0.20, JUMPER:0.10

@@ -18,4 +18,9 @@ public class TankZombie extends Zombie {
     public void specialAbility(GameBoard board) {
         // Tank zombies express their role through higher damage and resilience.
     }
+
+    @Override
+    public int getScoreValue() {
+        return 40;
+    }
 }

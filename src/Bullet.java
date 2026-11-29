@@ -7,12 +7,22 @@ public class Bullet implements Movable {
 
     public static final double WIDTH = 100;
     public static final double HEIGHT = 100;
+    public static final int DEFAULT_DAMAGE = 10;
 
     private final ImageView view;
-    private int damage;
+    private final int damage;
 
     public Bullet(double x, double y) {
-        view = new ImageView(BULLET_IMAGE);
+        this(x, y, DEFAULT_DAMAGE);
+    }
+
+    public Bullet(double x, double y, int damage) {
+        this(x, y, damage, BULLET_IMAGE);
+    }
+
+    // protected: only subclasses (like IceBullet) can choose another picture.
+    protected Bullet(double x, double y, int damage, Image image) {
+        view = new ImageView(image);
         view.setFitWidth(WIDTH);
         view.setFitHeight(HEIGHT);
         view.setPreserveRatio(true);
@@ -20,7 +30,7 @@ public class Bullet implements Movable {
         view.setTranslateX(x);
         view.setTranslateY(y);
 
-        damage = 10;
+        this.damage = damage;
     }
 
     public ImageView getView() {
@@ -29,6 +39,15 @@ public class Bullet implements Movable {
 
     public int getDamage() {
         return damage;
+    }
+
+    /**
+     * What happens when this bullet hits a zombie.
+     * GameBoard just calls bullet.hit(zombie); each bullet type decides the effect
+     * (dynamic binding), so a new bullet type does not change GameBoard.
+     */
+    public void hit(Zombie zombie) {
+        zombie.takeDamage(damage);
     }
 
     // Movable: a bullet always flies to the right, so move() delegates to moveRight().

@@ -16,7 +16,13 @@ public class Level {
     private final List<String> graveImagePaths;
     private final double waveTwoGraveSpawnChance;
     private final double laterWaveGraveSpawnChance;
+    // Campaign data (Package A): which level this is, its waves and the coins for winning.
+    private final String id;
+    private final int number;
+    private final List<Wave> waves;
+    private final int coinReward;
 
+    /** Old constructor (kept so existing code still works): default waves, no coins. */
     public Level(
             LevelType type,
             String displayName,
@@ -28,6 +34,34 @@ public class Level {
             double waveTwoGraveSpawnChance,
             double laterWaveGraveSpawnChance
     ) {
+        this(type.name().toLowerCase(), 1, type, displayName, visualTheme, graveCount, graveMinColumn,
+                graveMaxColumn, graveImagePaths, waveTwoGraveSpawnChance, laterWaveGraveSpawnChance,
+                WaveManager.createDefaultWaves(), 0);
+    }
+
+    /** Full constructor used by LevelLoader when a level comes from a file. */
+    public Level(
+            String id,
+            int number,
+            LevelType type,
+            String displayName,
+            LevelVisualTheme visualTheme,
+            int graveCount,
+            int graveMinColumn,
+            int graveMaxColumn,
+            List<String> graveImagePaths,
+            double waveTwoGraveSpawnChance,
+            double laterWaveGraveSpawnChance,
+            List<Wave> waves,
+            int coinReward
+    ) {
+        if (waves == null || waves.isEmpty()) {
+            throw new IllegalArgumentException("A level needs at least one wave.");
+        }
+        this.id = id;
+        this.number = number;
+        this.waves = Collections.unmodifiableList(new ArrayList<>(waves));
+        this.coinReward = coinReward;
         this.type = type;
         this.displayName = displayName;
         this.visualTheme = visualTheme;
@@ -37,6 +71,23 @@ public class Level {
         this.graveImagePaths = Collections.unmodifiableList(new ArrayList<>(graveImagePaths));
         this.waveTwoGraveSpawnChance = waveTwoGraveSpawnChance;
         this.laterWaveGraveSpawnChance = laterWaveGraveSpawnChance;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    /** Position inside its track (Day 1..5 or Night 1..5). */
+    public int getNumber() {
+        return number;
+    }
+
+    public List<Wave> getWaves() {
+        return waves;
+    }
+
+    public int getCoinReward() {
+        return coinReward;
     }
 
     public LevelType getType() {

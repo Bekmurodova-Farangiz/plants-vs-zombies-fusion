@@ -1,0 +1,12 @@
+Sound effects by Kenney (www.kenney.nl), licensed CC0 (public domain).
+Taken from the Kenney sound subset shipped with the Python "arcade" library.
+
+shoot.wav      <- hit3.wav
+plant.wav      <- rockHit2.wav
+zombie_die.wav <- fall1.wav
+wave_start.wav <- secret4.wav
+win.wav        <- upgrade1.wav
+lose.wav       <- gameover2.wav
+shovel.wav     <- fall3.wav
+click.wav      <- coin5.wav
+coin.wav       <- coin2.wav

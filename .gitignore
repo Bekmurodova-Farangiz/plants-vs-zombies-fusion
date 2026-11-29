@@ -19,3 +19,5 @@ dist/
 
 # Class files
 *.class
+# Test build folder
+out-test/

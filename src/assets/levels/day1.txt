@@ -1,0 +1,6 @@
+# Day 1 - the tutorial level: only normal zombies, slow waves. 2 waves.
+name   = First Steps
+theme  = DAY
+coins  = 15
+wave   = 4  | 5.0 | NORMAL:1.0
+wave   = 6  | 4.5 | NORMAL:0.85, FAST:0.15

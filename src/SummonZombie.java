@@ -128,4 +128,9 @@ public class SummonZombie extends Zombie {
         rise.setOnFinished(e -> view.setClip(null));
         rise.play();
     }
+
+    @Override
+    public int getScoreValue() {
+        return 50;
+    }
 }

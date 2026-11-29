@@ -1,0 +1,9 @@
+# Day 5 - final day: healers keep the tanks alive. 5 waves.
+name   = High Noon
+theme  = DAY
+coins  = 40
+wave   = 8  | 4.0 | NORMAL:0.60, FAST:0.20, JUMPER:0.20
+wave   = 10 | 3.4 | NORMAL:0.40, FAST:0.20, FAT:0.20, JUMPER:0.20
+wave   = 12 | 3.0 | NORMAL:0.30, FAT:0.20, TANK:0.20, HEALER:0.15, JUMPER:0.15
+wave   = 14 | 2.6 | NORMAL:0.20, FAST:0.20, TANK:0.25, HEALER:0.20, SUMMONER:0.15
+wave   = 18 | 2.2 | NORMAL:0.15, FAST:0.15, FAT:0.15, TANK:0.20, HEALER:0.15, SUMMONER:0.10, JUMPER:0.10

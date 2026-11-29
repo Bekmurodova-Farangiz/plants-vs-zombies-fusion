@@ -1,5 +1,6 @@
 import javafx.animation.Timeline;
 import javafx.scene.Node;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -10,11 +11,13 @@ public abstract class Zombie implements Movable, Attackable {
     private static final Image CAGE_IMAGE = ImageAssets.load("/assets/cage.png");
     private static final double VIEW_WIDTH = 130;
     private static final double VIEW_HEIGHT = 130;
+    private static final int DEFAULT_SCORE_VALUE = 10;
 
     private final Pane view;
     private final ImageView bodyView;
     private final ImageView cageView;
     private int health;
+    private int maxHealth;
     private boolean moving;
     private Timeline movementTimeline;
     private int row;
@@ -22,6 +25,10 @@ public abstract class Zombie implements Movable, Attackable {
     private int attackDamage;
     private long trappedUntilMillis;
     private long pausedTrapRemainingMillis;
+    // Slow status (from the Ice Plant)
+    private double slowFactor = 1.0;
+    private long slowedUntilMillis;
+    private long pausedSlowRemainingMillis;
 
     //constructor
     public Zombie(int row) {
@@ -52,6 +59,7 @@ public abstract class Zombie implements Movable, Attackable {
         view.getChildren().addAll(bodyView, cageView);
 
         health = 100;
+        maxHealth = health;
         moving = true;
         this.row = row;
         speed = 1.0;
@@ -80,7 +88,12 @@ public abstract class Zombie implements Movable, Attackable {
             return;
         }
 
-        health += amount;
+        // A zombie can never be healed above the health it started with.
+        health = Math.min(maxHealth, health + amount);
+    }
+
+    public int getMaxHealth() {
+        return maxHealth;
     }
 
     public int getHealth() {
@@ -105,7 +118,7 @@ public abstract class Zombie implements Movable, Attackable {
             return;
         }
 
-        view.setTranslateX(view.getTranslateX() - speed);
+        view.setTranslateX(view.getTranslateX() - getCurrentSpeed());
     }
     public void stopMoving() {
         moving = false;
@@ -145,8 +158,22 @@ public abstract class Zombie implements Movable, Attackable {
         this.speed = speed;
     }
 
+    /** Speed after status effects (a frozen zombie walks slower). */
+    public double getCurrentSpeed() {
+        return isSlowed() ? speed * slowFactor : speed;
+    }
+
     protected void setHealth(int health) {
         this.health = health;
+        this.maxHealth = health;
+    }
+
+    /**
+     * Points the player gets for killing this zombie.
+     * Subclasses override it (dynamic binding): stronger zombies are worth more.
+     */
+    public int getScoreValue() {
+        return DEFAULT_SCORE_VALUE;
     }
 
     protected void setZombieImage(Image image) {
@@ -160,6 +187,9 @@ public abstract class Zombie implements Movable, Attackable {
         if (isTrapped()) {
             pausedTrapRemainingMillis = Math.max(0, trappedUntilMillis - System.currentTimeMillis());
         }
+        if (isSlowed()) {
+            pausedSlowRemainingMillis = Math.max(0, slowedUntilMillis - System.currentTimeMillis());
+        }
 
         if (movementTimeline != null) {
             movementTimeline.pause();
@@ -170,6 +200,10 @@ public abstract class Zombie implements Movable, Attackable {
         if (pausedTrapRemainingMillis > 0) {
             trappedUntilMillis = System.currentTimeMillis() + pausedTrapRemainingMillis;
             pausedTrapRemainingMillis = 0;
+        }
+        if (pausedSlowRemainingMillis > 0) {
+            slowedUntilMillis = System.currentTimeMillis() + pausedSlowRemainingMillis;
+            pausedSlowRemainingMillis = 0;
         }
 
         if (movementTimeline != null) {
@@ -209,6 +243,7 @@ public abstract class Zombie implements Movable, Attackable {
         // Coercion polymorphism: int health is widened to double during multiplication,
         // then the scaled result is explicitly narrowed back to int for gameplay state.
         health = Math.max(1, (int) Math.round(health * healthMultiplier));
+        maxHealth = health;
         speed = Math.max(0.1, speed * speedMultiplier);
     }
 
@@ -224,11 +259,42 @@ public abstract class Zombie implements Movable, Attackable {
         return System.currentTimeMillis() < trappedUntilMillis;
     }
 
+    /**
+     * Slows the zombie: factor 0.5 = half speed, for the given seconds.
+     * The body gets a blue "frozen" tint while the effect lasts.
+     */
+    public void applySlow(double factor, double seconds) {
+        if (seconds <= 0 || isDead()) {
+            return;
+        }
+
+        slowFactor = Math.max(0.1, Math.min(1.0, factor));
+        slowedUntilMillis = System.currentTimeMillis() + (long) (seconds * 1000);
+        bodyView.setEffect(createFrozenTint());
+    }
+
+    public boolean isSlowed() {
+        return System.currentTimeMillis() < slowedUntilMillis;
+    }
+
     public void updateStatusEffects() {
         if (!isTrapped() && cageView.isVisible()) {
             cageView.setVisible(false);
             pausedTrapRemainingMillis = 0;
         }
+        if (!isSlowed() && slowedUntilMillis != 0 && pausedSlowRemainingMillis == 0) {
+            slowedUntilMillis = 0;
+            slowFactor = 1.0;
+            bodyView.setEffect(null);
+        }
+    }
+
+    private static ColorAdjust createFrozenTint() {
+        ColorAdjust frozen = new ColorAdjust();
+        frozen.setHue(1.0);
+        frozen.setSaturation(0.25);
+        frozen.setBrightness(0.12);
+        return frozen;
     }
 
     public double getVisualWidth() {

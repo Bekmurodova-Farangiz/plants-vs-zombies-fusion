@@ -1,10 +1,11 @@
-import java.util.EnumMap;
-import java.util.Map;
 import java.util.function.IntFunction;
 
 public final class ZombieFactory {
 
-    private static final Map<ZombieType, IntFunction<? extends Zombie>> REGISTRY = new EnumMap<>(ZombieType.class);
+    // Our own generic class again, this time with different type arguments:
+    // key = ZombieType, value = a function "row -> new zombie".
+    private static final Registry<ZombieType, IntFunction<? extends Zombie>> REGISTRY =
+            new Registry<>(ZombieType.class, "ZombieFactory");
 
     static {
         registerZombie(ZombieType.NORMAL, NormalZombie::new);
@@ -13,34 +14,23 @@ public final class ZombieFactory {
         registerZombie(ZombieType.TANK, TankZombie::new);
         registerZombie(ZombieType.PARASITE, ParasiteZombie::new);
         registerZombie(ZombieType.SUMMONER, SummonZombie::new);
+        registerZombie(ZombieType.JUMPER, JumperZombie::new);
+        registerZombie(ZombieType.HEALER, HealerZombie::new);
     }
 
     private ZombieFactory() {
     }
 
     public static void registerZombie(ZombieType type, IntFunction<? extends Zombie> creator) {
-        if (type == null) {
-            throw new IllegalArgumentException("Zombie type must not be null.");
-        }
-        if (creator == null) {
-            throw new IllegalArgumentException("Zombie creator must not be null.");
-        }
+        REGISTRY.register(type, creator);
+    }
 
-        REGISTRY.put(type, creator);
+    public static boolean isRegistered(ZombieType type) {
+        return REGISTRY.contains(type);
     }
 
     public static Zombie createZombie(ZombieType type, int row) {
-        if (type == null) {
-            throw new IllegalArgumentException("Zombie type must not be null.");
-        }
-
-        IntFunction<? extends Zombie> creator = REGISTRY.get(type);
-
-        if (creator == null) {
-            throw new IllegalArgumentException("Unsupported zombie type: " + type);
-        }
-
-        return creator.apply(row);
+        return REGISTRY.get(type).apply(row);
     }
 
     public static Zombie createZombie(String identifier, int row) {

@@ -1,6 +1,3 @@
-import java.util.EnumMap;
-import java.util.Map;
-
 public final class PlantFactory {
 
     @FunctionalInterface
@@ -8,7 +5,9 @@ public final class PlantFactory {
         Plant create(int row, int col, GameBoard board);
     }
 
-    private static final Map<PlantType, PlantCreator> REGISTRY = new EnumMap<>(PlantType.class);
+    // Our own generic class: the key must be an enum (PlantType), the value is a PlantCreator.
+    private static final Registry<PlantType, PlantCreator> REGISTRY =
+            new Registry<>(PlantType.class, "PlantFactory");
 
     static {
         registerPlant(PlantType.PEA_SHOOTER, (row, col, board) -> new PeaShooter(row, col));
@@ -16,33 +15,23 @@ public final class PlantFactory {
         registerPlant(PlantType.SUNFLOWER, Sunflower::new);
         registerPlant(PlantType.WATER_PLANT, WaterPlant::new);
         registerPlant(PlantType.BOMB_PLANT, (row, col, board) -> new BombPlant(row, col));
+        registerPlant(PlantType.ICE_PLANT, (row, col, board) -> new IcePlant(row, col));
     }
 
     private PlantFactory() {
     }
 
     public static void registerPlant(PlantType type, PlantCreator creator) {
-        if (type == null) {
-            throw new IllegalArgumentException("Plant type must not be null.");
-        }
-        if (creator == null) {
-            throw new IllegalArgumentException("Plant creator must not be null.");
-        }
+        // Registry checks for null and throws IllegalArgumentException (fail fast).
+        REGISTRY.register(type, creator);
+    }
 
-        REGISTRY.put(type, creator);
+    public static boolean isRegistered(PlantType type) {
+        return REGISTRY.contains(type);
     }
 
     public static Plant createPlant(PlantType type, int row, int col, GameBoard board) {
-        if (type == null) {
-            throw new IllegalArgumentException("Plant type must not be null.");
-        }
-
         PlantCreator creator = REGISTRY.get(type);
-
-        if (creator == null) {
-            throw new IllegalArgumentException("Unsupported plant type: " + type);
-        }
-
         return creator.create(row, col, board);
     }
 

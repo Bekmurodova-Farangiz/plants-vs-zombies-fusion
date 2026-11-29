@@ -1,6 +1,5 @@
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.util.Duration;
 
@@ -11,18 +10,23 @@ public class PeaShooter extends Plant {
         "/assets/peashooter_animation/peashooter2.png",
         "/assets/peashooter_animation/peashooter3.png"
     );
+    // After fusion the plant becomes a tank: its own 4 pictures
+    // (idle, charging, firing, smoking barrel).
+    private static final Image[] FUSED_FRAMES = ImageAssets.loadAll(
+        "/assets/peashooter_fusion_animation/peashooter_fused1.png",
+        "/assets/peashooter_fusion_animation/peashooter_fused2.png",
+        "/assets/peashooter_fusion_animation/peashooter_fused3.png",
+        "/assets/peashooter_fusion_animation/peashooter_fused4.png"
+    );
     private static final double SHOOTING_INTERVAL_SECONDS = 2.5;
     private static final Duration FRAME_DURATION = Duration.millis(165);
     private static final int IDLE_FRAME_INDEX = 0;
     private static final int FIRE_FRAME_INDEX = 2;
-    private static final int FINAL_FRAME_INDEX = ANIMATION_FRAMES.length - 1;
     private static final int MAX_FUSION_LEVEL = 2;
-    private static final double FUSED_GLOW_LEVEL = 0.4;
     private static final double DOUBLE_SHOT_VERTICAL_OFFSET = 18.0;
 
     private Timeline animationTimeline;
     private int currentFrame = IDLE_FRAME_INDEX;
-    private final Glow fusedGlow = new Glow(FUSED_GLOW_LEVEL);
     private int fusionLevel = 1;
 
     public PeaShooter(int row, int col) {
@@ -42,16 +46,20 @@ public class PeaShooter extends Plant {
         stopAnimation();
         resetToIdleFrame();
 
-        animationTimeline = new Timeline(
-            new KeyFrame(Duration.ZERO, e -> applyFrame(IDLE_FRAME_INDEX)),
-            new KeyFrame(FRAME_DURATION, e -> applyFrame(1)),
-            new KeyFrame(FRAME_DURATION.multiply(FIRE_FRAME_INDEX), e -> {
-                applyFrame(FIRE_FRAME_INDEX);
-                fireShots(board);
-            }),
-            // Keep the last frame on screen briefly before returning to idle.
-            new KeyFrame(FRAME_DURATION.multiply(FINAL_FRAME_INDEX + 1))
-        );
+        // One KeyFrame per picture, so it works for 3 pictures (normal) and 4 pictures (fused).
+        Image[] frames = currentFrames();
+        animationTimeline = new Timeline();
+        for (int i = 0; i < frames.length; i++) {
+            final int frameIndex = i;
+            animationTimeline.getKeyFrames().add(new KeyFrame(FRAME_DURATION.multiply(i), e -> {
+                applyFrame(frameIndex);
+                if (frameIndex == FIRE_FRAME_INDEX) {
+                    fireShots(board);
+                }
+            }));
+        }
+        // Keep the last frame on screen briefly before returning to idle.
+        animationTimeline.getKeyFrames().add(new KeyFrame(FRAME_DURATION.multiply(frames.length)));
 
         animationTimeline.setCycleCount(1);
         animationTimeline.setOnFinished(e -> {
@@ -64,7 +72,6 @@ public class PeaShooter extends Plant {
     @Override
     public void onRemoved() {
         stopAnimation();
-        getView().setEffect(null);
         resetToIdleFrame();
     }
 
@@ -96,7 +103,6 @@ public class PeaShooter extends Plant {
     public void onGameEnded() {
         super.onGameEnded();
         stopAnimation();
-        getView().setEffect(null);
         resetToIdleFrame();
     }
 
@@ -126,7 +132,8 @@ public class PeaShooter extends Plant {
         }
 
         fusionLevel++;
-        updateFusionVisual();
+        stopAnimation();
+        resetToIdleFrame(); // show the tank picture right away
     }
 
     public int getFusionLevel() {
@@ -138,9 +145,14 @@ public class PeaShooter extends Plant {
     }
 
     private void applyFrame(int frameIndex) {
-        currentFrame = frameIndex;
-        getView().setImage(ANIMATION_FRAMES[currentFrame]);
-        updateFusionVisual();
+        Image[] frames = currentFrames();
+        currentFrame = Math.min(frameIndex, frames.length - 1);
+        getView().setImage(frames[currentFrame]);
+    }
+
+    /** Normal pictures before fusion, tank pictures after. */
+    private Image[] currentFrames() {
+        return fusionLevel > 1 ? FUSED_FRAMES : ANIMATION_FRAMES;
     }
 
     private void fireShots(GameBoard board) {
@@ -158,10 +170,6 @@ public class PeaShooter extends Plant {
 
         board.fireBullet(bulletX, bulletY - DOUBLE_SHOT_VERTICAL_OFFSET);
         board.fireBullet(bulletX, bulletY + DOUBLE_SHOT_VERTICAL_OFFSET);
-    }
-
-    private void updateFusionVisual() {
-        getView().setEffect(fusionLevel > 1 ? fusedGlow : null);
     }
 
     private void stopAnimation() {

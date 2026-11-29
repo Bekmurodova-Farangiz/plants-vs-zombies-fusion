@@ -27,6 +27,15 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Resource system (Sun + Water)
 - Win / Lose screens
 - Settings menu
+- "Choose your plants" screen before every level (up to 10 plants; the choice is remembered)
+- Campaign: 10 levels (Day 1-5, Night 1-5) unlocked one by one, loaded from text files in `src/assets/levels`
+- Save / load of progress, best scores, coins, upgrades and settings (`~/.plantz-vs-zombiie-fusion/progress.properties`)
+- Background autosave thread
+- Coins and an upgrade shop (Sharp Peas, Cheap Sunflowers, Strong Cage, Morning Sun, Deep Freeze)
+- New plant: Ice Plant (slows zombies, with its own shooting animation), plus a Shovel to dig up plants
+- New zombies: Jumper Zombie (jumps over the first plant) and Healer Zombie (heals nearby zombies)
+- Sound effects (Kenney.nl, CC0) with a volume setting and a mute switch
+- Almanac page describing every plant and zombie
 
 ## OOP Concepts Demonstrated
 
@@ -38,6 +47,13 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Modularity
 - Reuse
 - Subtyping
+- Interfaces + abstract classes (`Upgrade`, `AbstractUpgrade`)
+- Own generic class with a bounded type parameter (`Registry<K extends Enum<K>, T>`)
+- Observer pattern (`GameEventListener`: score, sound and campaign listen to `GameBoard`)
+- Custom checked exception (`InvalidLevelFileException`)
+- File I/O with try-with-resources (`LevelLoader`, `SaveManager`)
+- Threads (`AutoSaver` + `Platform.runLater`, sound worker thread)
+- Unit tests (`test/`, run with `./run_tests.sh`)
 
 ## Project Architecture
 
@@ -46,6 +62,11 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Plant – Parent class for all plants
 - Zombie – Parent class for all zombies
 - ZombieFactory – Centralized enemy creation system
+- PlantFactory / ZombieFactory – use the generic `Registry`
+- LevelLoader / LevelCatalog – read and order the campaign levels
+- SaveManager / GameProgress / AutoSaver – saved progress and autosave
+- Shop / Upgrade – coins and upgrades
+- SoundManager – sound effects (listener of the board)
 
 ## Screenshots
 
@@ -80,6 +101,12 @@ It demonstrates software engineering concepts through a fully interactive real-t
 ./run.sh
 ```
 
+5. Run the unit tests with:
+
+```sh
+./run_tests.sh
+```
+
 The scripts automatically look for JavaFX in:
 
 - `JAVAFX_HOME`
@@ -88,9 +115,6 @@ The scripts automatically look for JavaFX in:
 
 ## Future Improvements
 
-- Save / Load system
-- Additional plant and zombie classes
-- Sound effects and animations
 - Endless survival mode
 - Leaderboard system
 - Multiplayer support

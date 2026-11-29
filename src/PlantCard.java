@@ -51,6 +51,39 @@ public class PlantCard extends VBox {
         getChildren().addAll(imageView, costColumn, cooldownLabel);
     }
 
+    /**
+     * Second constructor (overloading) for TOOL cards like the shovel:
+     * a picture and a caption instead of sun / water costs.
+     */
+    public PlantCard(String toolId, String imagePath, String caption) {
+        this.plantType = toolId;
+
+        ImageView imageView = new ImageView(ImageAssets.load(imagePath));
+        imageView.setFitWidth(PLANT_IMAGE_SIZE);
+        imageView.setFitHeight(PLANT_IMAGE_SIZE);
+        imageView.setPreserveRatio(true);
+
+        Label captionLabel = new Label(caption);
+        captionLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: white; -fx-font-weight: bold;");
+
+        cooldownLabel = new Label("");
+        cooldownLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: white;");
+        cooldownLabel.setMinHeight(14);
+
+        setAlignment(Pos.CENTER);
+        setSpacing(2);
+        setSelected(false);
+
+        getChildren().addAll(imageView, captionLabel, cooldownLabel);
+    }
+
+    /** Shows a new sun price (for example after the "Cheap Sunflowers" upgrade). */
+    public void setSunCost(int sunCost) {
+        if (costLabel != null) {
+            costLabel.setText(String.valueOf(sunCost));
+        }
+    }
+
     public String getPlantType() {
         return plantType;
     }

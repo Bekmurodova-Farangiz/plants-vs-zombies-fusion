@@ -1,0 +1,7 @@
+# Day 3 - jumpers try to skip your first line of plants. 3 waves.
+name   = Pole Party
+theme  = DAY
+coins  = 25
+wave   = 6  | 4.5 | NORMAL:0.70, FAST:0.15, JUMPER:0.15
+wave   = 10 | 3.4 | NORMAL:0.40, FAST:0.20, FAT:0.15, JUMPER:0.25
+wave   = 12 | 2.8 | NORMAL:0.30, FAST:0.20, FAT:0.20, JUMPER:0.30

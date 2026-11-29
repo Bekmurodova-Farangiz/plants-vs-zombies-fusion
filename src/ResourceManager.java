@@ -11,6 +11,7 @@ public final class ResourceManager {
     private int sunPoints;
     private int waterPoints;
     private final Map<PlantType, Long> plantCooldowns = new EnumMap<>(PlantType.class);
+    private final Map<PlantType, Integer> sunDiscounts = new EnumMap<>(PlantType.class);
 
     public ResourceManager(int startingSun, int startingWater) {
         this.sunPoints = startingSun;
@@ -37,8 +38,18 @@ public final class ResourceManager {
         return sunPoints >= sunCost && waterPoints >= waterCost;
     }
 
+    /** Lowers the sun price of one plant type (used by the shop upgrades). */
+    public void setSunDiscount(PlantType plantType, int discount) {
+        sunDiscounts.put(plantType, Math.max(0, discount));
+    }
+
+    /** The real sun price: base price from PlantType minus any discount, never below 0. */
+    public int getSunCost(PlantType plantType) {
+        return Math.max(0, plantType.getSunCost() - sunDiscounts.getOrDefault(plantType, 0));
+    }
+
     public boolean canAfford(PlantType plantType) {
-        return canAfford(plantType.getSunCost(), plantType.getWaterCost());
+        return canAfford(getSunCost(plantType), plantType.getWaterCost());
     }
 
     public void spend(int sunCost, int waterCost) {
@@ -47,7 +58,7 @@ public final class ResourceManager {
     }
 
     public void spendFor(PlantType plantType) {
-        spend(plantType.getSunCost(), plantType.getWaterCost());
+        spend(getSunCost(plantType), plantType.getWaterCost());
     }
 
     public void startCooldown(PlantType plantType) {

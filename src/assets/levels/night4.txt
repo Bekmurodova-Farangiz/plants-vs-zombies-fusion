@@ -1,0 +1,12 @@
+# Night 4 - captains summon zombies from the ground, healers support them. 5 waves.
+name   = Captain's Call
+theme  = NIGHT
+coins  = 45
+graves = 6
+graveColumns = 3-8
+graveChance  = 0.30, 0.45
+wave   = 8  | 4.0 | NORMAL:0.60, HEALER:0.20, SUMMONER:0.20
+wave   = 10 | 3.4 | NORMAL:0.40, FAST:0.20, HEALER:0.20, SUMMONER:0.20
+wave   = 12 | 3.0 | NORMAL:0.30, FAST:0.20, HEALER:0.20, SUMMONER:0.20, JUMPER:0.10
+wave   = 15 | 2.5 | NORMAL:0.20, FAT:0.15, TANK:0.20, HEALER:0.15, SUMMONER:0.20, JUMPER:0.10
+wave   = 18 | 2.2 | NORMAL:0.15, FAST:0.10, FAT:0.10, TANK:0.25, HEALER:0.15, SUMMONER:0.15, JUMPER:0.10

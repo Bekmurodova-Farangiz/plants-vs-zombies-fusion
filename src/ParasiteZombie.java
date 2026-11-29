@@ -25,4 +25,9 @@ public class ParasiteZombie extends Zombie {
     public void specialAbility(GameBoard board) {
         // Parasite zombies apply their special effect during plant collisions.
     }
+
+    @Override
+    public int getScoreValue() {
+        return 20;
+    }
 }
