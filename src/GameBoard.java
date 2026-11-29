@@ -636,16 +636,26 @@ public class GameBoard extends Pane {
         return shovelModeActive;
     }
 
-    /** Removes the plant in this cell (no refund). The shovel is used once, then put away. */
+    /**
+     * Removes the plant in this cell (no refund). The shovel is used once, then put away.
+     * An INFECTED plant cannot be dug up: the parasite's damage stays on the board,
+     * so the shovel stays in the player's hand to choose another plant.
+     */
     public boolean digUpPlantAt(int row, int col) {
         BoardCell cell = cells[row][col];
-        shovelModeActive = false;
 
         if (!cell.isOccupied()) {
+            shovelModeActive = false;
             GameLogger.info("Nothing to dig up here.");
             return false;
         }
 
+        if (cell.getOccupant().isInfected()) {
+            GameLogger.info("An infected plant cannot be removed with the shovel.");
+            return false;
+        }
+
+        shovelModeActive = false;
         removePlant(cell.getOccupant());
         GameLogger.info("Dug up the plant at row " + row + ", col " + col);
         return true;

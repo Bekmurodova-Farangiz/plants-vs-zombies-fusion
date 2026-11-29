@@ -9,8 +9,8 @@ public enum PlantType {
             "Makes 25 sun every 10 seconds. Fuse a second Sunflower on it to double the sun."),
     WATER_PLANT("WaterPlant", "Water Plant", 50, 0, 2.5, "/assets/waterplant1.png",
             "Drops water every 10 seconds. Click the drop to collect it."),
-    BOMB_PLANT("BombPlant", "Bomb Plant", 100, 0, 5.0, "/assets/bombplant.png",
-            "Explodes after a short fuse and hurts every zombie around it."),
+    BOMB_PLANT("BombPlant", "Bomb Plant", 150, 0, 30.0, "/assets/bombplant.png",
+            "Explodes after a short fuse: 150 damage to every zombie in the 3x3 square around it. Recharges in 30 s."),
     ICE_PLANT("IcePlant", "Ice Plant", 75, 25, 3.0, "/assets/iceplant.png",
             "Shoots ice peas. A frozen zombie walks at half speed for a few seconds.");
 

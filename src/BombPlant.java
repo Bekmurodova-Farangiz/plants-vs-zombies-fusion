@@ -12,8 +12,10 @@ public class BombPlant extends Plant {
     private static final Duration FUSE_DURATION = Duration.seconds(2);
     private static final Duration FRAME_DURATION = Duration.millis(100);
     private static final int EXPLOSION_FRAME_COUNT = 3;
-    private static final int BLAST_DAMAGE = 250;
-    private static final BlastArea BLAST_AREA = BlastArea.rectangle(1, 2);
+    // Balance: a rare emergency tool. 150 damage kills normal / fast / jumper zombies,
+    // but Fat, Tank and Healer zombies survive. Area = its own cell + 1 cell around it (3x3).
+    private static final int BLAST_DAMAGE = 150;
+    private static final BlastArea BLAST_AREA = BlastArea.square(1);
     private static final double EXPLOSION_VISUAL_SCALE = 1.1;
 
     private final double frameWidth = EXPLOSION_SPRITE_SHEET.getWidth() / EXPLOSION_FRAME_COUNT;
@@ -31,7 +33,7 @@ public class BombPlant extends Plant {
 
         setPlantImage(IDLE_IMAGE_PATH);
         setShootingInterval(0);
-        setCooldown(5.0);
+        setCooldown(PlantType.BOMB_PLANT.getCooldown());
         setWaterCost(0);
     }
 

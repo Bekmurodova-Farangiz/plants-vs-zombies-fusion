@@ -38,7 +38,9 @@ public final class ResourceManagerTest {
             TestSuite.assertFalse(resources.isOnCooldown(PlantType.BOMB_PLANT), "no cooldown at the start");
             resources.startCooldown(PlantType.BOMB_PLANT);
             TestSuite.assertTrue(resources.isOnCooldown(PlantType.BOMB_PLANT), "cooldown after placing");
-            TestSuite.assertTrue(resources.getRemainingCooldownMillis(PlantType.BOMB_PLANT) <= 5000, "at most 5 s");
+            long maxMillis = (long) (PlantType.BOMB_PLANT.getCooldown() * 1000);
+            TestSuite.assertTrue(resources.getRemainingCooldownMillis(PlantType.BOMB_PLANT) <= maxMillis,
+                    "never longer than the bomb's cooldown");
         });
     }
 }
