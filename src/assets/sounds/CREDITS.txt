@@ -10,3 +10,5 @@ lose.wav       <- gameover2.wav
 shovel.wav     <- fall3.wav
 click.wav      <- coin5.wav
 coin.wav       <- coin2.wav
+whack.wav      <- hit2.wav
+oops.wav       <- error2.wav

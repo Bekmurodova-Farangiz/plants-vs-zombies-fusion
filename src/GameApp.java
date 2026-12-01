@@ -70,6 +70,7 @@ public class GameApp extends Application {
         ShopPage shopPage = new ShopPage(shop, progress);
         AlmanacPage almanacPage = new AlmanacPage();
         SeedSelectPage seedSelectPage = new SeedSelectPage();
+        MiniGamesPage miniGamesPage = new MiniGamesPage(shop.getMiniGames(), progress);
         // We keep the current level / difficulty / score tracker inside arrays so inner lambdas can modify them.
         // This is a common trick in Java when lambdas need a mutable reference.
         final Level[] activeLevelRef = {null};
@@ -168,6 +169,27 @@ public class GameApp extends Application {
         shopPage.setOnPurchase(() -> soundManager.play(SoundEffect.COIN));
         shopPage.getBackButton().setOnAction(e -> {
             showScreen(contentLayer, globalBg, menuBackgroundPath, menu);
+        });
+
+        // ---- Mini games: bought in the shop, played from their own menu ----
+        menu.getMiniGamesButton().setOnAction(e -> {
+            miniGamesPage.refresh();
+            showScreen(contentLayer, globalBg, menuBackgroundPath, miniGamesPage);
+        });
+        miniGamesPage.getBackButton().setOnAction(e -> {
+            showScreen(contentLayer, globalBg, menuBackgroundPath, menu);
+        });
+        miniGamesPage.setOnPlay(game -> {
+            Runnable backToList = () -> {
+                miniGamesPage.refresh();
+                showScreen(contentLayer, globalBg, menuBackgroundPath, miniGamesPage);
+            };
+            // The mini game only knows this context object, never GameApp itself.
+            MiniGameContext context = new MiniGameContext(soundManager, progress, score -> {
+                progress.addCoins(game.coinsForScore(score));
+                progress.submitScore(game.getBestScoreKey(), score);
+            }, backToList);
+            contentLayer.getChildren().setAll(game.launch(context));
         });
 
         menu.getAlmanacButton().setOnAction(e -> {

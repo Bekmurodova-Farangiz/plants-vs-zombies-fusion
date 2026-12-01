@@ -16,6 +16,7 @@ public class MenuPage extends VBox {
     private final Button nightModeButton;
     private final Button shopButton;
     private final Button almanacButton;
+    private final Button miniGamesButton;
     private final Button settingsButton;
     private final Button quitButton;
 
@@ -32,6 +33,7 @@ public class MenuPage extends VBox {
         nightModeButton = createMenuButton("/assets/menu_buttons/night_mode_button.png", "Night Mode");
         shopButton = createTextMenuButton("Shop");
         almanacButton = createTextMenuButton("Almanac");
+        miniGamesButton = createTextMenuButton("Mini Games");
         settingsButton = createMenuButton("/assets/menu_buttons/settings_button.png", "Settings");
         quitButton = createMenuButton("/assets/menu_buttons/quit_button.png", "Quit");
 
@@ -40,7 +42,7 @@ public class MenuPage extends VBox {
         setPrefSize(1600, 900);
         setMaxSize(1600, 900); // giving it the full game-surface size
 
-        HBox extraButtons = new HBox(16, shopButton, almanacButton);
+        HBox extraButtons = new HBox(16, miniGamesButton, shopButton, almanacButton);
         extraButtons.setAlignment(Pos.CENTER);
 
         getChildren().addAll(titleLabel, dayModeButton, nightModeButton, extraButtons, settingsButton, quitButton);
@@ -133,6 +135,10 @@ public class MenuPage extends VBox {
 
     public Button getShopButton() {
         return shopButton;
+    }
+
+    public Button getMiniGamesButton() {
+        return miniGamesButton;
     }
 
     public Button getAlmanacButton() {

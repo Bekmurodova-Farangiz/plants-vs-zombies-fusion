@@ -15,7 +15,7 @@ public final class SaveManagerTest {
             progress.addCoins(42);
             progress.unlockUpTo(LevelType.DAY, 3);
             progress.submitScore("day1", 777);
-            progress.addUpgrade("deep_freeze");
+            progress.addItem("deep_freeze");
             progress.setVolume(0.25);
             progress.setDifficulty(Difficulty.HARD);
             progress.setMuted(true);
@@ -27,7 +27,7 @@ public final class SaveManagerTest {
             TestSuite.assertEquals(3, loaded.getUnlockedCount(LevelType.DAY), "day unlocked");
             TestSuite.assertEquals(1, loaded.getUnlockedCount(LevelType.NIGHT), "night unchanged");
             TestSuite.assertEquals(777, loaded.getBestScore("day1"), "best score");
-            TestSuite.assertTrue(loaded.ownsUpgrade("deep_freeze"), "upgrade");
+            TestSuite.assertTrue(loaded.ownsItem("deep_freeze"), "upgrade");
             TestSuite.assertEquals(0.25, loaded.getVolume(), 0.0001, "volume");
             TestSuite.assertEquals(Difficulty.HARD, loaded.getDifficulty(), "difficulty");
             TestSuite.assertTrue(loaded.isMuted(), "muted");

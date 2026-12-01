@@ -1067,6 +1067,15 @@ public class GameBoard extends Pane {
         return movableEntities;
     }
 
+    // Same idea with Damageable: Plant and Zombie are different class trees,
+    // but both are Damageable, so they fit in one List<Damageable>.
+    public List<Damageable> getDamageableEntities() {
+        List<Damageable> damageableEntities = new ArrayList<>();
+        damageableEntities.addAll(plants);
+        damageableEntities.addAll(zombies);
+        return damageableEntities;
+    }
+
     public void printEntityCollections() {
         PolymorphismUtils.printEntities(getZombiesSnapshot());
         PolymorphismUtils.printEntities(getPlantsSnapshot());

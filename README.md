@@ -31,7 +31,8 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Campaign: 10 levels (Day 1-5, Night 1-5) unlocked one by one, loaded from text files in `src/assets/levels`
 - Save / load of progress, best scores, coins, upgrades and settings (`~/.plantz-vs-zombiie-fusion/progress.properties`)
 - Background autosave thread
-- Coins and an upgrade shop (Sharp Peas, Cheap Sunflowers, Strong Cage, Morning Sun, Deep Freeze)
+- Coins and a shop with two tabs: upgrades (Sharp Peas, Cheap Sunflowers, Strong Cage, Morning Sun, Deep Freeze)
+- Mini games bought with coins in the shop, played from the "Mini Games" menu: Whack-a-Zombie, Sun Catcher
 - New plant: Ice Plant (slows zombies, with its own shooting animation), plus a Shovel to dig up plants
 - New zombies: Jumper Zombie (jumps over the first plant) and Healer Zombie (heals nearby zombies)
 - Sound effects (Kenney.nl, CC0) with a volume setting and a mute switch
@@ -47,7 +48,8 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Modularity
 - Reuse
 - Subtyping
-- Interfaces + abstract classes (`Upgrade`, `AbstractUpgrade`)
+- Interfaces + abstract classes (`Purchasable`, `Upgrade`, `AbstractUpgrade`, `MiniGame`)
+- Template Method pattern (`MiniGame.launch`)
 - Own generic class with a bounded type parameter (`Registry<K extends Enum<K>, T>`)
 - Observer pattern (`GameEventListener`: score, sound and campaign listen to `GameBoard`)
 - Custom checked exception (`InvalidLevelFileException`)

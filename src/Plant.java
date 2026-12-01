@@ -6,7 +6,7 @@ import javafx.scene.image.ImageView;
 //import javafx.scene.paint.Color;
 //import javafx.scene.shape.Rectangle;
 
-public abstract class Plant {
+public abstract class Plant implements Damageable {
 
     private static final double DEFAULT_VIEW_SIZE = Math.min(BoardMetrics.CELL_WIDTH, BoardMetrics.CELL_HEIGHT) * 0.83;
     private static final Image DEFAULT_IMAGE = ImageAssets.load("/assets/peashooter.png");
@@ -41,6 +41,7 @@ public abstract class Plant {
         infected = false;
 
     }
+    @Override
     public void takeDamage(int damage) {
         if (damage <= 0) {
             return;
@@ -58,14 +59,17 @@ public abstract class Plant {
         health += amount;
     }
 
+    @Override
     public int getHealth() {
         return health;
     }
 
+    @Override
     public boolean isAlive() {
         return health > 0;
     }
 
+    @Override
     public boolean isDead() {
         return !isAlive();
     }

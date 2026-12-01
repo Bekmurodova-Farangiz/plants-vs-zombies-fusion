@@ -8,7 +8,9 @@ public enum SoundEffect {
     LOSE("lose.wav"),
     SHOVEL("shovel.wav"),
     CLICK("click.wav"),
-    COIN("coin.wav");
+    COIN("coin.wav"),
+    WHACK("whack.wav"),
+    OOPS("oops.wav");
 
     private final String fileName;
 

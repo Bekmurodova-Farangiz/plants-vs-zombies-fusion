@@ -5,7 +5,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
-public abstract class Zombie implements Movable, Attackable {
+public abstract class Zombie implements Movable, Attackable, Damageable {
 
     private static final Image DEFAULT_IMAGE = ImageAssets.load("/assets/zombie.png");
     private static final Image CAGE_IMAGE = ImageAssets.load("/assets/cage.png");
@@ -74,6 +74,7 @@ public abstract class Zombie implements Movable, Attackable {
         return bodyView;
     }
 
+    @Override
     public void takeDamage(int damage) {
         if (damage <= 0) {
             return;
@@ -96,14 +97,17 @@ public abstract class Zombie implements Movable, Attackable {
         return maxHealth;
     }
 
+    @Override
     public int getHealth() {
         return health;
     }
 
+    @Override
     public boolean isAlive() {
         return health > 0;
     }
 
+    @Override
     public boolean isDead() {
         return !isAlive();
     }

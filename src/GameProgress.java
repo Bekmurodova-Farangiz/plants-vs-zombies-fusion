@@ -22,7 +22,8 @@ public final class GameProgress {
 
     private final Map<LevelType, Integer> unlockedLevels = new EnumMap<>(LevelType.class);
     private final Map<String, Integer> bestScores = new HashMap<>();
-    private final Set<String> ownedUpgrades = new LinkedHashSet<>();
+    // Ids of everything bought in the shop (upgrades AND mini games).
+    private final Set<String> ownedItems = new LinkedHashSet<>();
     private int coins;
     private double volume = DEFAULT_VOLUME;
     private Difficulty difficulty = Difficulty.MEDIUM;
@@ -70,7 +71,7 @@ public final class GameProgress {
         return false;
     }
 
-    // ---------- coins and upgrades ----------
+    // ---------- coins and shop items (upgrades + mini games) ----------
 
     public synchronized int getCoins() {
         return coins;
@@ -94,12 +95,12 @@ public final class GameProgress {
         return true;
     }
 
-    public synchronized boolean ownsUpgrade(String upgradeId) {
-        return ownedUpgrades.contains(upgradeId);
+    public synchronized boolean ownsItem(String itemId) {
+        return ownedItems.contains(itemId);
     }
 
-    public synchronized void addUpgrade(String upgradeId) {
-        if (ownedUpgrades.add(upgradeId)) {
+    public synchronized void addItem(String itemId) {
+        if (ownedItems.add(itemId)) {
             dirty = true;
         }
     }
@@ -175,7 +176,8 @@ public final class GameProgress {
         properties.setProperty("coins", String.valueOf(coins));
         properties.setProperty("volume", String.valueOf(volume));
         properties.setProperty("difficulty", difficulty.name());
-        properties.setProperty("upgrades", String.join(",", ownedUpgrades));
+        // The key is still called "upgrades" so old save files keep working.
+        properties.setProperty("upgrades", String.join(",", ownedItems));
         properties.setProperty("muted", String.valueOf(muted));
 
         List<String> loadoutNames = new ArrayList<>();
@@ -220,7 +222,7 @@ public final class GameProgress {
         String upgrades = properties.getProperty("upgrades", "");
         for (String id : upgrades.split(",")) {
             if (!id.isBlank()) {
-                progress.ownedUpgrades.add(id.trim());
+                progress.ownedItems.add(id.trim());
             }
         }
 

@@ -19,6 +19,8 @@ public final class AllTests {
         ShopTest.run(suite);
         System.out.println("SaveManagerTest");
         SaveManagerTest.run(suite);
+        System.out.println("DamageableTest");
+        DamageableTest.run(suite);
 
         System.out.println();
         System.out.println(suite.getPassed() + " passed, " + suite.getFailures().size() + " failed");
