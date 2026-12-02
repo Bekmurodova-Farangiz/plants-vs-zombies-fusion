@@ -1,6 +1,5 @@
 package pvz.model.plant;
 
-import javafx.animation.Timeline;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
@@ -18,12 +17,14 @@ public abstract class Plant implements Damageable {
     private static final Image DEFAULT_IMAGE = ImageAssets.load("/assets/peashooter.png");
     private static final double INFECTED_OPACITY = 0.6;
     private static final double INFECTED_ROTATION_DEGREES = -7.0;
+    private static final double NO_SHOT_ON_THE_WAY = -1;
 
     private final ImageView view;
     private int health;
     private int row;
     private int col;
-    private Timeline shootingTimeline;
+    private double secondsSinceLastShot;
+    private double windUpSecondsLeft = NO_SHOT_ON_THE_WAY;
     private int cost;
     private double shootingInterval;
     private double cooldown;
@@ -143,7 +144,6 @@ public abstract class Plant implements Damageable {
         }
 
         infected = true;
-        stopShooting();
         onInfected();
         applyInfectedVisualEffect();
     }
@@ -161,7 +161,6 @@ public abstract class Plant implements Damageable {
     public void onGameResumed(GameBoard board) {
     }
     public void onGameEnded() {
-        stopShooting();
     }
 
     /**
@@ -179,14 +178,55 @@ public abstract class Plant implements Damageable {
 
     public abstract void specialAbility(GameBoard board);
 
-    public void setShootingTimeline(Timeline shootingTimeline) {
-        this.shootingTimeline = shootingTimeline;
+    /**
+     * Called by the board every game step (TICK_SECONDS) while the plant is alive and
+     * not infected. Template Method: the fixed part (a shot that is winding up) is here
+     * and cannot be overridden; each plant adds its own timing in onUpdate(...).
+     */
+    public final void update(GameBoard board, double seconds) {
+        if (windUpSecondsLeft != NO_SHOT_ON_THE_WAY) {
+            windUpSecondsLeft -= seconds;
+            if (windUpSecondsLeft <= 1e-9) {
+                windUpSecondsLeft = NO_SHOT_ON_THE_WAY;
+                releaseShot(board);
+            }
+        }
+
+        onUpdate(board, seconds);
     }
 
-    public void stopShooting() {
-        if (shootingTimeline != null) {
-            shootingTimeline.stop();
+    /** Hook for plants with their own timing (sun, water, the bomb's fuse). Default: nothing. */
+    protected void onUpdate(GameBoard board, double seconds) {
+    }
+
+    /**
+     * A shooter calls this from act(): the bullet leaves the barrel after this many
+     * seconds of game time (while the "charging" pictures are shown).
+     */
+    protected void startWindUp(double seconds) {
+        windUpSecondsLeft = seconds;
+    }
+
+    /** Hook: the wind-up is over, create the bullet(s). Default: nothing. */
+    protected void releaseShot(GameBoard board) {
+    }
+
+    /**
+     * Counts the time for automatic shooting.
+     * @return true once every getShootingInterval() seconds (never for plants that do not shoot)
+     */
+    public boolean tickShotTimer(double seconds) {
+        if (shootingInterval <= 0) {
+            return false;
         }
+
+        secondsSinceLastShot += seconds;
+        if (secondsSinceLastShot < shootingInterval - 1e-9) {
+            return false;
+        }
+
+        secondsSinceLastShot -= shootingInterval;
+        return true;
     }
     public int getCost() {
         return cost;

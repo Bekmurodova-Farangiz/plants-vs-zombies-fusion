@@ -22,8 +22,8 @@ public final class PlantFactory {
     static {
         registerPlant(PlantType.PEA_SHOOTER, (row, col, board) -> new PeaShooter(row, col));
         registerPlant(PlantType.WALL_PLANT, (row, col, board) -> new WallPlant(row, col));
-        registerPlant(PlantType.SUNFLOWER, Sunflower::new);
-        registerPlant(PlantType.WATER_PLANT, WaterPlant::new);
+        registerPlant(PlantType.SUNFLOWER, (row, col, board) -> new Sunflower(row, col));
+        registerPlant(PlantType.WATER_PLANT, (row, col, board) -> new WaterPlant(row, col));
         registerPlant(PlantType.BOMB_PLANT, (row, col, board) -> new BombPlant(row, col));
         registerPlant(PlantType.ICE_PLANT, (row, col, board) -> new IcePlant(row, col));
     }

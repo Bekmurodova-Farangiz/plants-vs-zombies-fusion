@@ -3,10 +3,6 @@ package pvz.model.game;
 import java.util.ArrayList;
 import java.util.List;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.util.Duration;
-
 import pvz.model.entity.Bullet;
 import pvz.model.entity.IceBullet;
 import pvz.model.plant.Plant;
@@ -22,8 +18,6 @@ import pvz.util.PolymorphismUtils;
  */
 final class CombatSystem {
 
-    private static final Duration ZOMBIE_TICK = Duration.millis(50);
-
     private final GameBoard board;
     private final BoardState state;
     private final MatchModifiers modifiers;
@@ -36,27 +30,28 @@ final class CombatSystem {
 
     // ---------- plants shooting ----------
 
-    /** Starts the plant's automatic shooting timer (it only shoots when a zombie is in its lane). */
-    void startShooting(Plant plant) {
-        if (plant == null || plant.isInfected() || plant.getShootingInterval() <= 0 || board.isMatchEnded()) {
-            return;
+    /**
+     * One game step for every plant: its own timers (sun, water, the bomb's fuse)
+     * and automatic shooting, which only happens when a zombie is in its lane.
+     * Loops over a copy because a plant may leave the board here (the bomb).
+     */
+    void updatePlants(double seconds) {
+        for (Plant plant : new ArrayList<>(state.getPlants())) {
+            if (board.isMatchEnded()) {
+                return;
+            }
+            if (plant.isDead() || plant.isInfected() || !state.getPlants().contains(plant)) {
+                continue;
+            }
+
+            // Template Method + dynamic binding: each plant's own onUpdate(...) runs inside update(...).
+            plant.update(board, seconds);
+
+            if (plant.tickShotTimer(seconds) && state.hasZombieInLane(plant.getRow())) {
+                // Dynamic binding: each plant subclass decides what "acting" means.
+                plant.act(board);
+            }
         }
-        Timeline shooter = new Timeline(
-            new KeyFrame(Duration.seconds(plant.getShootingInterval()), e -> {
-                if (board.isMatchEnded() || plant.isDead() || plant.isInfected() || !state.getPlants().contains(plant)) {
-                    return;
-                }
-
-                if (state.hasZombieInLane(plant.getRow())) {
-                    // Dynamic binding: each plant subclass decides what "acting" means.
-                    plant.act(board);
-                }
-            })
-        );
-
-        shooter.setCycleCount(Timeline.INDEFINITE);
-        plant.setShootingTimeline(shooter);
-        shooter.play();
     }
 
     void fireBulletFromPlant(Plant plant) {
@@ -153,34 +148,31 @@ final class CombatSystem {
 
     // ---------- zombies walking ----------
 
-    /** Starts the zombie's own 50 ms timer: status effects, plant contact, moving, reaching the house. */
-    void startZombieLoop(Zombie zombie) {
-        Timeline timeline = new Timeline(
-            new KeyFrame(ZOMBIE_TICK, e -> {
-                if (board.isMatchEnded()) {
-                    zombie.stopAllActions();
-                    return;
-                }
+    /**
+     * One game step for every zombie: status effects (and special abilities),
+     * plant contact, moving, reaching the house.
+     * Loops over a copy because zombies can be added here (the Summon Captain).
+     */
+    void updateZombies() {
+        for (Zombie zombie : new ArrayList<>(state.getZombies())) {
+            if (board.isMatchEnded()) {
+                return;
+            }
 
-                zombie.updateStatusEffects();
+            zombie.updateStatusEffects();
 
-                if (zombie.isTrapped()) {
-                    return;
-                }
+            if (zombie.isTrapped()) {
+                continue;
+            }
 
-                if (touchesPlant(zombie)) {
-                    zombie.stopMoving();   // touching a plant -> no movement
-                } else {
-                    zombie.startMoving();  // not touching -> movement happens
-                    zombie.act(board);
-                    checkReachedHouse(zombie);
-                }
-            })
-        );
-
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        zombie.setMovementTimeline(timeline);
-        timeline.play();
+            if (touchesPlant(zombie)) {
+                zombie.stopMoving();   // touching a plant -> no movement
+            } else {
+                zombie.startMoving();  // not touching -> movement happens
+                zombie.act(board);
+                checkReachedHouse(zombie);
+            }
+        }
     }
 
     /** True if the zombie is blocked by a plant. Loops over a copy because a plant may die here. */

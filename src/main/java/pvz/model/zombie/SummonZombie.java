@@ -21,8 +21,8 @@ import pvz.model.game.GameBoard;
  */
 class SummonZombie extends Zombie {
 
-    // The board updates each zombie every 50 ms (see GameBoard.startGameLoop).
-    private static final int TICK_MILLIS = 50;
+    // The board updates each zombie every game step of 50 ms (see GameBoard.TICK_SECONDS).
+    private static final int TICK_MILLIS = (int) Math.round(GameBoard.TICK_SECONDS * 1000);
     private static final int SUMMON_DELAY_MILLIS = 10_000;
     private static final int SUMMON_DELAY_TICKS = SUMMON_DELAY_MILLIS / TICK_MILLIS;
 
