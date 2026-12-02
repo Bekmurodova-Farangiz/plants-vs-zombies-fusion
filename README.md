@@ -1,6 +1,7 @@
 # Plants vs Zombies Fusion
 
 [![CI](https://github.com/Bekmurodova-Farangiz/plants-vs-zombies-fusion/actions/workflows/ci.yml/badge.svg)](https://github.com/Bekmurodova-Farangiz/plants-vs-zombies-fusion/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Bekmurodova-Farangiz/plants-vs-zombies-fusion)](https://github.com/Bekmurodova-Farangiz/plants-vs-zombies-fusion/releases/latest)
 
 A JavaFX tower-defense game inspired by the classic Plants vs Zombies, developed using Object-Oriented Programming principles.
 
@@ -16,12 +17,13 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Object-Oriented Programming (OOP)
 - Maven (build automation)
 - JUnit 5 (unit tests) + JaCoCo (test coverage)
-- GitHub Actions (continuous integration)
+- GitHub Actions (continuous integration and release pipeline)
+- jpackage (stand-alone apps for Windows, macOS and Linux)
 - Git / GitHub
 
 ## Main Features
 
-- Real-time gameplay using JavaFX Timeline
+- Real-time gameplay driven by one fixed-step game loop (a 50 ms tick)
 - Multiple plant classes with unique abilities
 - Multiple zombie enemy types
 - Day Mode and Night Mode
@@ -94,7 +96,29 @@ It demonstrates software engineering concepts through a fully interactive real-t
 ### Victory Screen
 <img src="https://raw.githubusercontent.com/Bekmurodova-Farangiz/plants-vs-zombies-fusion/main/screenshots/victory.jpg" width="800">
 
-## How to Run
+## Download and Play
+
+No Java or Maven needed: open the
+[latest release](https://github.com/Bekmurodova-Farangiz/plants-vs-zombies-fusion/releases/latest)
+and download the file for your computer.
+
+| Computer | File | How to start |
+|---|---|---|
+| Windows | `PlantzVsZombiieFusion-<version>-windows-x64.zip` | unzip, open the folder, double-click `PlantzVsZombiieFusion.exe` |
+| Mac with Apple chip (M1 or newer) | `PlantzVsZombiieFusion-<version>-macos-arm64.zip` | unzip, move `PlantzVsZombiieFusion.app` to Applications, open it (see the note below) |
+| Linux | `PlantzVsZombiieFusion-<version>-linux-x64.tar.gz` | `tar -xzf` it, then run `PlantzVsZombiieFusion/bin/PlantzVsZombiieFusion` |
+
+The apps are not signed with a paid Apple or Microsoft certificate, so the first start shows a warning:
+
+- **macOS:** if it says the app "cannot be opened" or "is damaged", run this once in Terminal:
+  `xattr -dr com.apple.quarantine /Applications/PlantzVsZombiieFusion.app`
+  (or allow it in System Settings → Privacy & Security → "Open Anyway").
+- **Windows:** in the SmartScreen window click "More info" → "Run anyway".
+
+Your progress is saved in `~/.plantz-vs-zombiie-fusion/` in your home folder,
+so it is kept when you install a newer version.
+
+## How to Run from the Source Code
 
 Requirements: **JDK 21** and **Maven** (on macOS: `brew install maven`).
 Maven downloads JavaFX and JUnit by itself, so no JavaFX SDK is needed.
@@ -103,7 +127,11 @@ Maven downloads JavaFX and JUnit by itself, so no JavaFX SDK is needed.
 mvn javafx:run    # start the game
 mvn test          # run all unit tests
 mvn verify        # full build + tests (the same check the CI runs)
+mvn package       # also builds target/plantz-vs-zombiie-fusion-<version>-all.jar
+java -jar target/plantz-vs-zombiie-fusion-1.0.0-all.jar   # start the game without Maven
 ```
+
+The `-all` jar contains JavaFX for the operating system it was built on.
 
 ### Project layout (standard Maven layout)
 
@@ -113,6 +141,8 @@ src/main/java/pvz/              game source code, one package per responsibility
 src/main/resources/assets/      images, sounds and level files
 src/test/java/pvz/              JUnit 5 tests (same packages as the classes they test)
 .github/workflows/ci.yml        continuous integration pipeline
+.github/workflows/release.yml   release pipeline (builds the downloads)
+CHANGELOG.md                    what changed in every version
 ```
 
 ### Packages
@@ -148,6 +178,56 @@ Every push and pull request starts the GitHub Actions workflow in
 installs JDK 21, and runs `mvn -B verify` (compile + all JUnit tests).
 The badge at the top of this page shows the result of the latest run, and the
 test reports are kept as a downloadable artifact of every run.
+
+## Releases and Deployment
+
+Versions follow [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH
+(PATCH = bug fixes, MINOR = new features, MAJOR = incompatible changes, for example a
+save file the old version cannot read). Every version is described in
+[CHANGELOG.md](CHANGELOG.md).
+
+**How a release is made**
+
+1. On a branch: set the new `<version>` in `pom.xml` and add its section to `CHANGELOG.md`.
+2. Pull request → review by the other team member → merge into `main` (CI must be green).
+3. Tag the merged commit and push the tag:
+   ```sh
+   git switch main && git pull
+   git tag -a v1.0.0 -m "Plantz Vs Zombiie Fusion 1.0.0"
+   git push origin v1.0.0
+   ```
+4. The tag starts `.github/workflows/release.yml`. It checks that the tag matches
+   `pom.xml`, then on three machines (Windows, macOS, Linux) runs all tests, builds the
+   `-all` jar, and turns it into a stand-alone app with `jpackage` (only the Java
+   modules the game needs, found with `jdeps`). The last job publishes the GitHub
+   Release with the three downloads and the notes from `CHANGELOG.md`.
+
+**Deployment**: where each part runs.
+
+```mermaid
+flowchart LR
+    subgraph DEV["Developer Mac (Farangiz / Durbek)"]
+        SRC["source code<br/>+ Maven + JDK 21"]
+    end
+    subgraph GH["GitHub"]
+        REPO["repository<br/>(main, branches, tags)"]
+        subgraph ACT["GitHub Actions runners"]
+            CI["ci.yml<br/>ubuntu: mvn verify"]
+            REL["release.yml<br/>windows / macos / ubuntu:<br/>mvn verify + jpackage"]
+        end
+        RELEASE["GitHub Release<br/>3 downloads"]
+    end
+    subgraph PLAYER["Player's computer"]
+        APP["PlantzVsZombiieFusion app<br/>(game.jar + Java runtime + JavaFX)"]
+        SAVE[("~/.plantz-vs-zombiie-fusion/<br/>progress.properties")]
+    end
+    SRC -- "git push / pull request" --> REPO
+    REPO -- "every push" --> CI
+    REPO -- "tag v*" --> REL
+    REL -- "publishes" --> RELEASE
+    RELEASE -- "download" --> APP
+    APP -- "load / autosave" --> SAVE
+```
 
 ## Tests
 
