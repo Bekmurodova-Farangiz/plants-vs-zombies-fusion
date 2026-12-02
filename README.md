@@ -1,5 +1,7 @@
 # Plants vs Zombies Fusion
 
+[![CI](https://github.com/Bekmurodova-Farangiz/plants-vs-zombies-fusion/actions/workflows/ci.yml/badge.svg)](https://github.com/Bekmurodova-Farangiz/plants-vs-zombies-fusion/actions/workflows/ci.yml)
+
 A JavaFX tower-defense game inspired by the classic Plants vs Zombies, developed using Object-Oriented Programming principles.
 
 ## Overview
@@ -12,6 +14,9 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Java
 - JavaFX
 - Object-Oriented Programming (OOP)
+- Maven (build automation)
+- JUnit 5 (unit tests)
+- GitHub Actions (continuous integration)
 - Git / GitHub
 
 ## Main Features
@@ -28,7 +33,7 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Win / Lose screens
 - Settings menu
 - "Choose your plants" screen before every level (up to 10 plants; the choice is remembered)
-- Campaign: 10 levels (Day 1-5, Night 1-5) unlocked one by one, loaded from text files in `src/assets/levels`
+- Campaign: 10 levels (Day 1-5, Night 1-5) unlocked one by one, loaded from text files in `src/main/resources/assets/levels`
 - Save / load of progress, best scores, coins, upgrades and settings (`~/.plantz-vs-zombiie-fusion/progress.properties`)
 - Background autosave thread
 - Coins and a shop with two tabs: upgrades (Sharp Peas, Cheap Sunflowers, Strong Cage, Morning Sun, Deep Freeze)
@@ -55,7 +60,7 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - Custom checked exception (`InvalidLevelFileException`)
 - File I/O with try-with-resources (`LevelLoader`, `SaveManager`)
 - Threads (`AutoSaver` + `Platform.runLater`, sound worker thread)
-- Unit tests (`test/`, run with `./run_tests.sh`)
+- Unit tests with JUnit 5 (`src/test/java`, run with `mvn test`)
 
 ## Project Architecture
 
@@ -89,31 +94,32 @@ It demonstrates software engineering concepts through a fully interactive real-t
 
 ## How to Run
 
-1. Install JDK 21 and a JavaFX SDK.
-2. Either set `JAVAFX_HOME` to your JavaFX SDK folder or place `javafx-sdk-*` next to this project.
-3. Build with:
+Requirements: **JDK 21** and **Maven** (on macOS: `brew install maven`).
+Maven downloads JavaFX and JUnit by itself, so no JavaFX SDK is needed.
 
 ```sh
-./build.sh
+mvn javafx:run    # start the game
+mvn test          # run all unit tests
+mvn verify        # full build + tests (the same check the CI runs)
 ```
 
-4. Run with:
+### Project layout (standard Maven layout)
 
-```sh
-./run.sh
+```
+pom.xml                         build configuration and dependencies
+src/main/java/                  game source code
+src/main/resources/assets/      images, sounds and level files
+src/test/java/                  JUnit 5 tests
+.github/workflows/ci.yml        continuous integration pipeline
 ```
 
-5. Run the unit tests with:
+## Continuous Integration
 
-```sh
-./run_tests.sh
-```
-
-The scripts automatically look for JavaFX in:
-
-- `JAVAFX_HOME`
-- `../javafx-sdk-*`
-- `~/Desktop/javafx-sdk-*`
+Every push and pull request starts the GitHub Actions workflow in
+`.github/workflows/ci.yml`. It checks out the code on a fresh Ubuntu machine,
+installs JDK 21, and runs `mvn -B verify` (compile + all JUnit tests).
+The badge at the top of this page shows the result of the latest run, and the
+test reports are kept as a downloadable artifact of every run.
 
 ## Future Improvements
 
