@@ -168,35 +168,19 @@ final class SpawnController {
         );
 
         positionZombie(zombie, location);
-        // Clicking a zombie uses the cage on it (if the cage is in the player's hand).
-        zombie.getView().setOnMouseClicked(event -> {
-            if (board.tryUseCageOnZombie(zombie)) {
-                event.consume();
-            }
-        });
-
         zombie.onSpawn(board);
         state.getZombies().add(zombie);
-        board.addView(zombie.getView());
         return zombie;
     }
 
+    /** Puts the zombie at the right edge of its row, or centred on its grave. (Its row sets its height.) */
     private void positionZombie(Zombie zombie, SpawnLocation location) {
-        double zombieWidth = zombie.getVisualWidth();
-        double x;
-
         if (location.fromGrave) {
             double cellCenterX = (location.column * BoardMetrics.CELL_WIDTH) + (BoardMetrics.CELL_WIDTH / 2.0);
-            x = cellCenterX - (zombieWidth / 2.0);
+            zombie.setX(cellCenterX - (Zombie.BODY_SIZE / 2.0));
         } else {
-            x = (BoardMetrics.COLUMNS * BoardMetrics.CELL_WIDTH) - zombieWidth;
+            zombie.setX((BoardMetrics.COLUMNS * BoardMetrics.CELL_WIDTH) - Zombie.BODY_SIZE);
         }
-
-        double y = (location.row * BoardMetrics.CELL_HEIGHT) + 10;
-
-        zombie.getView().setTranslateX(x);
-        zombie.getView().setTranslateY(y);
-        zombie.getView().setMouseTransparent(false);
     }
 
     // ---------- where a zombie appears ----------

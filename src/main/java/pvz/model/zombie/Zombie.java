@@ -1,11 +1,5 @@
 package pvz.model.zombie;
 
-import javafx.scene.Node;
-import javafx.scene.effect.ColorAdjust;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
-
 import pvz.model.entity.Attackable;
 import pvz.model.entity.Damageable;
 import pvz.model.entity.Movable;
@@ -13,23 +7,29 @@ import pvz.model.game.BoardMetrics;
 import pvz.model.game.GameBoard;
 import pvz.model.plant.Plant;
 import pvz.util.GameLogger;
-import pvz.util.ImageAssets;
 
+/**
+ * A zombie walking left along its row: position, health, speed, status effects.
+ *
+ * MODEL only: no pictures here. Its sprite in pvz.ui.board reads x, row, type,
+ * isTrapped(), isSlowed(), getAnimationFrame(), ... and draws it.
+ */
 public abstract class Zombie implements Movable, Attackable, Damageable {
 
-    private static final Image DEFAULT_IMAGE = ImageAssets.load("/assets/zombie.png");
-    private static final Image CAGE_IMAGE = ImageAssets.load("/assets/cage.png");
-    private static final double VIEW_WIDTH = 130;
-    private static final double VIEW_HEIGHT = 130;
+    /** Normal body size on the board (a zombie is drawn and collides as a 130 x 130 square). */
+    public static final double BODY_SIZE = 130;
     private static final int DEFAULT_SCORE_VALUE = 10;
+    private static final double HEAL_GLOW_SECONDS = 0.6;
+    private static final double RISE_SECONDS = 0.8;
 
-    private final Pane view;
-    private final ImageView bodyView;
-    private final ImageView cageView;
+    private final ZombieType type;
+    private double x;               // left edge of the zombie, in board pixels
+    private double bodyWidth = BODY_SIZE;
+    private double scale = 1.0;
     private int health;
     private int maxHealth;
     private boolean moving;
-    private int row;
+    private final int row;
     private double speed;
     private int attackDamage;
     private long trappedUntilMillis;
@@ -38,50 +38,69 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
     private double slowFactor = 1.0;
     private long slowedUntilMillis;
     private long pausedSlowRemainingMillis;
+    // Short visual states (counted in game time, read by the sprite)
+    private double healGlowSecondsLeft;
+    private double riseSecondsLeft;
 
-    //constructor
-    public Zombie(int row) {
-        bodyView = new ImageView(DEFAULT_IMAGE);
-        bodyView.setFitWidth(VIEW_WIDTH);
-        bodyView.setFitHeight(VIEW_HEIGHT);
-        bodyView.setPreserveRatio(true);
-
-        cageView = new ImageView(CAGE_IMAGE);
-        cageView.setFitWidth(BoardMetrics.CELL_WIDTH);
-        cageView.setFitHeight(BoardMetrics.CELL_HEIGHT);
-        cageView.setPreserveRatio(true);
-        cageView.setVisible(false);
-        cageView.setMouseTransparent(true);
-
-        view = new Pane();
-        view.setPrefSize(VIEW_WIDTH, VIEW_HEIGHT);
-        view.setMinSize(VIEW_WIDTH, VIEW_HEIGHT);
-        view.setMaxSize(VIEW_WIDTH, VIEW_HEIGHT);
-        view.resize(VIEW_WIDTH, VIEW_HEIGHT);
-        view.setPickOnBounds(false);
-        view.setMouseTransparent(true);
-
-        bodyView.setLayoutX(0);
-        bodyView.setLayoutY(0);
-        cageView.setLayoutX((VIEW_WIDTH - BoardMetrics.CELL_WIDTH) / 2.0);
-        cageView.setLayoutY((VIEW_HEIGHT - BoardMetrics.CELL_HEIGHT) / 2.0);
-        view.getChildren().addAll(bodyView, cageView);
-
+    public Zombie(int row, ZombieType type) {
+        this.row = row;
+        this.type = type;
         health = 100;
         maxHealth = health;
         moving = true;
-        this.row = row;
         speed = 1.0;
         attackDamage = 1;
     }
 
-    public Node getView() {
-        return view;
+    public ZombieType getType() {
+        return type;
     }
 
-    public ImageView getBodyView() {
-        return bodyView;
+    // ---------- position and size ----------
+
+    public double getX() {
+        return x;
     }
+
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    /** Top of the zombie's 130 x 130 box: 10 px below the top of its row. */
+    public double getY() {
+        return row * BoardMetrics.CELL_HEIGHT + 10;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    /** Drawing / body size factor: 1.0 normally, bigger for the Summon Captain. */
+    public double getScale() {
+        return scale;
+    }
+
+    /** Makes the zombie bigger or smaller, around its centre (picture AND body). */
+    protected void setScale(double scale) {
+        this.scale = scale;
+    }
+
+    /** A thinner zombie (the parasite) has a narrower body than its 130 px box. */
+    protected void setBodyWidth(double bodyWidth) {
+        this.bodyWidth = bodyWidth;
+    }
+
+    /** Left edge of the body used for collisions (bullets, plants). */
+    public double getBodyLeft() {
+        double grow = (BODY_SIZE * scale - BODY_SIZE) / 2.0;   // scaling grows the box around its centre
+        return x - grow;
+    }
+
+    public double getBodyRight() {
+        return getBodyLeft() + bodyWidth * scale;
+    }
+
+    // ---------- Damageable ----------
 
     @Override
     public void takeDamage(int damage) {
@@ -100,6 +119,7 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
 
         // A zombie can never be healed above the health it started with.
         health = Math.min(maxHealth, health + amount);
+        healGlowSecondsLeft = HEAL_GLOW_SECONDS;
     }
 
     public int getMaxHealth() {
@@ -121,6 +141,8 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
         return !isAlive();
     }
 
+    // ---------- moving ----------
+
     @Override
     public void move() {
         moveLeft();
@@ -131,8 +153,9 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
             return;
         }
 
-        view.setTranslateX(view.getTranslateX() - getCurrentSpeed());
+        x -= getCurrentSpeed();
     }
+
     public void stopMoving() {
         moving = false;
     }
@@ -140,6 +163,7 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
     public void startMoving() {
         moving = true;
     }
+
     /** The match is over or the zombie died: it never moves again. */
     public void stopAllActions() {
         moving = false;
@@ -153,9 +177,6 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
 
     public abstract void specialAbility(GameBoard board);
 
-    public int getRow() {
-        return row;
-    }
     public double getSpeed() {
         return speed;
     }
@@ -182,13 +203,8 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
         return DEFAULT_SCORE_VALUE;
     }
 
-    protected void setZombieImage(Image image) {
-        bodyView.setImage(image);
-    }
+    // ---------- pause ----------
 
-    protected void setZombieImage(String imagePath) {
-        setZombieImage(ImageAssets.load(imagePath));
-    }
     public void pauseActions() {
         if (isTrapped()) {
             pausedTrapRemainingMillis = Math.max(0, trappedUntilMillis - System.currentTimeMillis());
@@ -208,6 +224,9 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
             pausedSlowRemainingMillis = 0;
         }
     }
+
+    // ---------- attacking ----------
+
     public int getAttackDamage() {
         return attackDamage;
     }
@@ -222,9 +241,9 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
     }
 
     /**
-     * Called by GameBoard when this zombie touches a plant.
+     * Called by the board when this zombie touches a plant.
      * Each zombie type decides what contact means (polymorphism),
-     * so GameBoard never has to check the concrete zombie class.
+     * so the board never has to check the concrete zombie class.
      *
      * @return true if the zombie is blocked by the plant and stops moving
      */
@@ -245,22 +264,20 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
         speed = Math.max(0.1, speed * speedMultiplier);
     }
 
+    // ---------- status effects ----------
+
     public void trapForSeconds(double seconds) {
         long durationMillis = Math.max(0L, (long) (seconds * 1000));
         long now = System.currentTimeMillis();
 
         trappedUntilMillis = Math.max(trappedUntilMillis, now) + durationMillis;
-        cageView.setVisible(durationMillis > 0);
     }
 
     public boolean isTrapped() {
         return System.currentTimeMillis() < trappedUntilMillis;
     }
 
-    /**
-     * Slows the zombie: factor 0.5 = half speed, for the given seconds.
-     * The body gets a blue "frozen" tint while the effect lasts.
-     */
+    /** Slows the zombie: factor 0.5 = half speed, for the given seconds. */
     public void applySlow(double factor, double seconds) {
         if (seconds <= 0 || isDead()) {
             return;
@@ -268,34 +285,53 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
 
         slowFactor = Math.max(0.1, Math.min(1.0, factor));
         slowedUntilMillis = System.currentTimeMillis() + (long) (seconds * 1000);
-        bodyView.setEffect(createFrozenTint());
     }
 
     public boolean isSlowed() {
         return System.currentTimeMillis() < slowedUntilMillis;
     }
 
+    /** Called by the board every game step, also while the zombie is eating or trapped. */
     public void updateStatusEffects() {
-        if (!isTrapped() && cageView.isVisible()) {
-            cageView.setVisible(false);
+        if (!isTrapped()) {
             pausedTrapRemainingMillis = 0;
         }
         if (!isSlowed() && slowedUntilMillis != 0 && pausedSlowRemainingMillis == 0) {
             slowedUntilMillis = 0;
             slowFactor = 1.0;
-            bodyView.setEffect(null);
         }
+        healGlowSecondsLeft = Math.max(0, healGlowSecondsLeft - GameBoard.TICK_SECONDS);
+        riseSecondsLeft = Math.max(0, riseSecondsLeft - GameBoard.TICK_SECONDS);
     }
 
-    private static ColorAdjust createFrozenTint() {
-        ColorAdjust frozen = new ColorAdjust();
-        frozen.setHue(1.0);
-        frozen.setSaturation(0.25);
-        frozen.setBrightness(0.12);
-        return frozen;
+    // ---------- what the sprite needs to know ----------
+
+    /** Which picture of this zombie's animation to show (0 = walking). Animated zombies override it. */
+    public int getAnimationFrame() {
+        return 0;
     }
 
-    public double getVisualWidth() {
-        return VIEW_WIDTH;
+    /** How high above the ground the zombie is (the Jumper in the air). 0 = on the ground. */
+    public double getLiftHeight() {
+        return 0;
+    }
+
+    /** 0..1: how strongly the green "I was healed" glow shows (0 = no glow). */
+    public double getHealGlow() {
+        if (healGlowSecondsLeft <= 0) {
+            return 0;
+        }
+        double t = HEAL_GLOW_SECONDS - healGlowSecondsLeft;   // seconds since the heal
+        return t < 0.2 ? t / 0.2 : Math.max(0, (HEAL_GLOW_SECONDS - t) / 0.4);
+    }
+
+    /** A summoned zombie climbs out of the ground: starts the 0.8 s rise. */
+    public void startRisingFromGround() {
+        riseSecondsLeft = RISE_SECONDS;
+    }
+
+    /** 0..1: how far it still is below the ground (1 = just started rising, 0 = fully up). */
+    public double getRiseRemaining() {
+        return riseSecondsLeft / RISE_SECONDS;
     }
 }

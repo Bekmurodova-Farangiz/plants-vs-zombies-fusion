@@ -1,34 +1,31 @@
 package pvz.model.entity;
 
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
-import pvz.util.ImageAssets;
-
+/**
+ * A water drop made by a Water Plant. The player clicks it to collect it;
+ * then it "evaporates" for a few game steps and disappears.
+ * (WaterDrop is not Movable: it never moves.)
+ */
 public class WaterDrop {
 
-    private static final Image WATER_DROP_IMAGE = ImageAssets.load("/assets/water.png");
+    private static final int EVAPORATE_STEPS = 8;
 
-    private final ImageView view;
-    private int value;
-
-    private boolean collected = false;
-    private double animationScale = 1.0;
-    private int animationFrames = 0;
+    private final double x;
+    private final double y;
+    private final int value = 25;
+    private boolean collected;
+    private int stepsSinceCollected;
 
     public WaterDrop(double x, double y) {
-        view = new ImageView(WATER_DROP_IMAGE);
-        view.setFitWidth(80);
-        view.setFitHeight(120);
-
-        view.setTranslateX(x);
-        view.setTranslateY(y);
-
-        value = 25;
+        this.x = x;
+        this.y = y;
     }
 
-    public ImageView getView() {
-        return view;
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
     }
 
     public int getValue() {
@@ -43,25 +40,19 @@ public class WaterDrop {
         collected = true;
     }
 
+    /** One game step: a collected drop evaporates. */
     public void update() {
-        if (!collected) {
-            return;
+        if (collected) {
+            stepsSinceCollected++;
         }
+    }
 
-        animationFrames++;
-
-        // squeeze / evaporate effect
-        animationScale -= 0.08;
-        if (animationScale < 0) {
-            animationScale = 0;
-        }
-
-        view.setScaleX(1.2);
-        view.setScaleY(animationScale);
-        view.setOpacity(Math.max(0, 1.0 - animationFrames * 0.12));
+    /** How many game steps ago it was collected (the sprite shrinks and fades it). */
+    public int getStepsSinceCollected() {
+        return stepsSinceCollected;
     }
 
     public boolean isFinished() {
-        return collected && animationFrames > 8;
+        return collected && stepsSinceCollected > EVAPORATE_STEPS;
     }
 }

@@ -1,27 +1,18 @@
 package pvz.model.zombie;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
-import javafx.scene.Node;
-import javafx.scene.effect.Glow;
-import javafx.scene.image.Image;
-import javafx.util.Duration;
-
 import pvz.model.game.BoardMetrics;
 import pvz.model.game.GameBoard;
-import pvz.util.ImageAssets;
 
 /**
  * A support zombie: every 3 seconds it heals the zombies close to it
  * in the same lane (including itself).
  *
- * Like SummonZombie it counts board ticks inside updateStatusEffects(),
- * so pausing the game also pauses the healing automatically.
+ * It counts board ticks inside updateStatusEffects(), so pausing the game
+ * also pauses the healing automatically.
  *
- * Healing animation (5 pictures in assets/healer_zombie_animation):
- *   1 = walking, 2 = reaching out, 3 = green healing burst (the heal happens here),
- *   4 = the aura fades, 5 = back to walking.
+ * Healing animation (5 pictures, drawn by the sprite from getAnimationFrame()):
+ *   0 = walking, 1 = reaching out, 2 = green healing burst (the heal happens here),
+ *   3 = the aura fades, 4 = back to walking.
  */
 class HealerZombie extends Zombie {
 
@@ -30,13 +21,6 @@ class HealerZombie extends Zombie {
     private static final int HEAL_AMOUNT = 20;
     private static final double HEAL_RANGE = BoardMetrics.CELL_WIDTH * 2.0;
 
-    private static final Image[] FRAMES = ImageAssets.loadAll(
-            "/assets/healer_zombie_animation/healer_zombie_1.png",
-            "/assets/healer_zombie_animation/healer_zombie_2.png",
-            "/assets/healer_zombie_animation/healer_zombie_3.png",
-            "/assets/healer_zombie_animation/healer_zombie_4.png",
-            "/assets/healer_zombie_animation/healer_zombie_5.png"
-    );
     // How many ticks (50 ms each) each picture of the heal animation stays on screen.
     private static final int[] FRAME_TICKS = {0, 3, 5, 4, 2};
     private static final int WALK_FRAME = 0;
@@ -45,15 +29,14 @@ class HealerZombie extends Zombie {
     private GameBoard board;
     private int ticks;
     private boolean animating;
-    private int animFrame;
+    private int animFrame = WALK_FRAME;
     private int animTicksLeft;
 
     public HealerZombie(int row) {
-        super(row);
+        super(row, ZombieType.HEALER);
 
         setHealth(140);
         setSpeed(0.7);
-        setZombieImage(FRAMES[WALK_FRAME]);
     }
 
     @Override
@@ -86,6 +69,11 @@ class HealerZombie extends Zombie {
     }
 
     @Override
+    public int getAnimationFrame() {
+        return animFrame;
+    }
+
+    @Override
     public int getScoreValue() {
         return 30;
     }
@@ -102,18 +90,17 @@ class HealerZombie extends Zombie {
             return;
         }
 
-        if (animFrame + 1 < FRAMES.length) {
+        if (animFrame + 1 < FRAME_TICKS.length) {
             showAnimFrame(animFrame + 1);
         } else {
             animating = false;
-            setZombieImage(FRAMES[WALK_FRAME]);
+            animFrame = WALK_FRAME;
         }
     }
 
     private void showAnimFrame(int frame) {
         animFrame = frame;
         animTicksLeft = FRAME_TICKS[frame];
-        setZombieImage(FRAMES[frame]);
 
         if (frame == BURST_FRAME) {
             healNeighbours();
@@ -121,30 +108,13 @@ class HealerZombie extends Zombie {
     }
 
     private void healNeighbours() {
-        double myX = getView().getTranslateX();
-
         for (Zombie other : board.getZombiesSnapshot()) {
             boolean sameLane = other.getRow() == getRow();
-            boolean closeEnough = Math.abs(other.getView().getTranslateX() - myX) <= HEAL_RANGE;
+            boolean closeEnough = Math.abs(other.getX() - getX()) <= HEAL_RANGE;
 
             if (sameLane && closeEnough && other.isAlive() && other.getHealth() < other.getMaxHealth()) {
-                other.heal(HEAL_AMOUNT);
-                flashGreen(other.getView());
+                other.heal(HEAL_AMOUNT);   // heal() also starts the green glow on that zombie
             }
         }
-    }
-
-    /** A short green glow so the player can see who was healed. */
-    private static void flashGreen(Node view) {
-        Glow glow = new Glow(0.0);
-        view.setEffect(glow);
-
-        Timeline flash = new Timeline(
-                new KeyFrame(Duration.ZERO, new KeyValue(glow.levelProperty(), 0.0)),
-                new KeyFrame(Duration.millis(200), new KeyValue(glow.levelProperty(), 0.9)),
-                new KeyFrame(Duration.millis(600), new KeyValue(glow.levelProperty(), 0.0))
-        );
-        flash.setOnFinished(e -> view.setEffect(null));
-        flash.play();
     }
 }

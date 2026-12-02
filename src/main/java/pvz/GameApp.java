@@ -37,12 +37,10 @@ import pvz.model.game.Difficulty;
 import pvz.model.game.DifficultySettings;
 import pvz.model.game.GameBoard;
 import pvz.model.game.GameEventListener;
-import pvz.model.game.GameLoop;
 import pvz.model.game.GameState;
 import pvz.model.game.ResourceManager;
 import pvz.model.game.ScoreTracker;
 import pvz.model.game.WaveManager;
-import pvz.model.plant.Plant;
 import pvz.model.plant.PlantType;
 import pvz.persistence.AutoSaver;
 import pvz.persistence.GameProgress;
@@ -52,12 +50,14 @@ import pvz.shop.Shop;
 import pvz.ui.AlmanacPage;
 import pvz.ui.GameBoardView;
 import pvz.ui.GameHud;
+import pvz.ui.GameLoop;
 import pvz.ui.LevelSelectPage;
 import pvz.ui.MenuPage;
 import pvz.ui.MiniGamesPage;
 import pvz.ui.SeedSelectPage;
 import pvz.ui.SettingsPage;
 import pvz.ui.ShopPage;
+import pvz.ui.board.BoardRenderer;
 import pvz.util.GameLogger;
 import pvz.util.ImageAssets;
 
@@ -84,6 +84,7 @@ public class GameApp extends Application {
     private Shop shop;
     private LevelCatalog catalog;
     private final GameBoard[] boardRef = {null};
+    private final GameLoop gameLoop = new GameLoop();
 
     @Override
     public void start(Stage stage) {
@@ -383,29 +384,24 @@ public class GameApp extends Application {
         VBox winOverlay = hud.getWinOverlay();
         VBox gameOverOverlay = hud.getGameOverOverlay();
 
+        // The grid only shows the cells and graves and reports clicks;
+        // the renderer draws the plants, zombies, peas, suns and water drops.
         GameBoardView boardView = new GameBoardView(board.getLevel(), board.getGraves());
-        boardView.setCellClickHandler((row, col) -> {
-            Plant plant = board.placePlantAt(row, col);
+        boardView.setCellClickHandler((row, col) -> board.placePlantAt(row, col));
+        BoardRenderer renderer = new BoardRenderer(board);
 
-            if (plant != null) {
-                boardView.addPlantToCell(row, col, plant);
-            }
-        });
-        board.setPlantRemovedHandler(boardView::removePlantFromCell);
-            
         Pane battlefieldPane = new Pane();
         battlefieldPane.setPrefSize(designWidth, BATTLEFIELD_HEIGHT);
         battlefieldPane.setStyle("-fx-background-color: transparent;");
         Rectangle battlefieldTint = createBattlefieldTint(board.getLevel(), designWidth, BATTLEFIELD_HEIGHT);
         Pane atmosphereLayer = createAtmosphereLayer(board.getLevel(), designWidth, BATTLEFIELD_HEIGHT);
 
-        // The grid (view) and the board (game objects) sit exactly on top of each other.
+        // The grid and the renderer sit exactly on top of each other.
         boardView.setLayoutX(BOARD_OFFSET_X);
         boardView.setLayoutY(BOARD_OFFSET_Y);
 
-        board.setLayoutX(BOARD_OFFSET_X);
-        board.setLayoutY(BOARD_OFFSET_Y);
-        board.setPickOnBounds(false);
+        renderer.setLayoutX(BOARD_OFFSET_X);
+        renderer.setLayoutY(BOARD_OFFSET_Y);
 
         if (battlefieldTint != null) {
             battlefieldPane.getChildren().add(battlefieldTint);
@@ -413,7 +409,10 @@ public class GameApp extends Application {
         if (atmosphereLayer != null) {
             battlefieldPane.getChildren().add(atmosphereLayer);
         }
-        battlefieldPane.getChildren().addAll(boardView, board, waveBox, winOverlay, gameOverOverlay);
+        battlefieldPane.getChildren().addAll(boardView, renderer, waveBox, winOverlay, gameOverOverlay);
+
+        // One timer for the match: model step, then draw (see GameLoop).
+        gameLoop.start(board, renderer);
 
         waveBox.setLayoutX(WAVE_BOX_X);
         waveBox.setLayoutY(WAVE_BOX_Y);
@@ -505,7 +504,8 @@ public class GameApp extends Application {
                 + (newRecord ? "     NEW RECORD!" : "     Best: " + progress.getBestScore(level.getId())));
     }
 
-    private static void disposeCurrentBoard(GameBoard[] boardRef) {
+    private void disposeCurrentBoard(GameBoard[] boardRef) {
+        gameLoop.stop();
         if (boardRef[0] != null) {
             boardRef[0].dispose();
             boardRef[0] = null;
@@ -621,10 +621,9 @@ public class GameApp extends Application {
                 level.getWaves(),
                 settings.getSpawnIntervalMultiplier()
         );
-        GameLoop gameLoop = new GameLoop();
         CageAbility cage = new CageAbility(modifiers.getCageTrapSeconds());
 
-        return new GameBoard(level, chosenDifficulty, resources, waveManager, gameLoop, cage, modifiers);
+        return new GameBoard(level, chosenDifficulty, resources, waveManager, cage, modifiers);
     }
 
     private static Label createSaveStatusLabel() {

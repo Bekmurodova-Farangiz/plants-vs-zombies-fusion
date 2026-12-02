@@ -5,9 +5,7 @@ import pvz.model.game.GameBoard;
 class FastZombie extends Zombie {
 
     public FastZombie(int row) {
-        super(row);
-
-        setZombieImage("/assets/fast_zombie.png");
+        super(row, ZombieType.FAST);
         setSpeed(2.5);
     }
 

@@ -7,9 +7,9 @@ import pvz.util.GameLogger;
 class ParasiteZombie extends Zombie {
 
     public ParasiteZombie(int row) {
-        super(row);
-
-        setZombieImage("/assets/parasite.png");
+        super(row, ZombieType.PARASITE);
+        // The parasite is thinner: its body is only 2/3 as wide as its 130 px box.
+        setBodyWidth(BODY_SIZE * 2.0 / 3.0);
     }
 
     @Override

@@ -3,7 +3,6 @@ package pvz.model.game;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Consumer;
 
 import pvz.model.plant.Plant;
 import pvz.model.plant.PlantFactory;
@@ -23,7 +22,6 @@ final class PlacementService {
     private PlantType selectedPlantType = PlantType.PEA_SHOOTER;
     // The plants the player chose on the seed screen. Empty = every plant is allowed.
     private final Set<PlantType> allowedPlants = EnumSet.noneOf(PlantType.class);
-    private Consumer<Plant> plantRemovedHandler;
 
     PlacementService(GameBoard board, BoardState state, ResourceManager resources) {
         this.board = board;
@@ -181,10 +179,6 @@ final class PlacementService {
         return true;
     }
 
-    void setPlantRemovedHandler(Consumer<Plant> plantRemovedHandler) {
-        this.plantRemovedHandler = plantRemovedHandler;
-    }
-
     /** Takes a plant off the board (eaten, exploded or dug up). */
     void removePlant(Plant plant) {
         if (plant == null || !state.getPlants().remove(plant)) {
@@ -192,11 +186,6 @@ final class PlacementService {
         }
 
         state.cellAt(plant.getRow(), plant.getCol()).clearOccupant();
-        plant.onRemoved();
-
-        if (plantRemovedHandler != null) {
-            plantRemovedHandler.accept(plant);
-        }
         board.notifyListeners(listener -> listener.onPlantRemoved(plant));
     }
 }

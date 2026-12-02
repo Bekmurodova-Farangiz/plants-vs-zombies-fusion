@@ -1,12 +1,5 @@
 package pvz.model.zombie;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
-import javafx.scene.Node;
-import javafx.scene.shape.Rectangle;
-import javafx.util.Duration;
-
 import pvz.model.game.BoardMetrics;
 import pvz.model.game.GameBoard;
 
@@ -26,13 +19,8 @@ class SummonZombie extends Zombie {
     private static final int SUMMON_DELAY_MILLIS = 10_000;
     private static final int SUMMON_DELAY_TICKS = SUMMON_DELAY_MILLIS / TICK_MILLIS;
 
-    // The captain is drawn bigger than normal zombies (1.0 = normal size).
+    // The captain is bigger than normal zombies (1.0 = normal size).
     private static final double CAPTAIN_SCALE = 1.35;
-
-    // "Rising from the ground" animation of each summoned zombie.
-    private static final double RISE_DEPTH = 90;
-    private static final double RISE_SECONDS = 0.8;
-    private static final double ZOMBIE_VIEW_SIZE = 130;
 
     // Each summoned zombie is one cell away: {row offset, column offset}.
     private static final int[][] SUMMON_OFFSETS = {
@@ -47,16 +35,14 @@ class SummonZombie extends Zombie {
     private boolean hasSummoned;
 
     public SummonZombie(int row) {
-        super(row);
+        super(row, ZombieType.SUMMONER);
 
         setHealth(150);
         setSpeed(0.8);
         setAttackDamage(1);
-        setZombieImage("/assets/summon_zombie.png");
 
-        // Make the whole zombie view bigger (scaled around its centre).
-        getView().setScaleX(CAPTAIN_SCALE);
-        getView().setScaleY(CAPTAIN_SCALE);
+        // The captain is bigger: drawn bigger AND a bigger body for collisions.
+        setScale(CAPTAIN_SCALE);
     }
 
     @Override
@@ -91,7 +77,7 @@ class SummonZombie extends Zombie {
     }
 
     private void summonAround() {
-        double summonerX = getView().getTranslateX();
+        double summonerX = getX();
 
         for (int[] offset : SUMMON_OFFSETS) {
             int targetRow = getRow() + offset[0];
@@ -106,32 +92,10 @@ class SummonZombie extends Zombie {
             // spawnZombie returns null when the match has already ended.
             if (minion != null) {
                 // The row (y) is already set by the board; we only move it next to the summoner (x).
-                minion.getView().setTranslateX(summonerX + offset[1] * BoardMetrics.CELL_WIDTH);
-                riseFromGround(minion.getView());
+                minion.setX(summonerX + offset[1] * BoardMetrics.CELL_WIDTH);
+                minion.startRisingFromGround();
             }
         }
-    }
-
-    /**
-     * Makes a zombie look like it climbs out of the ground: it starts lower, and a clip
-     * hides everything below the ground line; both move together until it is fully visible.
-     */
-    private static void riseFromGround(Node view) {
-        double finalY = view.getTranslateY();
-        Rectangle groundClip = new Rectangle(ZOMBIE_VIEW_SIZE, ZOMBIE_VIEW_SIZE - RISE_DEPTH);
-        view.setClip(groundClip);
-        view.setTranslateY(finalY + RISE_DEPTH);
-
-        Timeline rise = new Timeline(
-                new KeyFrame(Duration.ZERO,
-                        new KeyValue(view.translateYProperty(), finalY + RISE_DEPTH),
-                        new KeyValue(groundClip.heightProperty(), ZOMBIE_VIEW_SIZE - RISE_DEPTH)),
-                new KeyFrame(Duration.seconds(RISE_SECONDS),
-                        new KeyValue(view.translateYProperty(), finalY),
-                        new KeyValue(groundClip.heightProperty(), ZOMBIE_VIEW_SIZE))
-        );
-        rise.setOnFinished(e -> view.setClip(null));
-        rise.play();
     }
 
     @Override

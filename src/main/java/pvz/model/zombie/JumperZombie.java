@@ -1,17 +1,14 @@
 package pvz.model.zombie;
 
-import javafx.scene.image.Image;
-
 import pvz.model.game.BoardMetrics;
 import pvz.model.game.GameBoard;
 import pvz.model.plant.Plant;
-import pvz.util.ImageAssets;
 
 /**
  * A zombie on spring stilts: the FIRST plant it touches, it jumps over
  * instead of eating it. After the jump it is tired and walks slower.
  *
- * Jump animation (4 pictures in assets/jumper_zombie_animation):
+ * Jump animation (4 pictures; the sprite asks getAnimationFrame() which one to show):
  *   1 = walking, 2 = crouching to jump, 3 = in the air, 4 = landing.
  *
  * Polymorphism: GameBoard only calls zombie.onPlantContact(plant) and
@@ -31,12 +28,6 @@ class JumperZombie extends Zombie {
     private static final int CROUCH_UNTIL_TICK = 3;
     private static final int AIR_UNTIL_TICK = 9;
 
-    private static final Image[] FRAMES = ImageAssets.loadAll(
-            "/assets/jumper_zombie_animation/jumper_zombie_1.png",
-            "/assets/jumper_zombie_animation/jumper_zombie_2.png",
-            "/assets/jumper_zombie_animation/jumper_zombie_3.png",
-            "/assets/jumper_zombie_animation/jumper_zombie_4.png"
-    );
     private static final int WALK_FRAME = 0;
     private static final int CROUCH_FRAME = 1;
     private static final int AIR_FRAME = 2;
@@ -46,14 +37,13 @@ class JumperZombie extends Zombie {
     private Plant jumpedOverPlant;
     private boolean jumping;
     private int jumpTick;
-    private double groundY;
+    private double liftHeight;
 
     public JumperZombie(int row) {
-        super(row);
+        super(row, ZombieType.JUMPER);
 
         setHealth(120);
         setSpeed(RUN_SPEED);
-        setZombieImage(FRAMES[WALK_FRAME]);
     }
 
     @Override
@@ -108,39 +98,43 @@ class JumperZombie extends Zombie {
         return hasJumped;
     }
 
+    /** Picture for this moment: walking, crouching, in the air, landing. */
+    @Override
+    public int getAnimationFrame() {
+        if (!jumping) {
+            return WALK_FRAME;
+        }
+        if (jumpTick <= CROUCH_UNTIL_TICK) {
+            return CROUCH_FRAME;
+        }
+        return jumpTick <= AIR_UNTIL_TICK ? AIR_FRAME : LAND_FRAME;
+    }
+
+    @Override
+    public double getLiftHeight() {
+        return liftHeight;
+    }
+
     private void startJump() {
         hasJumped = true;
         jumping = true;
         jumpTick = 0;
-        groundY = getView().getTranslateY();
-        setZombieImage(FRAMES[CROUCH_FRAME]);
     }
 
     private void continueJump() {
         jumpTick++;
 
-        // Pick the picture for this moment of the jump.
-        if (jumpTick <= CROUCH_UNTIL_TICK) {
-            setZombieImage(FRAMES[CROUCH_FRAME]);
-        } else if (jumpTick <= AIR_UNTIL_TICK) {
-            setZombieImage(FRAMES[AIR_FRAME]);
-        } else {
-            setZombieImage(FRAMES[LAND_FRAME]);
-        }
-
         // Move forward (left) a little every tick.
-        getView().setTranslateX(getView().getTranslateX() - JUMP_DISTANCE / JUMP_TICKS);
+        setX(getX() - JUMP_DISTANCE / JUMP_TICKS);
 
         // Height follows a curve: 0 at the start, highest in the middle, 0 at the end.
         double progress = (double) jumpTick / JUMP_TICKS;
-        double height = Math.sin(progress * Math.PI) * JUMP_HEIGHT;
-        getView().setTranslateY(groundY - height);
+        liftHeight = Math.sin(progress * Math.PI) * JUMP_HEIGHT;
 
         if (jumpTick >= JUMP_TICKS) {
             jumping = false;
-            getView().setTranslateY(groundY);
+            liftHeight = 0;
             setSpeed(WALK_SPEED_AFTER_JUMP);
-            setZombieImage(FRAMES[WALK_FRAME]);
         }
     }
 }

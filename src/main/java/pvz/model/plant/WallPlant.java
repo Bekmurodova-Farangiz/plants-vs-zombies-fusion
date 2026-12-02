@@ -5,16 +5,12 @@ import pvz.model.game.GameBoard;
 class WallPlant extends Plant {
 
     public WallPlant(int row, int col) {
-        super(row, col);
-
-        setPlantImage("/assets/wallplant.png");
+        super(row, col, PlantType.WALL_PLANT);
 
         setShootingInterval(0);
         setHealth(250);
         setCooldown(3.0);
         setWaterCost(40);
-
-        
     }
 
     @Override
