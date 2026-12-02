@@ -1,5 +1,9 @@
 /**
- * The match itself: the board, waves, resources, cooldowns, collisions,
+ * The match itself. {@code GameBoard} is a facade: it delegates the work to
+ * {@code SpawnController} (waves, new zombies), {@code CombatSystem} (shooting,
+ * collisions, damage), {@code PlacementService} (placing, fusing, removing plants),
+ * {@code AbilityManager} (cage, shovel) and {@code CollectibleSystem} (suns, water drops),
+ * which share one {@code BoardState}. Also here: resources and cooldowns, wave counting,
  * difficulty and the game events ({@code GameEventListener}, Observer pattern).
  */
 package pvz.model.game;
