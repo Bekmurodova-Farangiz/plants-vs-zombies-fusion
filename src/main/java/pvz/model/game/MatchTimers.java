@@ -6,8 +6,8 @@ import javafx.util.Duration;
 
 /**
  * Owns the match-level JavaFX timers: the 50 ms game loop, the zombie spawner,
- * the countdown before each wave and the (optional) passive sun generator.
- * GameBoard decides WHAT happens on each tick; this class only handles WHEN,
+ * and the countdown before each wave.
+ * GameBoard and SpawnController decide WHAT happens on each tick; this class only handles WHEN,
  * plus pausing, resuming and stopping them all together.
  * (Each zombie and plant still owns its own Timeline.)
  */
@@ -18,7 +18,6 @@ public final class MatchTimers {
     private Timeline gameLoop;
     private Timeline zombieSpawner;
     private Timeline waveStartDelay;
-    private Timeline sunGenerator;
 
     public void startGameLoop(Runnable onTick) {
         stop(gameLoop);
@@ -49,11 +48,6 @@ public final class MatchTimers {
         waveStartDelay = null;
     }
 
-    public void startSunGenerator(double intervalSeconds, Runnable onTick) {
-        stop(sunGenerator);
-        sunGenerator = repeating(Duration.seconds(intervalSeconds), onTick);
-    }
-
     public void pauseAll() {
         pause(gameLoop);
         pause(zombieSpawner);
@@ -75,7 +69,6 @@ public final class MatchTimers {
         stop(gameLoop);
         stopSpawner();
         stopWaveStartDelay();
-        stop(sunGenerator);
     }
 
     private static Timeline repeating(Duration interval, Runnable onTick) {
