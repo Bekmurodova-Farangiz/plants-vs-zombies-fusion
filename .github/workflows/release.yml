@@ -1,0 +1,146 @@
+# Release pipeline (continuous delivery).
+#
+# Pushing a version tag, for example:
+#     git tag -a v1.0.0 -m "Plantz Vs Zombiie Fusion 1.0.0"
+#     git push origin v1.0.0
+# builds and tests the game on Windows, macOS and Linux, packs each build into a
+# stand-alone app (its own Java runtime inside, made with jpackage) and publishes
+# a GitHub Release with the three downloads. The release notes are taken from
+# the matching section of CHANGELOG.md.
+#
+# "Run workflow" on the Actions tab does a test run: it builds the three
+# packages (downloadable from the run page) but publishes nothing.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to create the Release
+
+jobs:
+  package:
+    name: Package (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows-x64
+          - os: macos-latest
+            platform: macos-arm64
+          - os: ubuntu-latest
+            platform: linux-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Read the version from pom.xml
+        run: |
+          VERSION=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Version: $VERSION"
+
+      - name: Check that the tag matches pom.xml
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the pom.xml version $VERSION"
+            exit 1
+          fi
+
+      - name: Build, run all tests, make the runnable jar
+        run: mvn -B verify
+
+      - name: Make the stand-alone app (jpackage)
+        run: |
+          mkdir -p target/jpackage-input
+          cp "target/plantz-vs-zombiie-fusion-$VERSION-all.jar" target/jpackage-input/game.jar
+          # Only the parts of Java the game uses go into the app (smaller download).
+          MODULES=$(jdeps --ignore-missing-deps --print-module-deps --multi-release 21 target/jpackage-input/game.jar)
+          echo "Java modules: $MODULES"
+          jpackage --type app-image \
+            --name PlantzVsZombiieFusion \
+            --app-version "${VERSION%-SNAPSHOT}" \
+            --vendor "Farangiz Bekmurodova and Durbek Turaev" \
+            --description "JavaFX tower-defense game" \
+            --input target/jpackage-input \
+            --main-jar game.jar \
+            --main-class pvz.Main \
+            --add-modules "$MODULES" \
+            --dest target/dist
+          mkdir -p target/upload
+
+      - name: Zip the app (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent target/dist/PlantzVsZombiieFusion.app "target/upload/PlantzVsZombiieFusion-$VERSION-${{ matrix.platform }}.zip"
+
+      - name: Zip the app (Linux)
+        if: runner.os == 'Linux'
+        run: tar -czf "target/upload/PlantzVsZombiieFusion-$VERSION-${{ matrix.platform }}.tar.gz" -C target/dist PlantzVsZombiieFusion
+
+      - name: Zip the app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path target/dist/PlantzVsZombiieFusion -DestinationPath "target/upload/PlantzVsZombiieFusion-$env:VERSION-${{ matrix.platform }}.zip"
+
+      - name: Keep the package
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.platform }}
+          path: target/upload/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish the GitHub Release
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Collect the three packages
+        uses: actions/download-artifact@v4
+        with:
+          path: upload
+          pattern: package-*
+          merge-multiple: true
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # the lines after "## [VERSION]" up to the next "## [" heading
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+          cat release-notes.md
+
+      - name: Create the Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" upload/* \
+            --title "Plantz Vs Zombiie Fusion ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md
