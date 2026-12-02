@@ -9,6 +9,7 @@
 .vscode/
 
 # Build folders
+target/
 bin/
 out/
 build/
