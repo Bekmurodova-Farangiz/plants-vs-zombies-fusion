@@ -1,5 +1,4 @@
 import javafx.scene.layout.Pane;
-//timelien imports
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -338,23 +337,23 @@ public class GameBoard extends Pane {
             }
         }
     }
-    public void damageZombiesInArea(int centerRow, int centerCol, int rowRadius, int colRadius, int damage) {
-        damageZombiesInArea(centerRow, centerCol, BlastArea.rectangle(rowRadius, colRadius), damage);
-    }
-
     public void damageZombiesInArea(int centerRow, int centerCol, BlastArea blastArea, int damage) {
-        for (int i = zombies.size() - 1; i >= 0; i--) {
-            Zombie zombie = zombies.get(i);
-            int zombieCol = CollisionSystem.columnOf(zombie);
-
-            if (!blastArea.contains(centerRow, centerCol, zombie.getRow(), zombieCol)) {
-                continue;
+        // 1) collect the zombies inside the blast area
+        List<Zombie> hitZombies = new ArrayList<>();
+        for (Zombie zombie : zombies) {
+            if (blastArea.contains(centerRow, centerCol, zombie.getRow(), CollisionSystem.columnOf(zombie))) {
+                hitZombies.add(zombie);
             }
+        }
 
-            zombie.takeDamage(damage);
+        // 2) damage them all; damageAll only knows the Damageable interface,
+        //    dynamic binding runs Zombie's own takeDamage()
+        PolymorphismUtils.damageAll(hitZombies, damage);
 
+        // 3) remove the ones that died
+        for (Zombie zombie : hitZombies) {
             if (zombie.isDead()) {
-                removeZombieAt(i);
+                removeZombieAt(zombies.indexOf(zombie));
             }
         }
     }
@@ -485,25 +484,11 @@ public class GameBoard extends Pane {
         this.selectedPlantType = type;
         GameLogger.info("Selected plant: " + type.getIdentifier());
     }
-    public void setSelectedPlantType(String type) {
-        PlantType.tryFromIdentifier(type).ifPresentOrElse(
-                this::setSelectedPlantType,
-                () -> GameLogger.error("Unknown plant type selection '" + type + "'. Keeping current selection.")
-        );
-    }
     public PlantType getSelectedPlantType() {
         return selectedPlantType;
     }
     public boolean isOnCooldown(PlantType plantType) {
         return resources.isOnCooldown(plantType);
-    }
-    public boolean isOnCooldown(String plantType) {
-        return PlantType.tryFromIdentifier(plantType)
-                .map(this::isOnCooldown)
-                .orElseGet(() -> {
-                    GameLogger.error("Unknown plant type cooldown lookup '" + plantType + "'. Returning false.");
-                    return false;
-                });
     }
     public void addSunPoints(int amount) {
         if (isMatchEnded()) {
@@ -571,14 +556,6 @@ public class GameBoard extends Pane {
     }
     public long getRemainingCooldownMillis(PlantType plantType) {
         return resources.getRemainingCooldownMillis(plantType);
-    }
-    public long getRemainingCooldownMillis(String plantType) {
-        return PlantType.tryFromIdentifier(plantType)
-                .map(this::getRemainingCooldownMillis)
-                .orElseGet(() -> {
-                    GameLogger.error("Unknown plant type cooldown lookup '" + plantType + "'. Returning 0.");
-                    return 0L;
-                });
     }
     public boolean activateCageMode() {
         if (!isRunning() || !cage.isReady()) {
@@ -805,18 +782,10 @@ public class GameBoard extends Pane {
     public void setPlantRemovedHandler(Consumer<Plant> plantRemovedHandler) {
         this.plantRemovedHandler = plantRemovedHandler;
     }
-    // Overloading polymorphism: the board can place plants from enum or String input.
+    // Overloading: same name, different parameter lists. The 3-parameter version
+    // is a shortcut that calls the 4-parameter version with restorePreviousSelection = false.
     public Plant placePlant(PlantType type, int row, int col) {
         return placePlant(type, row, col, false);
-    }
-
-    public Plant placePlant(String type, int row, int col) {
-        return PlantType.tryFromIdentifier(type)
-                .map(plantType -> placePlant(plantType, row, col, false))
-                .orElseGet(() -> {
-                    GameLogger.error("Unknown plant type '" + type + "'. Plant placement cancelled.");
-                    return null;
-                });
     }
 
     public Plant placePlant(PlantType type, int row, int col, boolean restorePreviousSelection) {
@@ -1056,6 +1025,8 @@ public class GameBoard extends Pane {
         return PolymorphismUtils.snapshotEntities(plants);
     }
 
+    // Note: the game loop does not need the next two methods; they exist to show
+    // interface subtyping (and are used by the tests and in the report/oral exam).
     // Interface polymorphism: unrelated classes (Zombie, Bullet, Sun) all implement Movable,
     // so one List<Movable> can hold them together (like the Payable example in the slides).
     // WaterDrop is intentionally NOT Movable: it only fades, it never moves (ISP / LSP).
@@ -1074,12 +1045,6 @@ public class GameBoard extends Pane {
         damageableEntities.addAll(plants);
         damageableEntities.addAll(zombies);
         return damageableEntities;
-    }
-
-    public void printEntityCollections() {
-        PolymorphismUtils.printEntities(getZombiesSnapshot());
-        PolymorphismUtils.printEntities(getPlantsSnapshot());
-        PolymorphismUtils.printEntities(getMovableEntities());
     }
 
     private ZombieSpawnLocation chooseZombieSpawnLocation() {

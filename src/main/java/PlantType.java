@@ -62,11 +62,6 @@ public enum PlantType {
         return description;
     }
 
-    public static PlantType fromIdentifier(String identifier) {
-        return tryFromIdentifier(identifier)
-                .orElseThrow(() -> new IllegalArgumentException("Unknown plant type: " + identifier));
-    }
-
     public static Optional<PlantType> tryFromIdentifier(String identifier) {
         if (identifier == null || identifier.isBlank()) {
             return Optional.empty();

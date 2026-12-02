@@ -3,8 +3,6 @@ import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-//import javafx.scene.paint.Color;
-//import javafx.scene.shape.Rectangle;
 
 public abstract class Plant implements Damageable {
 
