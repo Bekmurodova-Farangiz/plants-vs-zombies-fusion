@@ -107,11 +107,31 @@ mvn verify        # full build + tests (the same check the CI runs)
 
 ```
 pom.xml                         build configuration and dependencies
-src/main/java/                  game source code
+src/main/java/pvz/              game source code, one package per responsibility (see below)
 src/main/resources/assets/      images, sounds and level files
-src/test/java/                  JUnit 5 tests
+src/test/java/pvz/              JUnit 5 tests (same packages as the classes they test)
 .github/workflows/ci.yml        continuous integration pipeline
 ```
+
+### Packages
+
+| Package | Responsibility |
+|---|---|
+| `pvz` | `Main` (entry point) and `GameApp` (JavaFX application, screen switching) |
+| `pvz.model.entity` | shared interfaces (`Movable`, `Damageable`, `Attackable`, `ResourceProducer`), bullets, suns, water drops |
+| `pvz.model.plant` | `Plant` hierarchy, `PlantType`, `PlantFactory` |
+| `pvz.model.zombie` | `Zombie` hierarchy, `ZombieType`, `ZombieFactory` |
+| `pvz.model.game` | `GameBoard`, waves, resources, cooldowns, collisions, difficulty, game events |
+| `pvz.level` | levels, level catalog, level-file loader |
+| `pvz.shop` | shop, `Purchasable`, upgrades, match modifiers |
+| `pvz.persistence` | `GameProgress`, `SaveManager`, `AutoSaver` |
+| `pvz.audio` | sound effects |
+| `pvz.minigame` | `MiniGame` (abstract) and the mini games |
+| `pvz.ui` | JavaFX pages, HUD, board view |
+| `pvz.util` | generic `Registry`, image loading, logging, polymorphism helpers |
+
+The concrete plants, zombies and upgrades are **package-private**: other packages
+only use the abstractions (`Plant`, `Zombie`, `Upgrade`) and the factories / shop.
 
 ## Continuous Integration
 

@@ -31,7 +31,7 @@
 
         <javafx.version>21.0.5</javafx.version>
         <junit.version>5.11.4</junit.version>
-        <main.class>Main</main.class>
+        <main.class>pvz.Main</main.class>
     </properties>
 
     <dependencyManagement>
