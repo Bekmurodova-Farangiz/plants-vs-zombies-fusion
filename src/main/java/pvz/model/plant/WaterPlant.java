@@ -18,39 +18,32 @@ class WaterPlant extends Plant implements ResourceProducer {
         "/assets/waterplant3.png",
         "/assets/waterplant4.png"
     );
-    private static final Duration PRODUCTION_CYCLE = Duration.seconds(10);
+    private static final double PRODUCTION_SECONDS = 10.0;
     private static final Duration FRAME_DURATION = Duration.seconds(0.3);
 
-    private Timeline waterTimeline;
-    private Timeline animationTimeline;
-    private GameBoard board;
+    private Timeline animationTimeline;   // only the pictures (an endless loop); the rules use the counter
+    private double secondsSinceLastDrop;
     private int currentFrame;
 
-    public WaterPlant(int row, int col, GameBoard board) {
+    public WaterPlant(int row, int col) {
         super(row, col);
 
         setShootingInterval(0);
         setCooldown(2.5);
         setWaterCost(0);
         resetToIdleFrame();
-
-        startWaterProduction(board);
         startAnimation();
     }
 
-    private void startWaterProduction(GameBoard board) {
-        if (isInfected()) {
-            return;
+    /** Every game step: count to 10 seconds, then make a water drop. */
+    @Override
+    protected void onUpdate(GameBoard board, double seconds) {
+        secondsSinceLastDrop += seconds;
+
+        if (secondsSinceLastDrop >= PRODUCTION_SECONDS - 1e-9) {
+            secondsSinceLastDrop -= PRODUCTION_SECONDS;
+            produce(board);
         }
-
-        this.board = board;
-        stopTimeline(waterTimeline);
-
-        waterTimeline = new Timeline(
-            new KeyFrame(PRODUCTION_CYCLE, e -> produce(board))
-        );
-        waterTimeline.setCycleCount(Timeline.INDEFINITE);
-        waterTimeline.playFromStart();
     }
 
     private void startAnimation() {
@@ -58,7 +51,7 @@ class WaterPlant extends Plant implements ResourceProducer {
             return;
         }
 
-        stopTimeline(animationTimeline);
+        stopAnimation();
 
         animationTimeline = new Timeline(
             new KeyFrame(FRAME_DURATION, e -> advanceAnimationFrame())
@@ -69,93 +62,58 @@ class WaterPlant extends Plant implements ResourceProducer {
 
     @Override
     public void onGamePaused() {
-        stopProduction();
+        if (animationTimeline != null && animationTimeline.getStatus() == Timeline.Status.RUNNING) {
+            animationTimeline.pause();
+        }
     }
 
     @Override
     public void onGameResumed(GameBoard board) {
-        resumeProduction(board);
+        if (isDead() || isInfected()) {
+            return;
+        }
+
+        if (animationTimeline == null || animationTimeline.getStatus() == Timeline.Status.STOPPED) {
+            startAnimation();
+        } else if (animationTimeline.getStatus() == Timeline.Status.PAUSED) {
+            animationTimeline.play();
+        }
     }
 
     @Override
     protected void onInfected() {
-        stopTimeline(waterTimeline);
-        stopTimeline(animationTimeline);
-        waterTimeline = null;
-        animationTimeline = null;
-        board = null;
+        stopAnimation();
         resetToIdleFrame();
     }
 
     @Override
     public void onGameEnded() {
         super.onGameEnded();
-        stopTimeline(waterTimeline);
-        stopTimeline(animationTimeline);
-        waterTimeline = null;
-        animationTimeline = null;
-        board = null;
+        stopAnimation();
     }
 
     @Override
     public void act(GameBoard board) {
-        // Water plants act passively through their production timeline.
+        // Water plants do not shoot: they make water drops in update(...).
     }
 
     @Override
     public void specialAbility(GameBoard board) {
-        resumeProduction(board);
+        // Nothing special when placed: the water counter starts at 0 by itself.
     }
 
     @Override
     public void onRemoved() {
-        stopTimeline(waterTimeline);
-        stopTimeline(animationTimeline);
-        waterTimeline = null;
-        animationTimeline = null;
-        board = null;
-    }
-
-    public void stopProduction() {
-        pauseTimeline(waterTimeline);
-        pauseTimeline(animationTimeline);
-    }
-
-    public void resumeProduction(GameBoard board) {
-        this.board = board;
-
-        if (isDead() || isInfected()) {
-            return;
-        }
-
-        if (waterTimeline == null) {
-            startWaterProduction(board);
-        } else if (waterTimeline.getStatus() == Timeline.Status.PAUSED) {
-            waterTimeline.play();
-        } else if (waterTimeline.getStatus() == Timeline.Status.STOPPED) {
-            startWaterProduction(board);
-        }
-
-        if (animationTimeline == null) {
-            startAnimation();
-        } else if (animationTimeline.getStatus() == Timeline.Status.PAUSED) {
-            animationTimeline.play();
-        } else if (animationTimeline.getStatus() == Timeline.Status.STOPPED) {
-            startAnimation();
-        }
+        stopAnimation();
     }
 
     @Override
     public void produce(GameBoard board) {
-        if (board != null) {
-            this.board = board;
-        }
-
-        if (isDead() || isInfected() || this.board == null) {
+        if (isDead() || isInfected() || board == null) {
             return;
         }
 
-        this.board.spawnWaterDropFromPlant(this);
+        board.spawnWaterDropFromPlant(this);
         GameLogger.info("WaterPlant produced water! +25");
     }
 
@@ -173,15 +131,10 @@ class WaterPlant extends Plant implements ResourceProducer {
         getView().setImage(ANIMATION_FRAMES[currentFrame]);
     }
 
-    private void pauseTimeline(Timeline timeline) {
-        if (timeline != null && timeline.getStatus() == Timeline.Status.RUNNING) {
-            timeline.pause();
-        }
-    }
-
-    private void stopTimeline(Timeline timeline) {
-        if (timeline != null) {
-            timeline.stop();
+    private void stopAnimation() {
+        if (animationTimeline != null) {
+            animationTimeline.stop();
+            animationTimeline = null;
         }
     }
 }

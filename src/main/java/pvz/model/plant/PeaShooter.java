@@ -30,6 +30,8 @@ class PeaShooter extends Plant {
     private static final int FIRE_FRAME_INDEX = 2;
     private static final int MAX_FUSION_LEVEL = 2;
     private static final double DOUBLE_SHOT_VERTICAL_OFFSET = 18.0;
+    // The pea leaves the barrel when the firing picture appears (2 pictures after the start).
+    private static final double WIND_UP_SECONDS = FRAME_DURATION.toSeconds() * FIRE_FRAME_INDEX;
 
     private Timeline animationTimeline;
     private int currentFrame = IDLE_FRAME_INDEX;
@@ -44,8 +46,8 @@ class PeaShooter extends Plant {
         resetToIdleFrame();
     }
 
-    public void playShootAnimation(GameBoard board) {
-        if (board == null || isDead() || isInfected()) {
+    private void playShootAnimation() {
+        if (isDead() || isInfected()) {
             return;
         }
 
@@ -57,12 +59,7 @@ class PeaShooter extends Plant {
         animationTimeline = new Timeline();
         for (int i = 0; i < frames.length; i++) {
             final int frameIndex = i;
-            animationTimeline.getKeyFrames().add(new KeyFrame(FRAME_DURATION.multiply(i), e -> {
-                applyFrame(frameIndex);
-                if (frameIndex == FIRE_FRAME_INDEX) {
-                    fireShots(board);
-                }
-            }));
+            animationTimeline.getKeyFrames().add(new KeyFrame(FRAME_DURATION.multiply(i), e -> applyFrame(frameIndex)));
         }
         // Keep the last frame on screen briefly before returning to idle.
         animationTimeline.getKeyFrames().add(new KeyFrame(FRAME_DURATION.multiply(frames.length)));
@@ -112,9 +109,16 @@ class PeaShooter extends Plant {
         resetToIdleFrame();
     }
 
+    /** Called by the board when a zombie is in this lane: start the pictures and the wind-up. */
     @Override
     public void act(GameBoard board) {
-        playShootAnimation(board);
+        playShootAnimation();
+        startWindUp(WIND_UP_SECONDS);
+    }
+
+    @Override
+    protected void releaseShot(GameBoard board) {
+        fireShots(board);
     }
 
     @Override

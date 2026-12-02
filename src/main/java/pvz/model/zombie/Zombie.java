@@ -1,6 +1,5 @@
 package pvz.model.zombie;
 
-import javafx.animation.Timeline;
 import javafx.scene.Node;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
@@ -30,7 +29,6 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
     private int health;
     private int maxHealth;
     private boolean moving;
-    private Timeline movementTimeline;
     private int row;
     private double speed;
     private int attackDamage;
@@ -142,16 +140,9 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
     public void startMoving() {
         moving = true;
     }
-    public void setMovementTimeline(Timeline movementTimeline) {
-        this.movementTimeline = movementTimeline;
-    }
-
+    /** The match is over or the zombie died: it never moves again. */
     public void stopAllActions() {
         moving = false;
-
-        if (movementTimeline != null) {
-            movementTimeline.stop();
-        }
     }
 
     public void onSpawn(GameBoard board) {
@@ -205,10 +196,6 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
         if (isSlowed()) {
             pausedSlowRemainingMillis = Math.max(0, slowedUntilMillis - System.currentTimeMillis());
         }
-
-        if (movementTimeline != null) {
-            movementTimeline.pause();
-        }
     }
 
     public void resumeActions() {
@@ -219,10 +206,6 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
         if (pausedSlowRemainingMillis > 0) {
             slowedUntilMillis = System.currentTimeMillis() + pausedSlowRemainingMillis;
             pausedSlowRemainingMillis = 0;
-        }
-
-        if (movementTimeline != null) {
-            movementTimeline.play();
         }
     }
     public int getAttackDamage() {

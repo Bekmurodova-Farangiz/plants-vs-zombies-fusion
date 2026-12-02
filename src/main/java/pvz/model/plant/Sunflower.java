@@ -20,57 +20,51 @@ class Sunflower extends Plant implements ResourceProducer {
         "/assets/sunplant_animation/sunflower5.png"
     );
     private static final Image FUSED_IMAGE = ImageAssets.load("/assets/sunflower_double.png");
-    private static final Duration PRODUCTION_CYCLE = Duration.seconds(10);
+    private static final double PRODUCTION_SECONDS = 10.0;
     private static final Duration FRAME_DURATION = Duration.millis(150);
-    private static final Duration ANIMATION_TRIGGER_OFFSET =
-        PRODUCTION_CYCLE.subtract(FRAME_DURATION.multiply(ANIMATION_FRAMES.length));
+    // The "making a sun" animation starts just before the sun appears, so it ends exactly then.
+    private static final double ANIMATION_START_SECONDS =
+        PRODUCTION_SECONDS - FRAME_DURATION.toSeconds() * ANIMATION_FRAMES.length;
     private static final int BASE_PRODUCTION_AMOUNT = 25;
     private static final int MAX_FUSION_LEVEL = 2;
 
-    private Timeline productionTimeline;
-    private Timeline animationTimeline;
-    private GameBoard board;
+    private Timeline animationTimeline;   // only the pictures; the game rules use the counter below
+    private double secondsSinceLastSun;
+    private boolean animationStarted;
     private int fusionLevel = 1;
 
-    public Sunflower(int row, int col, GameBoard board) {
+    public Sunflower(int row, int col) {
         super(row, col);
 
         setShootingInterval(0);
         setCooldown(2.5);
         resetToIdleFrame();
         setWaterCost(10);
-
-        startSunProduction(board);
     }
 
-    public void startSunProduction(GameBoard board) {
-        if (isInfected()) {
-            return;
+    /** Every game step: count to 10 seconds, play the animation near the end, then make a sun. */
+    @Override
+    protected void onUpdate(GameBoard board, double seconds) {
+        secondsSinceLastSun += seconds;
+
+        if (!animationStarted && secondsSinceLastSun >= ANIMATION_START_SECONDS - 1e-9) {
+            animationStarted = true;
+            playProductionAnimation();
         }
 
-        this.board = board;
-        stopTimeline(productionTimeline);
-        productionTimeline = new Timeline(
-            new KeyFrame(ANIMATION_TRIGGER_OFFSET, e -> {
-                if (!isDead() && !isInfected()) {
-                    playProductionAnimation(board);
-                }
-            }),
-            new KeyFrame(PRODUCTION_CYCLE, e -> produce(board))
-        );
-
-        productionTimeline.setCycleCount(Timeline.INDEFINITE);
-        productionTimeline.playFromStart();
+        if (secondsSinceLastSun >= PRODUCTION_SECONDS - 1e-9) {
+            secondsSinceLastSun -= PRODUCTION_SECONDS;
+            animationStarted = false;
+            produce(board);
+        }
     }
 
-    public void playProductionAnimation(GameBoard board) {
-        this.board = board;
-
+    private void playProductionAnimation() {
         if (isDead() || isInfected()) {
             return;
         }
 
-        stopTimeline(animationTimeline);
+        stopAnimation();
         resetToAnimationStart();
 
         animationTimeline = new Timeline();
@@ -90,95 +84,54 @@ class Sunflower extends Plant implements ResourceProducer {
         animationTimeline.playFromStart();
     }
 
-    public void stopProduction() {
-        pauseTimeline(productionTimeline);
-        pauseTimeline(animationTimeline);
+    @Override
+    public void onGamePaused() {
+        if (animationTimeline != null && animationTimeline.getStatus() == Timeline.Status.RUNNING) {
+            animationTimeline.pause();
+        }
     }
 
     @Override
-    public void onGamePaused() {
-        stopProduction();
-    }
-
-    public void resumeProduction(GameBoard board) {
-        this.board = board;
-
-        if (isDead() || isInfected()) {
-            return;
-        }
-
-        if (productionTimeline == null) {
-            startSunProduction(board);
-            return;
-        }
-
-        if (productionTimeline.getStatus() == Timeline.Status.PAUSED) {
-            productionTimeline.play();
-        } else if (productionTimeline.getStatus() == Timeline.Status.STOPPED) {
-            startSunProduction(board);
-            return;
-        }
-
+    public void onGameResumed(GameBoard board) {
         if (animationTimeline != null && animationTimeline.getStatus() == Timeline.Status.PAUSED) {
             animationTimeline.play();
         }
     }
 
     @Override
-    public void onGameResumed(GameBoard board) {
-        resumeProduction(board);
-    }
-
-    @Override
     protected void onInfected() {
-        stopTimeline(productionTimeline);
-        stopTimeline(animationTimeline);
-        productionTimeline = null;
-        animationTimeline = null;
-        board = null;
+        stopAnimation();
         resetToIdleFrame();
     }
 
     @Override
     public void onGameEnded() {
         super.onGameEnded();
-        stopTimeline(productionTimeline);
-        stopTimeline(animationTimeline);
-        productionTimeline = null;
-        animationTimeline = null;
-        board = null;
+        stopAnimation();
     }
 
     @Override
     public void act(GameBoard board) {
-        // Sunflowers act passively through their production timeline.
+        // Sunflowers do not shoot: they make sun in update(...).
     }
 
     @Override
     public void specialAbility(GameBoard board) {
-        startSunProduction(board);
+        // Nothing special when placed: the sun counter starts at 0 by itself.
     }
 
     @Override
     public void onRemoved() {
-        stopTimeline(productionTimeline);
-        stopTimeline(animationTimeline);
-        productionTimeline = null;
-        animationTimeline = null;
-        board = null;
+        stopAnimation();
     }
 
     @Override
     public void produce(GameBoard board) {
-        if (board != null) {
-            this.board = board;
-        }
-
-        if (isDead() || isInfected() || this.board == null) {
+        if (isDead() || isInfected() || board == null) {
             return;
         }
 
-        this.board.spawnSunFromPlant(this, getProductionAmount());
+        board.spawnSunFromPlant(this, getProductionAmount());
         resetToIdleFrame();
         GameLogger.info("Sunflower produced sun!");
     }
@@ -199,15 +152,10 @@ class Sunflower extends Plant implements ResourceProducer {
         return fusionLevel > 1 ? FUSED_IMAGE : ANIMATION_FRAMES[0];
     }
 
-    private void pauseTimeline(Timeline timeline) {
-        if (timeline != null && timeline.getStatus() == Timeline.Status.RUNNING) {
-            timeline.pause();
-        }
-    }
-
-    private void stopTimeline(Timeline timeline) {
-        if (timeline != null) {
-            timeline.stop();
+    private void stopAnimation() {
+        if (animationTimeline != null) {
+            animationTimeline.stop();
+            animationTimeline = null;
         }
     }
 

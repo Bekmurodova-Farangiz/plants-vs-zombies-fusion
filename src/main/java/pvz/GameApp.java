@@ -37,8 +37,8 @@ import pvz.model.game.Difficulty;
 import pvz.model.game.DifficultySettings;
 import pvz.model.game.GameBoard;
 import pvz.model.game.GameEventListener;
+import pvz.model.game.GameLoop;
 import pvz.model.game.GameState;
-import pvz.model.game.MatchTimers;
 import pvz.model.game.ResourceManager;
 import pvz.model.game.ScoreTracker;
 import pvz.model.game.WaveManager;
@@ -621,10 +621,10 @@ public class GameApp extends Application {
                 level.getWaves(),
                 settings.getSpawnIntervalMultiplier()
         );
-        MatchTimers timers = new MatchTimers();
+        GameLoop gameLoop = new GameLoop();
         CageAbility cage = new CageAbility(modifiers.getCageTrapSeconds());
 
-        return new GameBoard(level, chosenDifficulty, resources, waveManager, timers, cage, modifiers);
+        return new GameBoard(level, chosenDifficulty, resources, waveManager, gameLoop, cage, modifiers);
     }
 
     private static Label createSaveStatusLabel() {

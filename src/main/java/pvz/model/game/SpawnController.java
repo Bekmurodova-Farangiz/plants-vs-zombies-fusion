@@ -15,32 +15,57 @@ import pvz.util.GameLogger;
  * zombie every few seconds, next wave when the board is clear, won after the
  * last wave), where a zombie appears (right edge or a grave) and its
  * difficulty stats. The wave counting itself stays in WaveManager.
+ *
+ * Time is counted in seconds by {@link #update(double)}, called every game step,
+ * so the countdowns stop by themselves when the game is paused.
  */
 final class SpawnController {
 
     private static final double INITIAL_PREPARATION_SECONDS = 12.0;
     private static final double BETWEEN_WAVES_BREAK_SECONDS = 5.0;
+    private static final double NOT_COUNTING = -1;
 
     private final GameBoard board;
     private final BoardState state;
     private final Level level;
     private final DifficultySettings difficultySettings;
     private final WaveManager waveManager;
-    private final MatchTimers timers;
+    private double secondsUntilWaveStarts = NOT_COUNTING;   // the break before a wave
+    private double secondsUntilNextZombie = NOT_COUNTING;   // the spawner during a wave
 
     SpawnController(GameBoard board, BoardState state, Level level, DifficultySettings difficultySettings,
-                    WaveManager waveManager, MatchTimers timers) {
+                    WaveManager waveManager) {
         this.board = board;
         this.state = state;
         this.level = level;
         this.difficultySettings = difficultySettings;
         this.waveManager = waveManager;
-        this.timers = timers;
     }
 
     /** Called once when the match starts: wave 1 begins after the preparation time. */
     void start() {
         scheduleCurrentWaveStart(INITIAL_PREPARATION_SECONDS, "Prepare your defenses before Wave 1.");
+    }
+
+    /** One game step: count down the wave break and the time until the next zombie. */
+    void update(double seconds) {
+        if (secondsUntilWaveStarts != NOT_COUNTING) {
+            secondsUntilWaveStarts -= seconds;
+            if (secondsUntilWaveStarts <= 1e-9) {
+                secondsUntilWaveStarts = NOT_COUNTING;
+                beginCurrentWave();
+            }
+        }
+
+        if (secondsUntilNextZombie != NOT_COUNTING) {
+            secondsUntilNextZombie -= seconds;
+            if (secondsUntilNextZombie <= 1e-9) {
+                secondsUntilNextZombie += waveManager.getSpawnIntervalSeconds();
+                if (board.isRunning() && waveManager.isWaveInProgress()) {
+                    spawnNextZombieInWave();
+                }
+            }
+        }
     }
 
     // ---------- waves ----------
@@ -63,10 +88,9 @@ final class SpawnController {
     }
 
     private void scheduleCurrentWaveStart(double delaySeconds, String announcement) {
-        timers.stopWaveStartDelay();
         waveManager.markWaveInProgress();
         GameLogger.info(announcement);
-        timers.scheduleWaveStart(delaySeconds, this::beginCurrentWave);
+        secondsUntilWaveStarts = delaySeconds;
     }
 
     private void beginCurrentWave() {
@@ -82,7 +106,7 @@ final class SpawnController {
     }
 
     private void startZombieSpawner() {
-        timers.stopSpawner();
+        secondsUntilNextZombie = NOT_COUNTING;
 
         if (!waveManager.isWaveInProgress() || !waveManager.hasMoreZombiesToSpawn()) {
             return;
@@ -94,11 +118,8 @@ final class SpawnController {
             return;
         }
 
-        timers.startSpawner(waveManager.getSpawnIntervalSeconds(), () -> {
-            if (board.isRunning() && waveManager.isWaveInProgress()) {
-                spawnNextZombieInWave();
-            }
-        });
+        // The first zombie came right away; the next ones every few seconds (see update).
+        secondsUntilNextZombie = waveManager.getSpawnIntervalSeconds();
     }
 
     private void spawnNextZombieInWave() {
@@ -123,7 +144,7 @@ final class SpawnController {
 
     private void finishWaveSpawning() {
         waveManager.finishSpawning();
-        timers.stopSpawner();
+        secondsUntilNextZombie = NOT_COUNTING;
         GameLogger.info("Wave " + waveManager.getCurrentWave() + " spawn completed.");
     }
 
@@ -157,7 +178,6 @@ final class SpawnController {
         zombie.onSpawn(board);
         state.getZombies().add(zombie);
         board.addView(zombie.getView());
-        board.startZombieLoop(zombie);
         return zombie;
     }
 

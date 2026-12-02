@@ -25,7 +25,7 @@ import pvz.util.ImageAssets;
  */
 class HealerZombie extends Zombie {
 
-    private static final int TICK_MILLIS = 50;
+    private static final int TICK_MILLIS = (int) Math.round(GameBoard.TICK_SECONDS * 1000);
     private static final int HEAL_EVERY_TICKS = 3_000 / TICK_MILLIS;
     private static final int HEAL_AMOUNT = 20;
     private static final double HEAL_RANGE = BoardMetrics.CELL_WIDTH * 2.0;

@@ -13,7 +13,7 @@ import pvz.util.ImageAssets;
  *
  * It has the same 3-frame shooting animation as the PeaShooter:
  *   frame 1 = idle, frame 2 = charging (the barrel glows), frame 3 = firing (frost blast).
- * The ice pea leaves the barrel exactly on frame 3.
+ * The ice pea leaves the barrel on frame 3 (counted in game time, see releaseShot).
  */
 class IcePlant extends Plant {
 
@@ -27,6 +27,7 @@ class IcePlant extends Plant {
     private static final int IDLE_FRAME_INDEX = 0;
     private static final int CHARGE_FRAME_INDEX = 1;
     private static final int FIRE_FRAME_INDEX = 2;
+    private static final double WIND_UP_SECONDS = FRAME_DURATION.toSeconds() * FIRE_FRAME_INDEX;
 
     private Timeline animationTimeline;
 
@@ -39,10 +40,17 @@ class IcePlant extends Plant {
         showFrame(IDLE_FRAME_INDEX);
     }
 
-    /** Called by GameBoard's shooting timer when a zombie is in this lane. */
+    /** Called by the board when a zombie is in this lane: start the pictures and the wind-up. */
     @Override
     public void act(GameBoard board) {
-        playShootAnimation(board);
+        playShootAnimation();
+        startWindUp(WIND_UP_SECONDS);
+    }
+
+    /** The wind-up is over: the ice pea leaves the barrel (with the firing picture). */
+    @Override
+    protected void releaseShot(GameBoard board) {
+        board.fireIceBulletFromPlant(this);
     }
 
     @Override
@@ -50,8 +58,8 @@ class IcePlant extends Plant {
         // The ice effect is inside IceBullet, nothing happens on placement.
     }
 
-    private void playShootAnimation(GameBoard board) {
-        if (board == null || isDead() || isInfected()) {
+    private void playShootAnimation() {
+        if (isDead() || isInfected()) {
             return;
         }
 
@@ -61,10 +69,7 @@ class IcePlant extends Plant {
         animationTimeline = new Timeline(
             new KeyFrame(Duration.ZERO, e -> showFrame(IDLE_FRAME_INDEX)),
             new KeyFrame(FRAME_DURATION, e -> showFrame(CHARGE_FRAME_INDEX)),
-            new KeyFrame(FRAME_DURATION.multiply(FIRE_FRAME_INDEX), e -> {
-                showFrame(FIRE_FRAME_INDEX);
-                board.fireIceBulletFromPlant(this);
-            }),
+            new KeyFrame(FRAME_DURATION.multiply(FIRE_FRAME_INDEX), e -> showFrame(FIRE_FRAME_INDEX)),
             // Keep the blast on screen briefly before going back to idle.
             new KeyFrame(FRAME_DURATION.multiply(FIRE_FRAME_INDEX + 1))
         );

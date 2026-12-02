@@ -110,7 +110,6 @@ final class PlacementService {
         cell.setOccupant(plant);
         state.getPlants().add(plant);
 
-        board.startShooting(plant);
         plant.onPlaced(board);
         board.notifyListeners(listener -> listener.onPlantPlaced(plant));
 
@@ -192,7 +191,6 @@ final class PlacementService {
             return;
         }
 
-        plant.stopShooting();
         state.cellAt(plant.getRow(), plant.getCol()).clearOccupant();
         plant.onRemoved();
 

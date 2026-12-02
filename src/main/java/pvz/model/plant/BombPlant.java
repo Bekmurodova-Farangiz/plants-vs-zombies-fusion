@@ -1,11 +1,8 @@
 package pvz.model.plant;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.util.Duration;
 
 import pvz.model.game.BlastArea;
 import pvz.model.game.BoardMetrics;
@@ -16,8 +13,8 @@ class BombPlant extends Plant {
 
     private static final String IDLE_IMAGE_PATH = "/assets/bombplant.png";
     private static final Image EXPLOSION_SPRITE_SHEET = ImageAssets.load("/assets/frams.png");
-    private static final Duration FUSE_DURATION = Duration.seconds(2);
-    private static final Duration FRAME_DURATION = Duration.millis(100);
+    private static final double FUSE_SECONDS = 2.0;
+    private static final double EXPLOSION_FRAME_SECONDS = 0.1;
     private static final int EXPLOSION_FRAME_COUNT = 3;
     // Balance: a rare emergency tool. 150 damage kills normal / fast / jumper zombies,
     // but Fat, Tank and Healer zombies survive. Area = its own cell + 1 cell around it (3x3).
@@ -28,9 +25,10 @@ class BombPlant extends Plant {
     private final double frameWidth = EXPLOSION_SPRITE_SHEET.getWidth() / EXPLOSION_FRAME_COUNT;
     private final double frameHeight = EXPLOSION_SPRITE_SHEET.getHeight();
 
-    private Timeline fuseTimeline;
-    private Timeline explosionTimeline;
-    private GameBoard board;
+    // Both the fuse and the explosion pictures are counted in game time (update),
+    // so pausing the game also freezes the bomb.
+    private double fuseSecondsLeft = FUSE_SECONDS;
+    private double secondsOnFrame;
     private boolean exploding;
     private boolean detonated;
     private int currentExplosionFrame;
@@ -90,82 +88,43 @@ class BombPlant extends Plant {
         return !exploding;
     }
 
+    /** Every game step: burn the fuse, then show the explosion pictures, then leave the board. */
     @Override
-    public void onPlaced(GameBoard board) {
-        super.onPlaced(board);
+    protected void onUpdate(GameBoard board, double seconds) {
+        if (!detonated) {
+            fuseSecondsLeft -= seconds;
+            if (fuseSecondsLeft <= 1e-9) {
+                beginExplosion(board);
+            }
+            return;
+        }
+
+        if (exploding) {
+            secondsOnFrame += seconds;
+            if (secondsOnFrame >= EXPLOSION_FRAME_SECONDS - 1e-9) {
+                secondsOnFrame -= EXPLOSION_FRAME_SECONDS;
+                advanceExplosionFrame(board);
+            }
+        }
     }
 
     @Override
     public void onRemoved() {
-        stopTimeline(fuseTimeline);
-        stopTimeline(explosionTimeline);
-        fuseTimeline = null;
-        explosionTimeline = null;
-        board = null;
         exploding = false;
     }
 
     @Override
-    public void onGamePaused() {
-        if (fuseTimeline != null) {
-            fuseTimeline.pause();
-        }
-
-        if (explosionTimeline != null) {
-            explosionTimeline.pause();
-        }
-    }
-
-    @Override
-    public void onGameResumed(GameBoard board) {
-        if (isInfected()) {
-            return;
-        }
-
-        this.board = board;
-
-        if (explosionTimeline != null) {
-            explosionTimeline.play();
-            return;
-        }
-
-        if (fuseTimeline != null && !detonated) {
-            fuseTimeline.play();
-        }
-    }
-
-    @Override
-    public void onGameEnded() {
-        super.onGameEnded();
-        stopTimeline(fuseTimeline);
-        stopTimeline(explosionTimeline);
-        fuseTimeline = null;
-        explosionTimeline = null;
-        board = null;
-    }
-
-    @Override
     public void act(GameBoard board) {
-        // Bomb plants act through their delayed explosion after placement.
+        // Bomb plants do not shoot: they explode in update(...) after the fuse.
     }
 
     @Override
     public void specialAbility(GameBoard board) {
-        if (isInfected()) {
-            return;
-        }
-
-        this.board = board;
-        startFuse();
+        // Nothing to start: the fuse is counted down in update(...).
     }
 
     @Override
     protected void onInfected() {
-        stopTimeline(fuseTimeline);
-        stopTimeline(explosionTimeline);
-        fuseTimeline = null;
-        explosionTimeline = null;
-        board = null;
         exploding = false;
         detonated = true;
         getView().setViewport(null);
@@ -173,28 +132,15 @@ class BombPlant extends Plant {
         configureView();
     }
 
-    private void startFuse() {
-        if (isInfected() || detonated || fuseTimeline != null) {
-            return;
-        }
-
-        fuseTimeline = new Timeline(
-            new KeyFrame(FUSE_DURATION, e -> beginExplosion())
-        );
-        fuseTimeline.setCycleCount(1);
-        fuseTimeline.play();
-    }
-
-    private void beginExplosion() {
-        if (detonated || isDead() || isInfected() || board == null) {
+    private void beginExplosion(GameBoard board) {
+        if (detonated || isDead() || isInfected()) {
             return;
         }
 
         detonated = true;
         exploding = true;
         currentExplosionFrame = 0;
-        stopTimeline(fuseTimeline);
-        fuseTimeline = null;
+        secondsOnFrame = 0;
 
         ImageView view = getView();
         view.setImage(EXPLOSION_SPRITE_SHEET);
@@ -202,12 +148,6 @@ class BombPlant extends Plant {
         view.setViewport(createFrameViewport(currentExplosionFrame));
 
         board.damageZombiesInArea(getRow(), getCol(), getBlastArea(), BLAST_DAMAGE);
-
-        explosionTimeline = new Timeline(
-            new KeyFrame(FRAME_DURATION, e -> advanceExplosionFrame())
-        );
-        explosionTimeline.setCycleCount(Timeline.INDEFINITE);
-        explosionTimeline.play();
     }
 
     public BlastArea getBlastArea() {
@@ -230,11 +170,12 @@ class BombPlant extends Plant {
         return 0;
     }
 
-    private void advanceExplosionFrame() {
+    private void advanceExplosionFrame(GameBoard board) {
         currentExplosionFrame++;
 
         if (currentExplosionFrame >= EXPLOSION_FRAME_COUNT) {
-            finishExplosion();
+            exploding = false;
+            board.removePlant(this);
             return;
         }
 
@@ -243,20 +184,5 @@ class BombPlant extends Plant {
 
     private Rectangle2D createFrameViewport(int frameIndex) {
         return new Rectangle2D(frameIndex * frameWidth, 0, frameWidth, frameHeight);
-    }
-
-    private void finishExplosion() {
-        stopTimeline(explosionTimeline);
-        explosionTimeline = null;
-
-        if (board != null) {
-            board.removePlant(this);
-        }
-    }
-
-    private void stopTimeline(Timeline timeline) {
-        if (timeline != null) {
-            timeline.stop();
-        }
     }
 }
