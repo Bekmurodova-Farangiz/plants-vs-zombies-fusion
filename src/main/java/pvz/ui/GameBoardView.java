@@ -19,7 +19,6 @@ import pvz.level.LevelVisualTheme;
 import pvz.level.Levels;
 import pvz.model.game.BoardMetrics;
 import pvz.model.game.Grave;
-import pvz.model.plant.Plant;
 import pvz.util.ImageAssets;
 
 public class GameBoardView extends GridPane {
@@ -87,19 +86,6 @@ public class GameBoardView extends GridPane {
     public void setCellClickHandler(BiConsumer<Integer, Integer> handler) {
         this.cellClickHandler = handler;
     }
-    public void addPlantToCell(int row, int col, Plant plant) {
-        plant.getView().setMouseTransparent(true);
-        plant.configureView();
-        StackPane.setAlignment(plant.getView(), Pos.CENTER);
-
-        if (!cells[row][col].getChildren().contains(plant.getView())) {
-            cells[row][col].getChildren().add(plant.getView());
-        }
-    }
-    public void removePlantFromCell(Plant plant) {
-        cells[plant.getRow()][plant.getCol()].getChildren().remove(plant.getView());
-    }
-
     private void renderGraves() {
         for (Grave grave : graves) {
             addGraveToCell(grave);

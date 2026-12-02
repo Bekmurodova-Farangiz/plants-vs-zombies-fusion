@@ -94,9 +94,7 @@ final class CombatSystem {
             return;
         }
 
-        bullet.getView().setMouseTransparent(true);
         state.getBullets().add(bullet);
-        board.addView(bullet.getView());
         board.notifyListeners(GameEventListener::onBulletFired);
     }
 
@@ -110,7 +108,6 @@ final class CombatSystem {
             bullet.move();
 
             if (bullet.isOffScreen()) {
-                board.removeView(bullet.getView());
                 bullets.remove(i);
             }
         }
@@ -132,7 +129,6 @@ final class CombatSystem {
                     // Dynamic binding: a Bullet only damages, an IceBullet also slows.
                     bullet.hit(zombie);
 
-                    board.removeView(bullet.getView());
                     bullets.remove(i);
 
                     GameLogger.info("Bullet hit zombie!");
@@ -195,7 +191,7 @@ final class CombatSystem {
     }
 
     private void checkReachedHouse(Zombie zombie) {
-        if (zombie.getView().getTranslateX() <= 0) {
+        if (zombie.getX() <= 0) {
             board.endGameAsLost();
             GameLogger.info("GAME OVER! A zombie reached the house.");
         }
@@ -229,7 +225,6 @@ final class CombatSystem {
     private void removeZombieAt(int zombieIndex) {
         Zombie zombie = state.getZombies().remove(zombieIndex);
         zombie.stopAllActions();
-        board.removeView(zombie.getView());
         GameLogger.info("Zombie died!");
         board.notifyListeners(listener -> listener.onZombieKilled(zombie));
     }

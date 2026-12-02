@@ -1,21 +1,22 @@
 package pvz.model.entity;
 
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
 import pvz.model.game.BoardMetrics;
 import pvz.model.zombie.Zombie;
-import pvz.util.ImageAssets;
 
+/**
+ * A pea flying to the right along its row. MODEL only: position and damage;
+ * BulletSprite in pvz.ui.board draws it.
+ */
 public class Bullet implements Movable {
 
-    private static final Image BULLET_IMAGE = ImageAssets.load("/assets/bullet.png");
-
+    /** Size of the pea's picture box; also its hitbox width. */
     public static final double WIDTH = 100;
     public static final double HEIGHT = 100;
     public static final int DEFAULT_DAMAGE = 10;
+    private static final double SPEED = 5;   // pixels per game step
 
-    private final ImageView view;
+    private double x;
+    private final double y;
     private final int damage;
 
     public Bullet(double x, double y) {
@@ -23,24 +24,22 @@ public class Bullet implements Movable {
     }
 
     public Bullet(double x, double y, int damage) {
-        this(x, y, damage, BULLET_IMAGE);
-    }
-
-    // protected: only subclasses (like IceBullet) can choose another picture.
-    protected Bullet(double x, double y, int damage, Image image) {
-        view = new ImageView(image);
-        view.setFitWidth(WIDTH);
-        view.setFitHeight(HEIGHT);
-        view.setPreserveRatio(true);
-
-        view.setTranslateX(x);
-        view.setTranslateY(y);
-
+        this.x = x;
+        this.y = y;
         this.damage = damage;
     }
 
-    public ImageView getView() {
-        return view;
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    /** The row the pea flies in (from the middle of its picture box). */
+    public int getRow() {
+        return (int) Math.floor((y + HEIGHT / 2.0) / BoardMetrics.CELL_HEIGHT);
     }
 
     public int getDamage() {
@@ -49,8 +48,8 @@ public class Bullet implements Movable {
 
     /**
      * What happens when this bullet hits a zombie.
-     * GameBoard just calls bullet.hit(zombie); each bullet type decides the effect
-     * (dynamic binding), so a new bullet type does not change GameBoard.
+     * The board just calls bullet.hit(zombie); each bullet type decides the effect
+     * (dynamic binding), so a new bullet type does not change the board.
      */
     public void hit(Zombie zombie) {
         zombie.takeDamage(damage);
@@ -63,10 +62,10 @@ public class Bullet implements Movable {
     }
 
     public void moveRight() {
-        view.setTranslateX(view.getTranslateX() + 5);
+        x += SPEED;
     }
 
     public boolean isOffScreen() {
-        return view.getTranslateX() > BoardMetrics.BULLET_DESPAWN_X;
+        return x > BoardMetrics.BULLET_DESPAWN_X;
     }
 }

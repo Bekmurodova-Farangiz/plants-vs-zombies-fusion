@@ -1,9 +1,6 @@
 package pvz.model.entity;
 
-import javafx.scene.image.Image;
-
 import pvz.model.zombie.Zombie;
-import pvz.util.ImageAssets;
 
 /**
  * An ice pea: it does normal damage AND slows the zombie down.
@@ -12,13 +9,12 @@ import pvz.util.ImageAssets;
  */
 public class IceBullet extends Bullet {
 
-    private static final Image ICE_IMAGE = ImageAssets.load("/assets/ice_bullet.png");
     public static final double SLOW_FACTOR = 0.5;
 
     private final double slowSeconds;
 
     public IceBullet(double x, double y, int damage, double slowSeconds) {
-        super(x, y, damage, ICE_IMAGE);
+        super(x, y, damage);
         this.slowSeconds = slowSeconds;
     }
 

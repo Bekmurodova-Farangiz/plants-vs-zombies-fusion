@@ -121,17 +121,23 @@ src/test/java/pvz/              JUnit 5 tests (same packages as the classes they
 | `pvz.model.entity` | shared interfaces (`Movable`, `Damageable`, `Attackable`, `ResourceProducer`), bullets, suns, water drops |
 | `pvz.model.plant` | `Plant` hierarchy, `PlantType`, `PlantFactory` |
 | `pvz.model.zombie` | `Zombie` hierarchy, `ZombieType`, `ZombieFactory` |
-| `pvz.model.game` | `GameBoard`, waves, resources, cooldowns, collisions, difficulty, game events |
+| `pvz.model.game` | `GameBoard` (facade) and its helpers: waves, combat, placement, abilities, suns & water, collisions, difficulty, game events |
 | `pvz.level` | levels, level catalog, level-file loader |
 | `pvz.shop` | shop, `Purchasable`, upgrades, match modifiers |
 | `pvz.persistence` | `GameProgress`, `SaveManager`, `AutoSaver` |
 | `pvz.audio` | sound effects |
 | `pvz.minigame` | `MiniGame` (abstract) and the mini games |
-| `pvz.ui` | JavaFX pages, HUD, board view |
+| `pvz.ui` | JavaFX pages, HUD, board grid, `GameLoop` |
+| `pvz.ui.board` | the match picture: `BoardRenderer` + one sprite per plant / zombie / pea / sun / water drop |
 | `pvz.util` | generic `Registry`, image loading, logging, polymorphism helpers |
 
 The concrete plants, zombies and upgrades are **package-private**: other packages
 only use the abstractions (`Plant`, `Zombie`, `Upgrade`) and the factories / shop.
+
+**Model / view (MVC):** the `pvz.model` packages contain only data and game rules and
+use no JavaFX. `GameBoard.update(seconds)` moves a match forward; the UI's `GameLoop`
+calls it every 50 ms and then `BoardRenderer` draws the result. Because the model has
+no JavaFX, it can be tested without opening a window.
 
 ## Continuous Integration
 

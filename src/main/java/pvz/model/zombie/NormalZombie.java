@@ -5,7 +5,7 @@ import pvz.model.game.GameBoard;
 class NormalZombie extends Zombie {
 
     public NormalZombie(int row) {
-        super(row);
+        super(row, ZombieType.NORMAL);
     }
 
     @Override

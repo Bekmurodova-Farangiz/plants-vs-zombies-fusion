@@ -5,12 +5,10 @@ import pvz.model.game.GameBoard;
 class FatZombie extends Zombie {
 
     public FatZombie(int row) {
-        super(row);
+        super(row, ZombieType.FAT);
 
         setHealth(300); // more health (normal ~100)
         setSpeed(0.3);  // slower than normal zombie
-
-        setZombieImage("/assets/fat_zombie.png");
     }
 
     @Override

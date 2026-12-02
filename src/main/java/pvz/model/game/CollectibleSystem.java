@@ -50,9 +50,7 @@ final class CollectibleSystem {
         // The sun starts at the plant and flies to the sun counter.
         Sun sun = new Sun(plant.getCenterX(), plant.getCenterY(),
                 BoardMetrics.SUN_COUNTER_X, BoardMetrics.SUN_COUNTER_Y, amount);
-        sun.getView().setMouseTransparent(true);
         state.getSuns().add(sun);
-        board.addView(sun.getView());
     }
 
     void spawnWaterDropFromPlant(Plant plant) {
@@ -60,22 +58,17 @@ final class CollectibleSystem {
             return;
         }
 
-        WaterDrop drop = new WaterDrop(plant.getCenterX(), plant.getCenterY());
+        state.getWaterDrops().add(new WaterDrop(plant.getCenterX(), plant.getCenterY()));
+    }
 
-        // The player collects a water drop by clicking it.
-        drop.getView().setOnMouseClicked(e -> {
-            if (board.isMatchEnded()) {
-                return;
-            }
+    /** The player clicked a water drop (the click comes from its sprite in the view). */
+    void collectWaterDrop(WaterDrop drop) {
+        if (board.isMatchEnded() || drop == null || drop.isCollected() || !state.getWaterDrops().contains(drop)) {
+            return;
+        }
 
-            if (!drop.isCollected()) {
-                drop.collect();
-                addWaterPoints(drop.getValue());
-            }
-        });
-
-        state.getWaterDrops().add(drop);
-        board.addView(drop.getView());
+        drop.collect();
+        addWaterPoints(drop.getValue());
     }
 
     /** One game-loop tick: move the suns, fade the water drops, remove the finished ones. */
@@ -87,7 +80,6 @@ final class CollectibleSystem {
 
             if (sun.hasReachedTarget()) {
                 addSunPoints(sun.getValue());
-                board.removeView(sun.getView());
                 suns.remove(i);
             }
         }
@@ -98,17 +90,8 @@ final class CollectibleSystem {
             drop.update();
 
             if (drop.isFinished()) {
-                board.removeView(drop.getView());
                 drops.remove(i);
             }
-        }
-    }
-
-    /** When the match ends, water drops can no longer be clicked. */
-    void disableClicks() {
-        for (WaterDrop drop : state.getWaterDrops()) {
-            drop.getView().setOnMouseClicked(null);
-            drop.getView().setMouseTransparent(true);
         }
     }
 }

@@ -5,12 +5,11 @@ import pvz.model.game.GameBoard;
 class TankZombie extends Zombie {
 
     public TankZombie(int row) {
-        super(row);
+        super(row, ZombieType.TANK);
 
         setHealth(250);
         setSpeed(1.6);
         setAttackDamage(3);
-        setZombieImage("/assets/tank_zombie.png");
     }
 
     @Override

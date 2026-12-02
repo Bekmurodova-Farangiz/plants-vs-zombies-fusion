@@ -5,12 +5,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 
-import javafx.scene.Node;
-import javafx.scene.layout.Pane;
-
 import pvz.level.Level;
+import pvz.model.entity.Bullet;
 import pvz.model.entity.Damageable;
 import pvz.model.entity.Movable;
+import pvz.model.entity.Sun;
+import pvz.model.entity.WaterDrop;
 import pvz.model.plant.Plant;
 import pvz.model.plant.PlantType;
 import pvz.model.zombie.Zombie;
@@ -38,10 +38,13 @@ import pvz.util.PolymorphismUtils;
  * the event listeners and the game loop.
  *
  * Game loop: everything in a match happens in {@link #update(double)}, in small fixed
- * steps of {@link #TICK_SECONDS}. One GameLoop timer calls it; a test can call it
+ * steps of {@link #TICK_SECONDS}. The UI's GameLoop calls it; a test can call it
  * directly, e.g. update(5.0) simulates five seconds.
+ *
+ * MODEL only: GameBoard uses no JavaFX at all. pvz.ui.board.BoardRenderer reads
+ * this board (getPlantsSnapshot(), getZombiesSnapshot(), getBullets(), ...) and draws it.
  */
-public class GameBoard extends Pane {
+public class GameBoard {
 
     /** Length of one game step: 50 ms (20 steps per second). */
     public static final double TICK_SECONDS = 0.05;
@@ -50,7 +53,6 @@ public class GameBoard extends Pane {
     private final Difficulty difficulty;
     private final ResourceManager resources;
     private final WaveManager waveManager;
-    private final GameLoop gameLoop;
     private final MatchModifiers modifiers;
 
     private final BoardState state;
@@ -72,28 +74,25 @@ public class GameBoard extends Pane {
                      Difficulty difficulty,
                      ResourceManager resources,
                      WaveManager waveManager,
-                     GameLoop gameLoop,
                      CageAbility cage) {
         // Constructor chaining: no upgrades -> default MatchModifiers.
-        this(level, difficulty, resources, waveManager, gameLoop, cage, new MatchModifiers());
+        this(level, difficulty, resources, waveManager, cage, new MatchModifiers());
     }
 
     public GameBoard(Level level,
                      Difficulty difficulty,
                      ResourceManager resources,
                      WaveManager waveManager,
-                     GameLoop gameLoop,
                      CageAbility cage,
                      MatchModifiers modifiers) {
         if (level == null || difficulty == null || resources == null
-                || waveManager == null || gameLoop == null || cage == null || modifiers == null) {
+                || waveManager == null || cage == null || modifiers == null) {
             throw new IllegalArgumentException("GameBoard dependencies must not be null.");
         }
         this.level = level;
         this.difficulty = difficulty;
         this.resources = resources;
         this.waveManager = waveManager;
-        this.gameLoop = gameLoop;
         this.modifiers = modifiers;
 
         // The helpers are PARTS of this board (composition): created here, they live and die with it.
@@ -104,11 +103,7 @@ public class GameBoard extends Pane {
         this.abilities = new AbilityManager(this, state, resources, cage);
         this.collectibles = new CollectibleSystem(this, state, resources);
 
-        setPrefSize(BoardMetrics.COLUMNS * BoardMetrics.CELL_WIDTH, BoardMetrics.ROWS * BoardMetrics.CELL_HEIGHT);
-        setPickOnBounds(false);
-
         spawner.start();
-        gameLoop.start(() -> update(TICK_SECONDS));
     }
 
     // ---------- the game loop ----------
@@ -160,16 +155,6 @@ public class GameBoard extends Pane {
         for (GameEventListener listener : new ArrayList<>(listeners)) {
             event.accept(listener);
         }
-    }
-
-    // ---------- the board's pictures (used by the helpers) ----------
-
-    void addView(Node view) {
-        getChildren().add(view);
-    }
-
-    void removeView(Node view) {
-        getChildren().remove(view);
     }
 
     // ---------- zombies and waves (SpawnController) ----------
@@ -259,10 +244,6 @@ public class GameBoard extends Pane {
         placement.removePlant(plant);
     }
 
-    public void setPlantRemovedHandler(Consumer<Plant> plantRemovedHandler) {
-        placement.setPlantRemovedHandler(plantRemovedHandler);
-    }
-
     // ---------- cage and shovel (AbilityManager) ----------
 
     public boolean activateCageMode() {
@@ -281,7 +262,8 @@ public class GameBoard extends Pane {
         return abilities.getRemainingCageCooldownMillis();
     }
 
-    boolean tryUseCageOnZombie(Zombie zombie) {
+    /** The player clicked a zombie: trap it if the cage is in the player's hand. */
+    public boolean tryUseCageOnZombie(Zombie zombie) {
         return abilities.tryUseCageOnZombie(zombie);
     }
 
@@ -328,6 +310,11 @@ public class GameBoard extends Pane {
         collectibles.spawnWaterDropFromPlant(plant);
     }
 
+    /** The player clicked a water drop. */
+    public void collectWaterDrop(WaterDrop drop) {
+        collectibles.collectWaterDrop(drop);
+    }
+
     /** Sun price after upgrades (the HUD shows this number on the card). */
     public int getSunCost(PlantType plantType) {
         return resources.getSunCost(plantType);
@@ -361,6 +348,19 @@ public class GameBoard extends Pane {
 
     public List<Plant> getPlantsSnapshot() {
         return PolymorphismUtils.snapshotEntities(state.getPlants());
+    }
+
+    /** Read-only lists for the view (the renderer draws whatever is in them). */
+    public List<Bullet> getBullets() {
+        return Collections.unmodifiableList(state.getBullets());
+    }
+
+    public List<Sun> getSuns() {
+        return Collections.unmodifiableList(state.getSuns());
+    }
+
+    public List<WaterDrop> getWaterDrops() {
+        return Collections.unmodifiableList(state.getWaterDrops());
     }
 
     // Note: the game loop does not need the next two methods; they exist to show
@@ -409,12 +409,9 @@ public class GameBoard extends Pane {
         }
 
         gameState = GameState.PAUSED;
-        gameLoop.pause();
 
-        // The game rules stop with the loop; plants and zombies only pause their animations.
-        for (Plant plant : state.getPlants()) {
-            plant.onGamePaused();
-        }
+        // update(...) does nothing while paused. Only the trap and slow timers
+        // (which use the real clock) need to remember how much time was left.
         for (Zombie zombie : state.getZombies()) {
             zombie.pauseActions();
         }
@@ -426,11 +423,7 @@ public class GameBoard extends Pane {
         }
 
         gameState = GameState.RUNNING;
-        gameLoop.resume();
 
-        for (Plant plant : state.getPlants()) {
-            plant.onGameResumed(this);
-        }
         for (Zombie zombie : state.getZombies()) {
             zombie.resumeActions();
         }
@@ -459,21 +452,14 @@ public class GameBoard extends Pane {
     private void stopAllGameplay() {
         waveManager.finishSpawning();
         abilities.deactivateAll();
-        gameLoop.stop();
-
-        for (Plant plant : state.getPlants()) {
-            plant.onGameEnded();
-        }
 
         for (Zombie zombie : state.getZombies()) {
             zombie.stopAllActions();
         }
-
-        collectibles.disableClicks();
     }
 
     /**
-     * Stops the game loop and every plant / zombie animation. Called when the player restarts or returns to the
+     * Ends this match for good (no more updates, no more events). Called when the player restarts or returns to the
      * menu, so an old match never keeps running in the background.
      */
     public void dispose() {
