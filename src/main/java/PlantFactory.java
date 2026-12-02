@@ -34,15 +34,4 @@ public final class PlantFactory {
         PlantCreator creator = REGISTRY.get(type);
         return creator.create(row, col, board);
     }
-
-    public static Plant createPlant(String identifier, int row, int col, GameBoard board) {
-        PlantType type = PlantType.tryFromIdentifier(identifier).orElse(PlantType.PEA_SHOOTER);
-
-        if (type == PlantType.PEA_SHOOTER && !PlantType.PEA_SHOOTER.getIdentifier().equalsIgnoreCase(identifier)
-                && !PlantType.PEA_SHOOTER.name().equalsIgnoreCase(identifier)) {
-            GameLogger.error("Unknown plant type '" + identifier + "'. Falling back to PeaShooter.");
-        }
-
-        return createPlant(type, row, col, board);
-    }
 }

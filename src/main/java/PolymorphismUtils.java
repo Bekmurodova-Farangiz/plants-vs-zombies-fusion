@@ -31,10 +31,4 @@ public final class PolymorphismUtils {
             target.takeDamage(damage); // dynamic binding: Plant's or Zombie's version runs
         }
     }
-
-    public static <T> void printEntities(List<T> entities) {
-        for (T entity : entities) {
-            GameLogger.info(entity.getClass().getSimpleName());
-        }
-    }
 }

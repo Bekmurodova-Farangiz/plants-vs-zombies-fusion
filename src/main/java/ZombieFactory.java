@@ -32,14 +32,4 @@ public final class ZombieFactory {
     public static Zombie createZombie(ZombieType type, int row) {
         return REGISTRY.get(type).apply(row);
     }
-
-    public static Zombie createZombie(String identifier, int row) {
-        ZombieType type = ZombieType.tryFromIdentifier(identifier).orElse(ZombieType.NORMAL);
-
-        if (type == ZombieType.NORMAL && !ZombieType.NORMAL.name().equalsIgnoreCase(identifier)) {
-            GameLogger.error("Unknown zombie type '" + identifier + "'. Falling back to NORMAL.");
-        }
-
-        return createZombie(type, row);
-    }
 }

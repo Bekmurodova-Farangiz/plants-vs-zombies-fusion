@@ -429,9 +429,11 @@ public final class GameHud {
     public void resetPlantSelection(GameBoard board) {
         // Select the first plant card on the bar (the first plant the player chose).
         PlantType first = PlantType.PEA_SHOOTER;
+        // The bar shows the cards in the player's order, so the first plant card found wins.
         for (javafx.scene.Node child : plantPanel.getChildren()) {
-            if (child instanceof PlantCard && plantCards.containsValue(child)) {
-                first = PlantType.fromIdentifier(((PlantCard) child).getPlantType());
+            PlantType type = plantTypeOfCard(child);
+            if (type != null) {
+                first = type;
                 break;
             }
         }
@@ -469,6 +471,16 @@ public final class GameHud {
     }
 
     // ---------- private helpers ----------
+
+    /** Finds which PlantType a card on the bar belongs to (null for the shovel/cage cards). */
+    private PlantType plantTypeOfCard(javafx.scene.Node node) {
+        for (Map.Entry<PlantType, PlantCard> entry : plantCards.entrySet()) {
+            if (entry.getValue() == node) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
 
     private void connectPlantCard(PlantCard card, PlantType type, GameBoard[] boardRef) {
         card.setOnMouseClicked(e -> {

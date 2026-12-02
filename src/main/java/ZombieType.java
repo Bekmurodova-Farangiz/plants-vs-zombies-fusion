@@ -44,11 +44,6 @@ public enum ZombieType {
         return description;
     }
 
-    public static ZombieType fromIdentifier(String identifier) {
-        return tryFromIdentifier(identifier)
-                .orElseThrow(() -> new IllegalArgumentException("Unknown zombie type: " + identifier));
-    }
-
     public static Optional<ZombieType> tryFromIdentifier(String identifier) {
         if (identifier == null || identifier.isBlank()) {
             return Optional.empty();
