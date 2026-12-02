@@ -1,0 +1,75 @@
+@startuml object-match
+!include _style.iuml
+title Object diagram - a snapshot of Day 1, wave 2 (example values)
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+
+object "board : GameBoard" as board {
+  gameState = RUNNING
+  unusedSeconds = 0.0
+}
+object "state : BoardState" as state
+object "resources : ResourceManager" as res {
+  sunPoints = 175
+  waterPoints = 80
+}
+object "waves : WaveManager" as waves {
+  currentWave = 2
+  zombiesSpawnedInWave = 2
+  waveInProgress = true
+}
+object "day1 : Level" as level {
+  id = "day1"
+  coinReward = 15
+}
+object "sunflower : Sunflower" as sf {
+  row = 2
+  col = 0
+  health = 100
+}
+object "shooter : PeaShooter" as ps {
+  row = 2
+  col = 1
+  fusionLevel = 1
+}
+object "pea : Bullet" as pea {
+  x = 420.0
+  damage = 10
+}
+object "zombie : NormalZombie" as z1 {
+  row = 2
+  x = 1180.0
+  moving = true
+}
+object "fast : FastZombie" as z2 {
+  row = 4
+  x = 1300.0
+}
+object "score : ScoreTracker" as score {
+  killPoints = 0
+}
+object "sound : SoundManager" as sound
+object "rewards : <anonymous GameEventListener>" as rewards
+
+board *-- state
+board o-- res
+board o-- waves
+board --> level
+state --> sf : plants
+state --> ps : plants
+state --> z1 : zombies
+state --> z2 : zombies
+state --> pea : bullets
+board --> score : listener
+board --> sound : listener
+board --> rewards : listener
+
+note bottom of ps
+  A zombie is in row 2, so the
+  Pea Shooter shoots: the pea flies
+  right along row 2 toward the zombie.
+  The zombie in row 4 is ignored.
+end note
+@enduml

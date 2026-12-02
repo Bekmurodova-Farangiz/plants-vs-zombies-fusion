@@ -1,0 +1,45 @@
+@startuml component
+!include _style.iuml
+title Component diagram - parts of the running game and their interfaces
+skinparam component {
+  BackgroundColor #EEF3FA
+  BorderColor #555555
+}
+
+component "GameApp\n(composition root)" as App
+component "MatchController" as MC
+component "View\n(pages, HUD,\nBoardRenderer, sprites)" as View
+component "GameLoop\n(Timeline, 50 ms)" as Loop
+component "Game model\n(GameBoard facade)" as Model
+component "Shop" as Shop
+component "Level catalog" as Levels
+component "Persistence\n(SaveManager, AutoSaver)" as Pers
+component "SoundManager" as Sound
+artifact "assets/levels/*.txt" as LevelFiles
+database "progress.properties" as SaveFile
+
+interface "update(seconds)" as IUpdate
+interface "GameEventListener" as IEvents
+interface "Purchasable" as IBuy
+
+Model - IUpdate
+Model - IEvents
+Shop - IBuy
+
+App --> MC : creates
+App --> View : creates, wires buttons
+App --> Pers : creates
+MC --> Model : creates one per match
+MC --> Loop : start / stop
+Loop ..> IUpdate : calls every tick
+Loop --> View : render()
+View ..> Model : reads state,\nforwards clicks
+Sound ..> IEvents : listens
+MC ..> IEvents : ScoreTracker, rewards
+MC --> Shop : MatchModifiers
+View ..> IBuy
+Levels --> LevelFiles : reads
+Pers --> SaveFile : reads / writes
+App --> Levels
+App --> Sound
+@enduml

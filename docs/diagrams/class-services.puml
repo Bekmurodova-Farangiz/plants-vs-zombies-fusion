@@ -1,0 +1,160 @@
+@startuml class-services
+!include _style.iuml
+title Class diagram - shop, mini games, levels and saving
+hide empty members
+
+package pvz.shop {
+  interface Purchasable {
+    +getId(): String
+    +getName(): String
+    +getDescription(): String
+    +getPrice(): int
+  }
+  interface Upgrade {
+    +apply(modifiers: MatchModifiers)
+  }
+  abstract class AbstractUpgrade {
+    -id: String
+    -name: String
+    -price: int
+  }
+  class StrongerPeaUpgrade <<package-private>>
+  class CheaperSunflowerUpgrade <<package-private>>
+  class LongerCageUpgrade <<package-private>>
+  class BonusSunUpgrade <<package-private>>
+  class DeepFreezeUpgrade <<package-private>>
+  class Shop {
+    -upgrades: List<Upgrade>
+    -miniGames: List<MiniGame>
+    +buy(item: Purchasable, progress: GameProgress): PurchaseResult
+    +createModifiers(progress: GameProgress): MatchModifiers
+  }
+  enum PurchaseResult {
+    BOUGHT
+    ALREADY_OWNED
+    NOT_ENOUGH_COINS
+  }
+  class MatchModifiers {
+    +addBulletDamage(n: int)
+    +addCageSeconds(s: double)
+    +addSlowSeconds(s: double)
+    +addStartingSun(n: int)
+    +addSunDiscount(type, n: int)
+  }
+}
+
+package pvz.minigame {
+  abstract class MiniGame {
+    #context: MiniGameContext
+    +launch(context: MiniGameContext): Pane {final}
+    #{abstract} buildScreen(): Pane
+    #{abstract} startGame()
+    +{abstract} stop()
+    +coinsForScore(score: int): int
+  }
+  class WhackAZombieGame
+  class SunCatcherGame
+  class MiniGameContext {
+    +play(effect: SoundEffect)
+    +finish(score: int)
+    +exit()
+  }
+}
+
+package pvz.level {
+  class Level {
+    -id: String
+    -type: LevelType
+    -waves: List<Wave>
+    -coinReward: int
+    +generateGravesForMatch(): List<Grave>
+  }
+  enum LevelType {
+    DAY
+    NIGHT
+  }
+  class LevelCatalog {
+    +{static} loadDefault(): LevelCatalog
+    +getTrack(type: LevelType): List<Level>
+    +getNextLevel(level: Level): Optional<Level>
+  }
+  class LevelLoader <<utility>> {
+    +{static} loadFromResource(id, number): Level
+    +{static} parse(id, number, text): Level
+  }
+  class InvalidLevelFileException {
+    -lineNumber: int
+  }
+}
+
+package pvz.persistence {
+  class GameProgress {
+    -coins: int
+    -unlockedLevels: Map<LevelType, Integer>
+    -bestScores: Map<String, Integer>
+    -ownedItems: Set<String>
+    -dirty: boolean
+    +addCoins(n) {synchronized}
+    +spendCoins(n): boolean {synchronized}
+    +takeDirtyFlag(): boolean {synchronized}
+    +toProperties(): Properties
+    +{static} fromProperties(p): GameProgress
+  }
+  class SaveManager {
+    -saveFile: Path
+    +load(): GameProgress
+    +save(progress: GameProgress) {synchronized}
+  }
+  class AutoSaver {
+    -intervalMillis: long
+    +start()
+    +run()
+    +stop()
+    +saveIfChanged()
+  }
+}
+interface Runnable <<java.lang>>
+class Exception <<java.lang>>
+
+Purchasable <|-- Upgrade
+Upgrade <|.. AbstractUpgrade
+AbstractUpgrade <|-- StrongerPeaUpgrade
+AbstractUpgrade <|-- CheaperSunflowerUpgrade
+AbstractUpgrade <|-- LongerCageUpgrade
+AbstractUpgrade <|-- BonusSunUpgrade
+AbstractUpgrade <|-- DeepFreezeUpgrade
+Purchasable <|.. MiniGame
+MiniGame <|-- WhackAZombieGame
+MiniGame <|-- SunCatcherGame
+MiniGame --> "0..1" MiniGameContext
+Shop *-- "5" Upgrade
+Shop *-- "2" MiniGame
+Shop ..> PurchaseResult
+Shop ..> MatchModifiers : <<create>>
+Upgrade ..> MatchModifiers : changes
+Shop ..> GameProgress
+
+LevelCatalog o-- "10" Level
+LevelCatalog ..> LevelLoader
+LevelLoader ..> InvalidLevelFileException : <<throws>>
+Exception <|-- InvalidLevelFileException
+Level --> LevelType
+
+Runnable <|.. AutoSaver
+AutoSaver --> GameProgress
+AutoSaver --> SaveManager
+SaveManager ..> GameProgress : load / save
+
+note bottom of Shop
+  buy(Purchasable): the same method sells an
+  Upgrade or a MiniGame (subtyping).
+end note
+note bottom of MiniGame
+  Template Method: launch(...) is final and
+  calls buildScreen() then startGame().
+end note
+note bottom of AutoSaver
+  Runs on its own thread: every 5 s it saves
+  only if takeDirtyFlag() says something changed.
+end note
+@enduml

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1107px" preserveAspectRatio="none" style="width:951px;height:1107px;" version="1.1" viewBox="0 0 951 1107" width="951px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="257" x="350" y="11.625">State machine - a zombie (normal behaviour)</text><ellipse cx="323" cy="32.5195" fill="#000000" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><rect fill="#F4FAEE" height="50" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="50" x="241" y="965.5195"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="241" x2="291" y1="990.0391" y2="990.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="30" x="251" y="982.1445">Dead</text><rect fill="#F4FAEE" height="50" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="106" x="341" y="965.5195"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="341" x2="447" y1="990.0391" y2="990.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="86" x="351" y="982.1445">ReachedHouse</text><ellipse cx="322" cy="1086.5195" fill="none" rx="10" ry="10" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="322.5" cy="1087.0195" fill="#000000" rx="6" ry="6" style="stroke: none; stroke-width: 1.0;"/><path d="M675,441.0195 L675,500.0195 L640.15,504.0195 L675,508.0195 L675,567.1758 A0,0 0 0 0 675,567.1758 L939,567.1758 A0,0 0 0 0 939,567.1758 L939,451.0195 L929,441.0195 L675,441.0195 A0,0 0 0 0 675,441.0195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><path d="M929,441.0195 L929,451.0195 L939,451.0195 L929,441.0195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="174" x="681" y="457.6445">The two regions run in parallel:</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="206" x="681" y="472.1641">a zombie can be eating AND slowed.</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="151" x="681" y="486.6836">All timers count game time</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="193" x="681" y="501.2031">(updateStatusEffects() every tick),</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="141" x="681" y="515.7227">so a pause freezes them.</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="214" x="681" y="530.2422">Variants: the Parasite infects the plant</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="243" x="681" y="544.7617">and keeps walking; the Jumper jumps over</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="178" x="681" y="559.2813">its first plant instead of eating it.</text><rect fill="#F4FAEE" height="740.5195" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="634" x="6" y="133.5195"/><rect fill="#FFFFFF" height="710" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="628" x="9" y="161.0391"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="6" x2="640" y1="158.0391" y2="158.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="28" x="309" y="150.1445">Alive</text><rect fill="#F4FAEE" height="392.5195" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="590" x="17" y="171.0391"/><rect fill="#FFFFFF" height="362" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="584" x="20" y="198.5586"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="17" x2="607" y1="195.5586" y2="195.5586"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="61" x="281.5" y="187.6641">Movement</text><ellipse cx="273.93" cy="218.5586" fill="#000000" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><rect fill="#F4FAEE" height="50" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="209" x="169.43" y="265.5586"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="169.43" x2="378.43" y1="290.0781" y2="290.0781"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="46" x="250.93" y="282.1836">Walking</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="189" x="174.43" y="306.7031">do / x -= currentSpeed every tick</text><rect fill="#F4FAEE" height="50" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="176" x="104.93" y="382.5586"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="104.93" x2="280.93" y1="407.0781" y2="407.0781"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="35" x="175.43" y="399.1836">Eating</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="156" x="109.93" y="423.7031">do / attack(plant) every tick</text><rect fill="#F4FAEE" height="63.5586" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="139" x="285.43" y="484.5586"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="285.43" x2="424.43" y1="509.0781" y2="509.0781"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="48" x="330.93" y="501.1836">Trapped</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="290.43" y="525.7031">cage closed,</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="290.43" y="540.2227">does not move or eat</text><!--MD5=[54a42534cd7e803e961bdc917a198787]
+link *start*Movement to Walking--><path d="M273.93,228.7086 C273.93,236.7486 273.93,248.8886 273.93,260.2086 " fill="none" id="*start*Movement-&gt;Walking" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="273.93,265.3386,277.93,256.3386,273.93,260.3386,269.93,256.3386,273.93,265.3386" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[c88e651d3fe2287563fe9baf15e79d85]
+link Walking to Eating--><path d="M169.16,297.0086 C113.62,302.3186 53.32,312.8286 35.93,333.5586 C10.53,363.8286 52.62,382.2586 99.58,393.0286 " fill="none" id="Walking-&gt;Eating" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="104.73,394.1786,96.8157,388.3166,99.8497,393.0909,95.0754,396.125,104.73,394.1786" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="86" x="60.43" y="346.1836">touches a plant</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="36.93" y="360.7031">[plant.blocksZombies()]</text><!--MD5=[cf827bfd93d0ec907cda6141fe3a5c0a]
+link Eating to Walking--><path d="M187.34,382.4886 C185.18,367.3586 185.04,348.0286 193.93,333.5586 C197.33,328.0186 201.72,323.1686 206.7,318.9386 " fill="none" id="Eating-&gt;Walking" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="210.62,315.8186,201.0867,318.2919,206.7073,318.9316,206.0676,324.5522,210.62,315.8186" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="95" x="219.93" y="346.1836">plant destroyed /</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="145" x="194.93" y="360.7031">board.removePlant(plant)</text><!--MD5=[5b6a763922a00111eca3abc47138b4a2]
+link Walking to Trapped--><path d="M324.45,315.5786 C330.92,320.6586 336.74,326.6286 340.93,333.5586 C367.84,378.0686 366,440.3186 361.21,479.2586 " fill="none" id="Walking-&gt;Trapped" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="360.55,484.3586,365.6742,475.9478,361.193,479.4001,357.7407,474.9189,360.55,484.3586" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="365.93" y="412.1836">trapForSeconds(s)</text><!--MD5=[b62aa79dc8a2aed286c85f750e102526]
+link Eating to Trapped--><path d="M205.7,432.7786 C212.76,444.2686 222.43,457.4486 233.93,466.5586 C247.61,477.3986 264.01,486.1586 280.26,493.0986 " fill="none" id="Eating-&gt;Trapped" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="285.3,495.1886,278.5198,488.0452,280.6817,493.2726,275.4542,495.4345,285.3,495.1886" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="234.93" y="463.1836">trapForSeconds(s)</text><!--MD5=[eca9de10f377b5db4005bbbf99077ae0]
+link Trapped to Walking--><path d="M423.97,484.3786 C444.46,471.4586 464.47,454.3086 475.93,432.5586 C486.28,412.8986 487.99,401.2186 475.93,382.5586 C454.85,349.9386 418.97,328.8986 383.25,315.3686 " fill="none" id="Trapped-&gt;Walking" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="378.45,313.5986,385.5094,320.4663,383.141,315.3291,388.2782,312.9607,378.45,313.5986" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="484.93" y="412.1836">[trap time over]</text><line style="stroke: #4A7A2C; stroke-width: 1.5; stroke-dasharray: 8.0,10.0;" x1="11" x2="633" y1="574.0391" y2="574.0391"/><rect fill="#F4FAEE" height="276.5195" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="334" x="17" y="582.0391"/><rect fill="#FFFFFF" height="246" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="328" x="20" y="609.5586"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="17" x2="351" y1="606.5586" y2="606.5586"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="36" x="166" y="598.6641">Speed</text><ellipse cx="93.81" cy="629.5586" fill="#000000" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><rect fill="#F4FAEE" height="50" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="98" x="44.81" y="676.5586"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="44.81" x2="142.81" y1="701.0781" y2="701.0781"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="78" x="54.81" y="693.1836">NormalSpeed</text><rect fill="#F4FAEE" height="50" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="62" x="62.81" y="793.5586"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="62.81" x2="124.81" y1="818.0781" y2="818.0781"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="72.81" y="810.1836">Slowed</text><!--MD5=[5646114af5d72a43197d144fae816ee3]
+link *start*Speed to NormalSpeed--><path d="M93.81,639.7086 C93.81,647.7486 93.81,659.8886 93.81,671.2086 " fill="none" id="*start*Speed-&gt;NormalSpeed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="93.81,676.3386,97.81,667.3386,93.81,671.3386,89.81,667.3386,93.81,676.3386" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[507f14bdabc7b7ac411b7f945f2c0f1c]
+link NormalSpeed to Slowed--><path d="M47.6,726.7086 C41.65,731.7986 36.4,737.7286 32.81,744.5586 C26.4,756.7586 26.4,763.3586 32.81,775.5586 C38.46,786.3186 48.25,794.8486 58.36,801.3486 " fill="none" id="NormalSpeed-&gt;Slowed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="62.7,803.9986,57.1239,795.8803,58.4393,801.3821,52.9375,802.6975,62.7,803.9986" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="97" x="35.31" y="757.1836">applySlow(0.5, s)</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="100" x="33.81" y="771.7031">(hit by an ice pea)</text><!--MD5=[0860dafce9523189c21fc691eb200341]
+link Slowed to Slowed--><path d="M124.91,807.6886 C134.89,807.7986 142.81,811.4186 142.81,818.5586 C142.81,824.3586 137.58,827.8386 130.27,828.9986 " fill="none" id="Slowed-&gt;Slowed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="124.91,829.4286,134.2018,832.6939,129.8939,829.0276,133.5602,824.7197,124.91,829.4286" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="163" x="148.81" y="823.1836">applySlow(...) / timer restarts</text><!--MD5=[0c74a63c1bd1309afbc9c02fd07713d0]
+link Slowed to NormalSpeed--><path d="M123.44,793.2586 C128.08,787.9486 132.19,781.9786 134.81,775.5586 C140,762.7986 140,757.3186 134.81,744.5586 C132.85,739.7486 130.04,735.1786 126.8,730.9586 " fill="none" id="Slowed-&gt;NormalSpeed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="123.44,726.8586,126.0662,736.3508,126.6155,730.7207,132.2457,731.27,123.44,726.8586" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="91" x="138.81" y="764.6836">[slow time over]</text><!--MD5=[d8f2b5e8964e4ac01a5c89f741d247ca]
+link *start to Alive--><path d="M323,42.8995 C323,57.6495 323,88.6795 323,128.0095 " fill="none" id="*start-&gt;Alive" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="323,133.3595,327,124.3595,323,128.3595,319,124.3595,323,133.3595" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="167" x="329" y="85.1445">spawned by SpawnController</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="177" x="324" y="99.6641">/ applyStatMultipliers(difficulty)</text><!--MD5=[aea5a5e1a8780e9faa326541e2fd5eed]
+link Alive to Dead--><path d="M237.69,874.5595 C236.32,884.6295 235.09,894.6295 234,904.5195 C232.49,918.2195 230.36,922.2295 234,935.5195 C236.43,944.3895 240.73,953.2795 245.41,961.2095 " fill="none" id="Alive-&gt;Dead" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="248.04,965.5095,246.7535,955.7451,245.4299,961.2449,239.93,959.9213,248.04,965.5095" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="73" x="263.5" y="917.1445">[health &lt;= 0]</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="130" x="235" y="931.6641">/ notify onZombieKilled</text><!--MD5=[48252ad027295858c7c7266690588d1e]
+link Alive to ReachedHouse--><path d="M377.17,874.6995 C382.32,909.7995 386.73,939.9195 389.75,960.4895 " fill="none" id="Alive-&gt;ReachedHouse" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="390.48,965.5095,393.1288,956.0235,389.7529,960.5627,385.2138,957.1868,390.48,965.5095" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="45" x="435.5" y="917.1445">[x &lt;= 0]</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="144" x="386" y="931.6641">/ board.endGameAsLost()</text><!--MD5=[db4c164342da1b0dccdb68ffa5b804e9]
+link Dead to *end--><path d="M280.42,1015.7295 C291.25,1033.9095 305.66,1058.0895 314.36,1072.6995 " fill="none" id="Dead-&gt;*end" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="317.08,1077.2595,315.9035,1067.4812,314.5181,1072.9658,309.0335,1071.5803,317.08,1077.2595" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[9b32ebd070c8a100df9b5d55e28501c9]
+link ReachedHouse to *end--><path d="M375.46,1015.7295 C361.11,1034.4595 341.88,1059.5695 330.82,1073.9995 " fill="none" id="ReachedHouse-&gt;*end" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="327.67,1078.1195,336.3189,1073.4082,330.711,1074.1506,329.9686,1068.5427,327.67,1078.1195" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[9b4dc0c19893c5bb978ca7d8f57967f6]
+@startuml state-zombie
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ArrowColor #444444
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  HeaderBackgroundColor #EEF3FA
+}
+skinparam package {
+  BackgroundColor #FBFBFB
+  BorderColor #888888
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C8B560
+}
+skinparam sequence {
+  LifeLineBorderColor #888888
+  ParticipantBackgroundColor #EEF3FA
+  ParticipantBorderColor #555555
+}
+skinparam state {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam activity {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+title State machine - a zombie (normal behaviour)
+
+[*] - -> Alive : spawned by SpawnController\n/ applyStatMultipliers(difficulty)
+
+state Alive {
+  state Movement {
+    [*] - -> Walking
+    Walking : do / x -= currentSpeed every tick
+    Eating : do / attack(plant) every tick
+    Trapped : cage closed,\ndoes not move or eat
+
+    Walking - -> Eating : touches a plant\n[plant.blocksZombies()]
+    Eating - -> Walking : plant destroyed /\nboard.removePlant(plant)
+    Walking - -> Trapped : trapForSeconds(s)
+    Eating - -> Trapped : trapForSeconds(s)
+    Trapped - -> Walking : [trap time over]
+  }
+  - -
+  state Speed {
+    [*] - -> NormalSpeed
+    NormalSpeed - -> Slowed : applySlow(0.5, s)\n(hit by an ice pea)
+    Slowed - -> Slowed : applySlow(...) / timer restarts
+    Slowed - -> NormalSpeed : [slow time over]
+  }
+}
+
+Alive - -> Dead : [health <= 0]\n/ notify onZombieKilled
+Alive - -> ReachedHouse : [x <= 0]\n/ board.endGameAsLost()
+Dead - -> [*]
+ReachedHouse - -> [*]
+
+note right of Alive
+  The two regions run in parallel:
+  a zombie can be eating AND slowed.
+  All timers count game time
+  (updateStatusEffects() every tick),
+  so a pause freezes them.
+  Variants: the Parasite infects the plant
+  and keeps walking; the Jumper jumps over
+  its first plant instead of eating it.
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-1-24.04.4-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

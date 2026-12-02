@@ -1,0 +1,83 @@
+@startuml package
+!include _style.iuml
+title Package diagram - layers and dependencies (arrows = "uses")
+skinparam packageStyle folder
+
+package "Application (composition root)" #FFFFFF {
+  package "pvz" as app
+}
+package "View" #FFFFFF {
+  package "pvz.ui" as ui
+  package "pvz.ui.board" as board
+  package "pvz.minigame" as mini
+}
+package "Model (no JavaFX)" #F4FAEE {
+  package "pvz.model.game" as game
+  package "pvz.model.plant" as plant
+  package "pvz.model.zombie" as zombie
+  package "pvz.model.entity" as entity
+}
+package "Services" #FFFFFF {
+  package "pvz.level" as level
+  package "pvz.shop" as shop
+  package "pvz.persistence" as pers
+  package "pvz.audio" as audio
+}
+package "Utilities" #FFFFFF {
+  package "pvz.util" as util
+}
+package "javafx (external library)" #EEEEEE {
+  package "javafx" as fx
+}
+
+app ..> ui
+app ..> game
+app ..> level
+app ..> shop
+app ..> pers
+app ..> audio
+ui ..> board
+ui ..> game
+board ..> game
+board ..> plant
+board ..> zombie
+mini ..> pers
+game ..> plant
+game ..> zombie
+game ..> entity
+game ..> level
+game ..> shop : MatchModifiers
+plant ..> entity
+zombie ..> entity
+level ..> game : Wave
+shop ..> pers
+audio ..> game : GameEventListener
+pers ..> level
+
+mini ..> shop : Purchasable
+shop ..> mini : sells
+mini ..> audio
+
+ui ..> fx
+board ..> fx
+mini ..> fx
+app ..> fx
+pers ..> fx : Platform.runLater
+util ..> fx : ImageAssets
+
+game ..> util
+plant ..> util
+zombie ..> util
+
+note right of game
+  The model packages never import javafx:
+  they can be run and tested without a window.
+  From pvz.util the model uses only GameLogger,
+  Registry and PolymorphismUtils (no JavaFX).
+  Most other packages also use pvz.util
+  (logging, images); those arrows are left out.
+  Known cycles (see design.md, 6): plants and
+  zombies call back GameBoard in act(board);
+  level <-> model.game; shop <-> minigame.
+end note
+@enduml

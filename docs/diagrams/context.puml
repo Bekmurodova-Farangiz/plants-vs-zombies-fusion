@@ -1,0 +1,26 @@
+@startuml context
+!include _style.iuml
+title Context model - what is outside the game
+left to right direction
+skinparam rectangle {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+actor Player
+rectangle "Plantz Vs Zombiie Fusion\n(the system)" as SYS
+database "Save file\n(home folder)/.plantz-vs-zombiie-fusion/\nprogress.properties" as SAVE
+rectangle "Operating system\n(window, mouse, keyboard)" as OS
+rectangle "Audio output" as AUDIO
+rectangle "GitHub Releases\n(download)" as GH
+
+Player --> OS : clicks, keys
+OS --> SYS : input events
+SYS --> OS : window picture
+SYS <--> SAVE : load at start /\nautosave
+SYS --> AUDIO : sound effects
+GH --> Player : installs the app
+note bottom of SYS
+  no network, no database,
+  no other program is called
+end note
+@enduml

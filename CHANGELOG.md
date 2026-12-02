@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 project uses [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
 The numbers in brackets, like (#8), are the pull requests on GitHub.
 
+## [Unreleased]
+
+### Added
+- Requirements document `docs/requirements.md` with use case diagrams (PlantUML)
+  in `docs/diagrams/`.
+- Design document `docs/design.md` with UML context, package, component, class,
+  object, sequence, state machine, activity and deployment diagrams.
+
 ## [1.0.0] - 2026-12-02
 
 First release: the game can be downloaded and played without installing Java or Maven.

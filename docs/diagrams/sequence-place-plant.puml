@@ -1,0 +1,47 @@
+@startuml sequence-place-plant
+!include _style.iuml
+title Sequence diagram - the player places a Pea Shooter (UC-03)
+autonumber
+
+actor Player
+participant ":GameHud" as Hud
+participant ":GameBoardView" as View
+participant ":GameBoard" as Board
+participant ":PlacementService" as Place
+participant ":ResourceManager" as Res
+participant "PlantFactory" as F <<static>>
+participant "plant\n:PeaShooter" as P
+participant ":SoundManager" as Sound
+
+Player -> Hud : click Pea Shooter card
+Hud -> Board : setSelectedPlantType(PEA_SHOOTER)
+Player -> View : click cell (row 2, col 1)
+View -> Board : placePlantAt(2, 1)
+Board -> Place : placePlantAt(2, 1)
+activate Place
+Place -> Board : isRunning()
+alt cell has a grave, or is occupied by another plant
+  Place --> Board : null (nothing placed)
+else type not chosen, on cooldown, or not enough sun/water
+  Place -> Res : isOnCooldown(type) / canAfford(type)
+  Place --> Board : null (nothing placed)
+else everything is fine
+  Place -> F : createPlant(PEA_SHOOTER, 2, 1, board)
+  F -> P ** : new PeaShooter(2, 1)
+  F --> Place : plant
+  Place -> Res : spendFor(PEA_SHOOTER)
+  Place -> Res : startCooldown(PEA_SHOOTER)
+  Place -> Place : cell.setOccupant(plant)\nplants.add(plant)
+  Place -> P : onPlaced(board)
+  Place -> Board : notifyListeners(onPlantPlaced)
+  Board -> Sound : onPlantPlaced(plant)
+  Place --> Board : plant
+end
+deactivate Place
+note over View, Board
+  The view does not draw the plant here.
+  At the next tick BoardRenderer finds a new
+  object in getPlantsSnapshot() and creates
+  its sprite (PlantSprites.create).
+end note
+@enduml

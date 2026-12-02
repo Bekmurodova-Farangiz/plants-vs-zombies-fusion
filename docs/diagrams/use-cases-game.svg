@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1119px" preserveAspectRatio="none" style="width:1005px;height:1119px;" version="1.1" viewBox="0 0 1005 1119" width="1005px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="433" x="289" y="17.4375">Plantz Vs Zombiie Fusion - Use cases of the game</text><!--MD5=[67ec183b0ddc0181fdb4eba418d44668]
+cluster Plantz Vs Zombiie Fusion--><rect fill="#FFFFFF" height="1063" style="stroke: #777777; stroke-width: 1.5;" width="613" x="110" y="45.7793"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="173" x="330" y="61.3418">Plantz Vs Zombiie Fusion</text><!--MD5=[a96660d593195b01d0d4c85c96cae354]
+cluster Campaign--><rect fill="#FFFFFF" height="103" style="stroke: #777777; stroke-width: 1.5;" width="533" x="166" y="88.7793"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="70" x="397.5" y="104.3418">Campaign</text><!--MD5=[74974a00475e30deb0b7366da9caf4d6]
+cluster During a match--><rect fill="#FFFFFF" height="428" style="stroke: #777777; stroke-width: 1.5;" width="557.5" x="134" y="248.7793"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="104" x="360.75" y="264.3418">During a match</text><!--MD5=[e453882f5358ac9ae110608be8ba806b]
+cluster Menus--><rect fill="#FFFFFF" height="336" style="stroke: #777777; stroke-width: 1.5;" width="556.5" x="141" y="748.7793"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="47" x="395.75" y="764.3418">Menus</text><ellipse cx="585.8132" cy="712.6419" fill="#F4FAEE" rx="84.8132" ry="19.3626" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="140" x="515.8132" y="717.6117">UC-13 Save progress</text><ellipse cx="258.0319" cy="157.8857" fill="#F4FAEE" rx="76.0319" ry="17.6064" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="119" x="198.5319" y="162.8554">UC-01 Play a level</text><ellipse cx="586.1911" cy="149.9111" fill="#F4FAEE" rx="97.1911" ry="25.6318" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="141" x="515.6911" y="148.3421">UC-02 Choose plants</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="104" x="534.1911" y="165.2815">(seed selection)</text><ellipse cx="257.8394" cy="302.5472" fill="#F4FAEE" rx="81.8394" ry="18.7679" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="133" x="191.3394" y="307.5169">UC-03 Place a plant</text><ellipse cx="586.0659" cy="304.5925" fill="#F4FAEE" rx="89.5659" ry="20.3132" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="151" x="510.5659" y="309.5622">UC-04 Fuse two plants</text><ellipse cx="257.9183" cy="379.7629" fill="#F4FAEE" rx="102.9183" ry="22.9837" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="181" x="167.4183" y="384.7327">UC-05 Collect a water drop</text><ellipse cx="258.1933" cy="462.9767" fill="#F4FAEE" rx="96.6933" ry="25.1974" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="143" x="186.6933" y="462.0711">UC-06 Trap a zombie</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="89" x="213.6933" y="479.0106">with the cage</text><ellipse cx="257.8159" cy="548.7798" fill="#F4FAEE" rx="95.3159" ry="25.5005" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="139" x="188.3159" y="547.4096">UC-07 Dig up a plant</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="98" x="208.8159" y="564.349">with the shovel</text><ellipse cx="258.1223" cy="634.82" fill="#F4FAEE" rx="108.1223" ry="25.5407" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="158" x="179.1223" y="633.3887">UC-08 Pause / resume /</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="113" x="201.6223" y="650.3282">restart the match</text><ellipse cx="257.8412" cy="885.8253" fill="#F4FAEE" rx="84.3412" ry="25.046" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="125" x="195.3412" y="885.1551">UC-09 Buy an item</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="72" x="221.8412" y="902.0946">in the shop</text><ellipse cx="585.9596" cy="944.9712" fill="#F4FAEE" rx="93.9596" ry="21.1919" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="161" x="505.4596" y="949.941">UC-09a Buy an upgrade</text><ellipse cx="586.2343" cy="866.8262" fill="#F4FAEE" rx="95.7343" ry="21.5469" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="165" x="503.7343" y="871.7959">UC-09b Buy a mini game</text><ellipse cx="257.7548" cy="804.5302" fill="#F4FAEE" rx="91.7548" ry="20.751" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="156" x="179.7548" y="809.5">UC-10 Play a mini game</text><ellipse cx="258.0174" cy="966.8828" fill="#F4FAEE" rx="93.5174" ry="21.1035" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="160" x="178.0174" y="971.8525">UC-11 Read the almanac</text><ellipse cx="258.1104" cy="1045.9014" fill="#F4FAEE" rx="101.1104" ry="22.6221" style="stroke: #4A7A2C; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="177" x="169.6104" y="1050.8711">UC-12 Change the settings</text><!--MD5=[de2effd8dc5bf946a609466312d0f75f]
+entity Player--><ellipse cx="34.5" cy="581.2793" fill="#FEFECE" rx="16" ry="16" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M34.5,601.2793 C38.5,601.2793 41.5,601.2793 45.5,597.2793 C53.5,597.2793 61.5,605.2793 61.5,613.2793 L61.5,617.2793 C61.5,621.2793 57.5,625.2793 53.5,625.2793 L15.5,625.2793 C11.5,625.2793 7.5,621.2793 7.5,617.2793 L7.5,613.2793 C7.5,605.2793 15.5,597.2793 23.5,597.2793 C27.5,601.2793 30.5,601.2793 34.5,601.2793 " fill="#FEFECE" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="41" x="14" y="640.3418">Player</text><!--MD5=[02b0da7e54b74cbea8f6462e138178e8]
+entity FS--><ellipse cx="881.5" cy="698.7188" fill="#FEFECE" rx="16" ry="16" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M881.5,718.7188 C885.5,718.7188 888.5,718.7188 892.5,714.7188 C900.5,714.7188 908.5,722.7188 908.5,730.7188 L908.5,734.7188 C908.5,738.7188 904.5,742.7188 900.5,742.7188 L862.5,742.7188 C858.5,742.7188 854.5,738.7188 854.5,734.7188 L854.5,730.7188 C854.5,722.7188 862.5,714.7188 870.5,714.7188 C874.5,718.7188 877.5,718.7188 881.5,718.7188 " fill="#FEFECE" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="73" x="845" y="757.7813">File system</text><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="121" x="821" y="677.8418">«external system»</text><path d="M770,276.2793 L770,300.7793 L675.86,304.7793 L770,308.7793 L770,333.4678 A0,0 0 0 0 770,333.4678 L993,333.4678 A0,0 0 0 0 993,333.4678 L993,286.2793 L983,276.2793 L770,276.2793 A0,0 0 0 0 770,276.2793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M983,276.2793 L983,286.2793 L993,286.2793 L983,276.2793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="196" x="776" y="293.873">extension point: the clicked cell</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="202" x="776" y="309.6025">already holds a Pea Shooter or a</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="173" x="776" y="325.332">Sunflower of the same type</text><!--MD5=[edad75189c715d04f06f55e862758bf7]
+link Player to UC01--><path d="M39.69,563.6293 C48.46,485.4893 70.53,316.3893 102,267.7793 C129.8,224.8293 180.78,193.5593 216.66,175.5693 " fill="none" id="Player-&gt;UC01" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="221.4,173.2293,211.5607,173.6639,216.925,175.4596,215.1293,180.8239,221.4,173.2293" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[ba4c029ac5077a2f9802c8adf4b91532]
+link Player to UC03--><path d="M40.42,563.7093 C49.35,497.6193 70.28,369.9493 102,338.7793 C120.47,320.6293 146.21,310.9393 171.4,305.9593 " fill="none" id="Player-&gt;UC03" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="176.43,305.0193,166.8502,302.7329,171.5143,305.9338,168.3135,310.598,176.43,305.0193" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[a1a833aea1454cbc0d99217759886923]
+link Player to UC05--><path d="M39.18,563.7093 C45.19,521.8393 60.92,457.1593 102,419.7793 C117.6,405.5793 137.58,396.2893 157.97,390.2293 " fill="none" id="Player-&gt;UC05" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="162.88,388.8393,153.1285,387.458,158.0713,390.2091,155.3202,395.152,162.88,388.8393" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[2159508883648f2dd16e8dd4b696d9e8]
+link Player to UC06--><path d="M54.34,563.3593 C65.56,543.3493 81.62,520.4093 102,505.7793 C121.38,491.8693 145.08,482.4493 168.07,476.0793 " fill="none" id="Player-&gt;UC06" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="172.96,474.7693,163.2296,473.2466,168.1319,476.0692,165.3094,480.9715,172.96,474.7693" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[cc2c64fd9b0d708c721123dff42b31b1]
+link Player to UC07--><path d="M63.19,595.2293 C72.62,592.4193 83.24,589.3493 93,586.7793 C120.67,579.4893 151.16,572.2193 178.27,566.0193 " fill="none" id="Player-&gt;UC07" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="183.29,564.8693,173.6247,562.9768,178.4159,565.9842,175.4085,570.7754,183.29,564.8693" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[a234be01e171e3a30be19cc9ec32f37e]
+link Player to UC08--><path d="M63.11,607.6393 C87.42,611.0493 124.34,616.2093 159.47,621.1293 " fill="none" id="Player-&gt;UC08" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="164.63,621.8493,156.265,616.6505,159.6774,621.1622,155.1657,624.5746,164.63,621.8493" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0e9275719e8f9a379eeb196d03bdb00b]
+link Player to UC09--><path d="M35.23,643.9693 C37.12,696.8593 48.53,789.3493 102,842.7793 C120.43,861.1893 146,871.8993 171.08,878.0593 " fill="none" id="Player-&gt;UC09" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="176.08,879.2393,168.2315,873.2894,171.2122,878.0973,166.4043,881.0779,176.08,879.2393" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[25d65982680d5eb67cc9514227359b65]
+link Player to UC10--><path d="M63.04,635.9593 C74.66,649.0193 88.59,664.0093 102,676.7793 C142.87,715.7093 193.97,756.5393 226.05,781.3293 " fill="none" id="Player-&gt;UC10" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="230.26,784.5693,225.5682,775.9098,226.2979,781.5194,220.6883,782.2491,230.26,784.5693" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[c069fb24b1a4213f292c41bd60c190e3]
+link Player to UC11--><path d="M38.49,643.9093 C45.06,721.3693 63.39,887.4293 102,927.7793 C117.96,944.4593 139.92,954.4193 162.3,960.2593 " fill="none" id="Player-&gt;UC11" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="167.38,961.5193,159.6021,955.4774,162.5259,960.3201,157.6833,963.2439,167.38,961.5193" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[d23b353e7a8b07322c0176871b7b110d]
+link Player to UC12--><path d="M36.78,644.0893 C40.5,735.0393 54.27,952.3193 102,1004.7793 C116.48,1020.6893 136.35,1030.7393 157.03,1036.9993 " fill="none" id="Player-&gt;UC12" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="162.02,1038.4393,154.4776,1032.1059,157.2151,1037.0563,152.2647,1039.7938,162.02,1038.4393" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[9e376f390b93d807b16bf3e1d843f92b]
+link UC01 to UC02--><path d="M333.79,155.9393 C378.32,154.8493 435.41,153.4493 483.92,152.2593 " fill="none" id="UC01-&gt;UC02" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="489.18,152.1293,480.0802,148.362,484.1817,152.2578,480.2858,156.3593,489.18,152.1293" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="61" x="397" y="150.373">«include»</text><!--MD5=[07ca14bd8f5a45b794549e0e15ff1c87]
+reverse link UC03 to UC04--><path d="M341.86,308.3993 C359.71,309.3893 378.48,310.2693 396,310.7793 C423.99,311.5993 431.01,311.4493 459,310.7793 C471.81,310.4793 485.34,309.9993 498.6,309.4393 " fill="none" id="UC03&lt;-UC04" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="336.85,308.1193,345.6064,312.6277,341.8418,308.4054,346.0641,304.6408,336.85,308.1193" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="59" x="398" y="307.373">«extend»</text><!--MD5=[ebbd930c9a0cb6e162e0ed009bb691d5]
+reverse link UC09 to UC09a--><path d="M350.27,902.2993 C401.54,911.5793 464.64,922.9993 512.5,931.6593 " fill="none" id="UC09&lt;-UC09a" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="348.98,909.1793,330.54,898.7293,351.47,895.3993,348.98,909.1793" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[890969e2f9ffbecaa1661f81faddd611]
+reverse link UC09 to UC09b--><path d="M363.07,884.0893 C393.97,883.2093 427.87,881.8493 459,879.7793 C472.39,878.8893 486.55,877.6893 500.35,876.3693 " fill="none" id="UC09&lt;-UC09b" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="362.93,891.0993,342.75,884.6293,362.56,877.1093,362.93,891.0993" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[206e5e90d3a72ee7e96ffd4553b1a31c]
+link UC01 to UC13--><path d="M309.62,170.6293 C356.92,185.5393 425.18,215.0893 459,267.7793 C508.22,344.4793 434.38,603.8293 489,676.7793 C495.85,685.9193 505.29,692.7493 515.6,697.8393 " fill="none" id="UC01-&gt;UC13" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="520.4,700.0493,513.9179,692.6343,515.864,697.9458,510.5524,699.8919,520.4,700.0493" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="61" x="397" y="206.373">«include»</text><!--MD5=[165dddefe642f27552719549bbe49227]
+link UC09 to UC13--><path d="M316.38,867.6193 C333.08,861.0693 350.88,852.7693 366,842.7793 C381.73,832.3893 380.83,823.9793 396,812.7793 C399.37,810.2893 491.87,761.6393 546.19,733.1293 " fill="none" id="UC09-&gt;UC13" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="550.68,730.7693,540.8525,731.4174,546.2545,733.0963,544.5756,738.4983,550.68,730.7693" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="61" x="397" y="778.373">«include»</text><!--MD5=[3834bcbd48761aa2284bf58ae838e00a]
+link UC10 to UC13--><path d="M303.5,786.3693 C330.04,775.8593 364.58,762.9793 396,753.7793 C434.39,742.5293 477.98,732.8693 513.62,725.7593 " fill="none" id="UC10-&gt;UC13" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="518.82,724.7293,509.214,722.5559,513.9155,725.7016,510.7697,730.4031,518.82,724.7293" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="61" x="397" y="734.373">«include»</text><!--MD5=[a5bfe2ac6b84bb6fdfcbbfef96600d0f]
+link UC12 to UC13--><path d="M324.69,1028.8493 C339.39,1022.9193 354.13,1015.0793 366,1004.7793 C430.19,949.1293 421.55,914.0393 459,837.7793 C473.92,807.3993 466.49,793.0493 489,767.7793 C502.31,752.8293 520.69,740.9393 537.81,732.0993 " fill="none" id="UC12-&gt;UC13" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="542.6,729.6793,532.7619,730.1391,538.1307,731.9211,536.3487,737.2899,542.6,729.6793" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="61" x="397" y="834.373">«include»</text><!--MD5=[e3fe9167fc1b4c53cafad48a2b91decf]
+link UC13 to FS--><path d="M671.11,712.7793 C717.01,712.7793 772.98,712.7793 815.5,712.7793 " fill="none" id="UC13-&gt;FS" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="820.62,712.7793,811.62,708.7793,815.62,712.7793,811.62,716.7793,820.62,712.7793" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[288684d4c14d4cbe8477f1167c974215]
+@startuml use-cases-game
+title Plantz Vs Zombiie Fusion - Use cases of the game
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam rectangle {
+  BorderColor #777777
+}
+skinparam actorStyle awesome
+
+actor Player
+actor "File system" as FS <<external system>>
+
+rectangle "Plantz Vs Zombiie Fusion" {
+  rectangle "Campaign" {
+    usecase "UC-01 Play a level" as UC01
+    usecase "UC-02 Choose plants\n(seed selection)" as UC02
+  }
+  rectangle "During a match" {
+    usecase "UC-03 Place a plant" as UC03
+    usecase "UC-04 Fuse two plants" as UC04
+    usecase "UC-05 Collect a water drop" as UC05
+    usecase "UC-06 Trap a zombie\nwith the cage" as UC06
+    usecase "UC-07 Dig up a plant\nwith the shovel" as UC07
+    usecase "UC-08 Pause / resume /\nrestart the match" as UC08
+  }
+  rectangle "Menus" {
+    usecase "UC-09 Buy an item\nin the shop" as UC09
+    usecase "UC-09a Buy an upgrade" as UC09a
+    usecase "UC-09b Buy a mini game" as UC09b
+    usecase "UC-10 Play a mini game" as UC10
+    usecase "UC-11 Read the almanac" as UC11
+    usecase "UC-12 Change the settings" as UC12
+  }
+  usecase "UC-13 Save progress" as UC13
+}
+
+Player - -> UC01
+Player - -> UC03
+Player - -> UC05
+Player - -> UC06
+Player - -> UC07
+Player - -> UC08
+Player - -> UC09
+Player - -> UC10
+Player - -> UC11
+Player - -> UC12
+
+UC01 ..> UC02 : <<include>>
+UC03 <.. UC04 : <<extend>>
+UC09 <|- - UC09a
+UC09 <|- - UC09b
+UC01 ..> UC13 : <<include>>
+UC09 ..> UC13 : <<include>>
+UC10 ..> UC13 : <<include>>
+UC12 ..> UC13 : <<include>>
+UC13 - -> FS
+
+note right of UC04
+  extension point: the clicked cell
+  already holds a Pea Shooter or a
+  Sunflower of the same type
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-1-24.04.4-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

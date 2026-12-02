@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="511px" preserveAspectRatio="none" style="width:1682px;height:511px;" version="1.1" viewBox="0 0 1682 511" width="1682px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="355" x="667" y="11.625">Object diagram - a snapshot of Day 1, wave 2 (example values)</text><rect fill="#FFFFFF" height="55.5586" style="stroke: #555555; stroke-width: 1.5;" width="144" x="893.5" y="22.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="910.5" y="36.1445">board : GameBoard</text><line style="stroke: #555555; stroke-width: 1.5;" x1="894.5" x2="1036.5" y1="41.0391" y2="41.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="899.5" y="56.6641">gameState = RUNNING</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="123" x="899.5" y="71.1836">unusedSeconds = 0.0</text><rect fill="#FFFFFF" height="34.5195" style="stroke: #555555; stroke-width: 1.5;" width="115" x="331" y="172.0195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="101" x="338" y="185.6445">state : BoardState</text><line style="stroke: #555555; stroke-width: 1.5;" x1="332" x2="445" y1="190.5391" y2="190.5391"/><rect fill="#FFFFFF" height="55.5586" style="stroke: #555555; stroke-width: 1.5;" width="185" x="481" y="161.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="171" x="488" y="175.1445">resources : ResourceManager</text><line style="stroke: #555555; stroke-width: 1.5;" x1="482" x2="665" y1="180.0391" y2="180.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="487" y="195.6641">sunPoints = 175</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="97" x="487" y="210.1836">waterPoints = 80</text><rect fill="#FFFFFF" height="70.0781" style="stroke: #555555; stroke-width: 1.5;" width="177" x="701" y="154.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="130" x="724.5" y="168.1445">waves : WaveManager</text><line style="stroke: #555555; stroke-width: 1.5;" x1="702" x2="877" y1="173.0391" y2="173.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="707" y="188.6641">currentWave = 2</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="165" x="707" y="203.1836">zombiesSpawnedInWave = 2</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="129" x="707" y="217.7031">waveInProgress = true</text><rect fill="#FFFFFF" height="55.5586" style="stroke: #555555; stroke-width: 1.5;" width="106" x="912.5" y="161.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="66" x="932.5" y="175.1445">day1 : Level</text><line style="stroke: #555555; stroke-width: 1.5;" x1="913.5" x2="1017.5" y1="180.0391" y2="180.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="62" x="918.5" y="195.6641">id = "day1"</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="94" x="918.5" y="210.1836">coinReward = 15</text><rect fill="#FFFFFF" height="70.0781" style="stroke: #555555; stroke-width: 1.5;" width="137" x="6" y="300.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="123" x="13" y="314.1445">sunflower : Sunflower</text><line style="stroke: #555555; stroke-width: 1.5;" x1="7" x2="142" y1="319.0391" y2="319.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="12" y="334.6641">row = 2</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="39" x="12" y="349.1836">col = 0</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="70" x="12" y="363.7031">health = 100</text><rect fill="#FFFFFF" height="70.0781" style="stroke: #555555; stroke-width: 1.5;" width="133" x="178" y="300.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="185" y="314.1445">shooter : PeaShooter</text><line style="stroke: #555555; stroke-width: 1.5;" x1="179" x2="310" y1="319.0391" y2="319.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="184" y="334.6641">row = 2</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="36" x="184" y="349.1836">col = 1</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="84" x="184" y="363.7031">fusionLevel = 1</text><rect fill="#FFFFFF" height="55.5586" style="stroke: #555555; stroke-width: 1.5;" width="85" x="346" y="307.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="62" x="357.5" y="321.1445">pea : Bullet</text><line style="stroke: #555555; stroke-width: 1.5;" x1="347" x2="430" y1="326.0391" y2="326.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="55" x="352" y="341.6641">x = 420.0</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="73" x="352" y="356.1836">damage = 10</text><rect fill="#FFFFFF" height="70.0781" style="stroke: #555555; stroke-width: 1.5;" width="150" x="466.5" y="300.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="136" x="473.5" y="314.1445">zombie : NormalZombie</text><line style="stroke: #555555; stroke-width: 1.5;" x1="467.5" x2="615.5" y1="319.0391" y2="319.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="472.5" y="334.6641">row = 2</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="57" x="472.5" y="349.1836">x = 1180.0</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="79" x="472.5" y="363.7031">moving = true</text><rect fill="#FFFFFF" height="55.5586" style="stroke: #555555; stroke-width: 1.5;" width="111" x="651" y="307.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="97" x="658" y="321.1445">fast : FastZombie</text><line style="stroke: #555555; stroke-width: 1.5;" x1="652" x2="761" y1="326.0391" y2="326.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="44" x="657" y="341.6641">row = 4</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="60" x="657" y="356.1836">x = 1300.0</text><rect fill="#FFFFFF" height="41.0391" style="stroke: #555555; stroke-width: 1.5;" width="135" x="1054" y="169.0195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="121" x="1061" y="182.6445">score : ScoreTracker</text><line style="stroke: #555555; stroke-width: 1.5;" x1="1055" x2="1188" y1="187.5391" y2="187.5391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="73" x="1060" y="203.1641">killPoints = 0</text><rect fill="#FFFFFF" height="34.5195" style="stroke: #555555; stroke-width: 1.5;" width="144" x="1224.5" y="172.0195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="130" x="1231.5" y="185.6445">sound : SoundManager</text><line style="stroke: #555555; stroke-width: 1.5;" x1="1225.5" x2="1367.5" y1="190.5391" y2="190.5391"/><rect fill="#FFFFFF" height="34.5195" style="stroke: #555555; stroke-width: 1.5;" width="267" x="1404" y="172.0195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="253" x="1411" y="185.6445">rewards : &lt;anonymous GameEventListener&gt;</text><line style="stroke: #555555; stroke-width: 1.5;" x1="1405" x2="1670" y1="190.5391" y2="190.5391"/><path d="M130.5,431.5195 L130.5,499.5977 A0,0 0 0 0 130.5,499.5977 L358.5,499.5977 A0,0 0 0 0 358.5,499.5977 L358.5,441.5195 L348.5,431.5195 L248.5,431.5195 L244.5,370.8195 L240.5,431.5195 L130.5,431.5195 A0,0 0 0 0 130.5,431.5195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><path d="M348.5,431.5195 L348.5,441.5195 L358.5,441.5195 L348.5,431.5195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="153" x="136.5" y="448.1445">A zombie is in row 2, so the</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="184" x="136.5" y="462.6641">Pea Shooter shoots: the pea flies</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="207" x="136.5" y="477.1836">right along row 2 toward the zombie.</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="177" x="136.5" y="491.7031">The zombie in row 4 is ignored.</text><!--MD5=[3890e341134d868f503da27c5beadd73]
+reverse link board to state--><path d="M880.25,63.0695 C779.16,78.1195 606.38,108.1195 463.5,154.5195 C449.09,159.1995 433.75,165.8295 420.73,171.9995 " fill="none" id="board&lt;-state" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="893.12,61.1795,886.6031,58.0926,881.247,62.9209,887.764,66.0079,893.12,61.1795" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[9727963fea2deae7d90daa11597883a3]
+reverse link board to res--><path d="M880.71,81.1495 C812.37,105.0395 717.06,138.3495 650.8,161.4995 " fill="none" id="board&lt;-res" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#FFFFFF" points="893.14,76.8095,886.1567,75.0115,881.811,80.7661,888.7944,82.5641,893.14,76.8095" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[8968ac2a202d1e62effaac3920ed8ab2]
+reverse link board to waves--><path d="M920.46,86.5795 C893.67,107.4395 859.83,133.7795 833.26,154.4595 " fill="none" id="board&lt;-waves" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#FFFFFF" points="930.73,78.5895,923.5384,79.1192,921.2613,85.9614,928.4529,85.4317,930.73,78.5895" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[0142fd5a372fb2c3e5fa54cd1cb817d0]
+link board to level--><path d="M965.5,78.5895 C965.5,100.9195 965.5,132.6495 965.5,156.2895 " fill="none" id="board-&gt;level" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="965.5,161.5095,969.5,152.5095,965.5,156.5095,961.5,152.5095,965.5,161.5095" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[c3cf0a19ea37f9671e3514e287ae9185]
+link state to sf--><path d="M352.48,207.0395 C302.77,229.8395 212,271.4595 147.72,300.9395 " fill="none" id="state-&gt;sf" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="143.14,303.0395,152.9881,302.9195,147.684,300.9533,149.6502,295.6491,143.14,303.0395" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="34" x="242.5" y="267.1445">plants</text><!--MD5=[bcf8cab450280ad60f1381f9028aec66]
+link state to ps--><path d="M371.98,207.0395 C350.28,228.7395 311.5,267.5195 282.4,296.6195 " fill="none" id="state-&gt;ps" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="278.54,300.4795,287.7324,296.944,282.0755,296.944,282.0755,291.2871,278.54,300.4795" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="34" x="322.5" y="267.1445">plants</text><!--MD5=[0146d257d5ee7070af8a136b4983e279]
+link state to z1--><path d="M406.05,207.0395 C429.21,228.8295 470.65,267.8295 501.61,296.9795 " fill="none" id="state-&gt;z1" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="505.34,300.4795,501.5277,291.3984,501.699,297.0527,496.0447,297.224,505.34,300.4795" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="48" x="471.5" y="267.1445">zombies</text><!--MD5=[d0725465f36f7a214a9b2e0004ef9996]
+link state to z2--><path d="M425.1,207.1595 C437.31,212.6995 450.99,218.8895 463.5,224.5195 C538.97,258.4895 558.21,266.1595 633.5,300.5195 C637.61,302.3995 641.85,304.3395 646.11,306.2995 " fill="none" id="state-&gt;z2" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="650.74,308.4395,644.249,301.0323,646.2015,306.3415,640.8922,308.294,650.74,308.4395" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="48" x="567.5" y="267.1445">zombies</text><!--MD5=[4cb6d09a66a05d213160708533df6791]
+link state to pea--><path d="M388.5,207.0395 C388.5,230.1295 388.5,272.5295 388.5,302.0695 " fill="none" id="state-&gt;pea" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="388.5,307.4195,392.5,298.4195,388.5,302.4195,384.5,298.4195,388.5,307.4195" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="37" x="389.5" y="267.1445">bullets</text><!--MD5=[dfa6a5a493d875a077f01c4fe432e074]
+link board to score--><path d="M996.32,78.5895 C1025.1,103.8595 1067.59,141.1795 1094.91,165.1695 " fill="none" id="board-&gt;score" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="1098.83,168.6095,1094.7076,159.6649,1095.0733,165.3099,1089.4283,165.6756,1098.83,168.6095" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="1049.5" y="121.1445">listener</text><!--MD5=[ce9b1a90b6763b391dc9b7e6a7979f01]
+link board to sound--><path d="M1030.89,78.5895 C1096.13,105.5895 1194.61,146.3495 1251.53,169.9095 " fill="none" id="board-&gt;sound" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="1256.23,171.8495,1249.442,164.7135,1251.6096,169.9386,1246.3845,172.1062,1256.23,171.8495" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="1142.5" y="121.1445">listener</text><!--MD5=[e15e4c1a7749083c3471906cab2825d6]
+link board to rewards--><path d="M1037.65,68.7995 C1146.75,94.9295 1352.63,144.2395 1463.06,170.6895 " fill="none" id="board-&gt;rewards" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="1468.24,171.9295,1460.4287,165.9309,1463.3794,170.7573,1458.553,173.708,1468.24,171.9295" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="1270.5" y="121.1445">listener</text><!--MD5=[f191f0acc8cd16ffe64a6da9f7632845]
+@startuml object-match
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ArrowColor #444444
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  HeaderBackgroundColor #EEF3FA
+}
+skinparam package {
+  BackgroundColor #FBFBFB
+  BorderColor #888888
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C8B560
+}
+skinparam sequence {
+  LifeLineBorderColor #888888
+  ParticipantBackgroundColor #EEF3FA
+  ParticipantBorderColor #555555
+}
+skinparam state {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam activity {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+title Object diagram - a snapshot of Day 1, wave 2 (example values)
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+
+object "board : GameBoard" as board {
+  gameState = RUNNING
+  unusedSeconds = 0.0
+}
+object "state : BoardState" as state
+object "resources : ResourceManager" as res {
+  sunPoints = 175
+  waterPoints = 80
+}
+object "waves : WaveManager" as waves {
+  currentWave = 2
+  zombiesSpawnedInWave = 2
+  waveInProgress = true
+}
+object "day1 : Level" as level {
+  id = "day1"
+  coinReward = 15
+}
+object "sunflower : Sunflower" as sf {
+  row = 2
+  col = 0
+  health = 100
+}
+object "shooter : PeaShooter" as ps {
+  row = 2
+  col = 1
+  fusionLevel = 1
+}
+object "pea : Bullet" as pea {
+  x = 420.0
+  damage = 10
+}
+object "zombie : NormalZombie" as z1 {
+  row = 2
+  x = 1180.0
+  moving = true
+}
+object "fast : FastZombie" as z2 {
+  row = 4
+  x = 1300.0
+}
+object "score : ScoreTracker" as score {
+  killPoints = 0
+}
+object "sound : SoundManager" as sound
+object "rewards : <anonymous GameEventListener>" as rewards
+
+board *- - state
+board o- - res
+board o- - waves
+board - -> level
+state - -> sf : plants
+state - -> ps : plants
+state - -> z1 : zombies
+state - -> z2 : zombies
+state - -> pea : bullets
+board - -> score : listener
+board - -> sound : listener
+board - -> rewards : listener
+
+note bottom of ps
+  A zombie is in row 2, so the
+  Pea Shooter shoots: the pea flies
+  right along row 2 toward the zombie.
+  The zombie in row 4 is ignored.
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-1-24.04.4-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

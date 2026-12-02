@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="599px" preserveAspectRatio="none" style="width:708px;height:599px;" version="1.1" viewBox="0 0 708 599" width="708px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="298" x="209" y="11.625">State machine - one match (GameBoard.gameState)</text><ellipse cx="271.66" cy="32.5195" fill="#000000" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><rect fill="#F4FAEE" height="50" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="139" x="202.16" y="133.5195"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="202.16" x2="341.16" y1="158.0391" y2="158.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="46" x="248.66" y="150.1445">Running</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="119" x="207.16" y="174.6641">do / every tick: step()</text><rect fill="#F4FAEE" height="63.5586" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="192" x="87.66" y="274.5195"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="87.66" x2="279.66" y1="299.0391" y2="299.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="162.66" y="291.1445">Paused</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="172" x="92.66" y="315.6641">update(seconds) does nothing:</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="79" x="92.66" y="330.1836">all timers stop</text><rect fill="#F4FAEE" height="63.5586" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="167" x="315.16" y="274.5195"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="315.16" x2="482.16" y1="299.0391" y2="299.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="26" x="385.66" y="291.1445">Won</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="147" x="320.16" y="315.6641">entry / stopAllGameplay(),</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="117" x="320.16" y="330.1836">notify onGameWon()</text><rect fill="#F4FAEE" height="63.5586" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="167" x="517.16" y="274.5195"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="517.16" x2="684.16" y1="299.0391" y2="299.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="24" x="588.66" y="291.1445">Lost</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="147" x="522.16" y="315.6641">entry / stopAllGameplay(),</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="522.16" y="330.1836">notify onGameLost()</text><rect fill="#F4FAEE" height="92.5977" rx="12.5" ry="12.5" style="stroke: #4A7A2C; stroke-width: 1.5;" width="153" x="183.16" y="414.5195"/><line style="stroke: #4A7A2C; stroke-width: 1.5;" x1="183.16" x2="336.16" y1="439.0391" y2="439.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="52" x="233.66" y="431.1445">Disposed</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="105" x="188.16" y="455.6641">listeners removed,</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="95" x="188.16" y="470.1836">no more updates</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="114" x="188.16" y="484.7031">(the "disposed" flag,</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="188.16" y="499.2227">not a GameState value)</text><ellipse cx="259.66" cy="578.5195" fill="none" rx="10" ry="10" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="260.16" cy="579.0195" fill="#000000" rx="6" ry="6" style="stroke: none; stroke-width: 1.0;"/><path d="M371.66,434.0195 L371.66,457.0195 L336.59,461.0195 L371.66,465.0195 L371.66,487.5781 A0,0 0 0 0 371.66,487.5781 L605.66,487.5781 A0,0 0 0 0 605.66,487.5781 L605.66,444.0195 L595.66,434.0195 L371.66,434.0195 A0,0 0 0 0 371.66,434.0195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><path d="M595.66,434.0195 L595.66,444.0195 L605.66,444.0195 L595.66,434.0195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="213" x="377.66" y="450.6445">dispose() is called by MatchController</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="190" x="377.66" y="465.1641">on Restart, Next level, Main menu</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="165" x="377.66" y="479.6836">and when the window closes.</text><!--MD5=[d8ff765a85cda2046e01220abdde2715]
+link *start to Running--><path d="M271.66,42.8395 C271.66,60.7595 271.66,100.6995 271.66,128.3695 " fill="none" id="*start-&gt;Running" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="271.66,133.3795,275.66,124.3795,271.66,128.3795,267.66,124.3795,271.66,133.3795" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="272.66" y="85.1445">new GameBoard(...)</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="93" x="282.16" y="99.6641">/ spawner.start()</text><!--MD5=[4ead78a200b3c47734444cdc7268760a]
+link Running to Paused--><path d="M202.08,175.0995 C182.08,183.1495 162.5,195.2795 150.66,213.5195 C139.51,230.7095 146.22,252.1595 156.43,270.0195 " fill="none" id="Running-&gt;Paused" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="159.09,274.4795,157.8895,264.7041,156.5175,270.1921,151.0296,268.8201,159.09,274.4795" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="76" x="151.66" y="233.6445">pauseGame()</text><!--MD5=[0b6f5eecfd6b7d9789c0c0117b0581f3]
+link Paused to Running--><path d="M211.16,274.3295 C218.63,265.0795 226.38,254.6895 232.66,244.5195 C243.66,226.7195 253.47,205.2995 260.5,188.4095 " fill="none" id="Paused-&gt;Running" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="262.41,183.7795,255.2845,190.5786,260.5063,188.4029,262.682,193.6246,262.41,183.7795" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="85" x="249.66" y="233.6445">resumeGame()</text><!--MD5=[caff4cfbc60b028122792f40d1ec526b]
+link Running to Won--><path d="M309.49,183.6395 C321.26,192.2095 333.73,202.4895 343.66,213.5195 C358.7,230.2195 371.79,251.6395 381.42,269.6095 " fill="none" id="Running-&gt;Won" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="383.8,274.0895,383.1519,264.262,381.473,269.664,376.071,267.9852,383.8,274.0895" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="111" x="377.66" y="226.1445">[last wave over and</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="131" x="367.66" y="240.6641">no zombie on the lawn]</text><!--MD5=[86cb25d53b453b1dc8baeb1438e32e6e]
+link Running to Lost--><path d="M341.35,165.2795 C390.35,171.6895 456.09,185.1795 507.66,213.5195 C533.23,227.5695 556.55,250.6795 573.45,270.2195 " fill="none" id="Running-&gt;Lost" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="576.74,274.0795,573.9404,264.637,573.4943,270.2762,567.8551,269.8301,576.74,274.0795" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="149" x="547.66" y="233.6445">[a zombie reaches x &lt;= 0]</text><!--MD5=[91f78dbf208b931d8007d9ea45627e5b]
+link Running to Disposed--><path d="M202.04,169.2295 C141.01,181.8795 56.07,210.5295 16.66,274.5195 C-30.31,350.8095 90.33,407.1495 177.95,436.6695 " fill="none" id="Running-&gt;Disposed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="182.88,438.3195,175.6128,431.6722,178.138,436.7341,173.0761,439.2594,182.88,438.3195" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="51" x="17.66" y="311.1445">dispose()</text><!--MD5=[706b2b379d563e8e64b0e56a472dc7c7]
+link Paused to Disposed--><path d="M199.23,338.7495 C209.41,359.1695 222.93,386.3095 234.6,409.7295 " fill="none" id="Paused-&gt;Disposed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="236.91,414.3695,236.4754,404.5303,234.6797,409.8945,229.3154,408.0988,236.91,414.3695" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="51" x="222.66" y="381.1445">dispose()</text><!--MD5=[e8fed262781f8cc1c1d194757ddd68f8]
+link Won to Disposed--><path d="M370.2,338.7495 C351.35,359.4295 326.23,386.9895 304.7,410.6095 " fill="none" id="Won-&gt;Disposed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="301.28,414.3695,310.2984,410.4111,304.6476,410.6737,304.3851,405.0229,301.28,414.3695" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="51" x="342.66" y="381.1445">dispose()</text><!--MD5=[0f0c4b0e04819e4b6f44ba31de6a59a8]
+link Lost to Disposed--><path d="M526.81,338.5495 C477.54,359.4895 411.44,388.0395 353.66,414.5195 C349.49,416.4295 345.22,418.4095 340.91,420.4295 " fill="none" id="Lost-&gt;Disposed" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="336.23,422.6295,346.0767,422.4211,340.7551,420.5026,342.6736,415.181,336.23,422.6295" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="51" x="456.66" y="381.1445">dispose()</text><!--MD5=[6c13822630c1a6470ec8d02f6189e873]
+link Disposed to *end--><path d="M259.66,507.6695 C259.66,527.4895 259.66,549.2895 259.66,563.1795 " fill="none" id="Disposed-&gt;*end" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="259.66,568.2695,263.66,559.2695,259.66,563.2695,255.66,559.2695,259.66,568.2695" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[a428568e22a8d236b35ac619697b2cba]
+@startuml state-match
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ArrowColor #444444
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  HeaderBackgroundColor #EEF3FA
+}
+skinparam package {
+  BackgroundColor #FBFBFB
+  BorderColor #888888
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C8B560
+}
+skinparam sequence {
+  LifeLineBorderColor #888888
+  ParticipantBackgroundColor #EEF3FA
+  ParticipantBorderColor #555555
+}
+skinparam state {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam activity {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+title State machine - one match (GameBoard.gameState)
+
+[*] - -> Running : new GameBoard(...)\n/ spawner.start()
+
+state Running : do / every tick: step()
+state Paused : update(seconds) does nothing:\nall timers stop
+state Won : entry / stopAllGameplay(),\nnotify onGameWon()
+state Lost : entry / stopAllGameplay(),\nnotify onGameLost()
+
+Running - -> Paused : pauseGame()
+Paused - -> Running : resumeGame()
+Running - -> Won : [last wave over and\nno zombie on the lawn]
+Running - -> Lost : [a zombie reaches x <= 0]
+
+Running - -> Disposed : dispose()
+Paused - -> Disposed : dispose()
+Won - -> Disposed : dispose()
+Lost - -> Disposed : dispose()
+state Disposed : listeners removed,\nno more updates\n(the "disposed" flag,\nnot a GameState value)
+Disposed - -> [*]
+
+note right of Disposed
+  dispose() is called by MatchController
+  on Restart, Next level, Main menu
+  and when the window closes.
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-1-24.04.4-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

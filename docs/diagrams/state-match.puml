@@ -1,0 +1,29 @@
+@startuml state-match
+!include _style.iuml
+title State machine - one match (GameBoard.gameState)
+
+[*] --> Running : new GameBoard(...)\n/ spawner.start()
+
+state Running : do / every tick: step()
+state Paused : update(seconds) does nothing:\nall timers stop
+state Won : entry / stopAllGameplay(),\nnotify onGameWon()
+state Lost : entry / stopAllGameplay(),\nnotify onGameLost()
+
+Running --> Paused : pauseGame()
+Paused --> Running : resumeGame()
+Running --> Won : [last wave over and\nno zombie on the lawn]
+Running --> Lost : [a zombie reaches x <= 0]
+
+Running --> Disposed : dispose()
+Paused --> Disposed : dispose()
+Won --> Disposed : dispose()
+Lost --> Disposed : dispose()
+state Disposed : listeners removed,\nno more updates\n(the "disposed" flag,\nnot a GameState value)
+Disposed --> [*]
+
+note right of Disposed
+  dispose() is called by MatchController
+  on Restart, Next level, Main menu
+  and when the window closes.
+end note
+@enduml

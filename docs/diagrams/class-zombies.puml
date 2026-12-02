@@ -1,0 +1,118 @@
+@startuml class-zombies
+!include _style.iuml
+title Class diagram - zombies and bullets (model)
+hide empty members
+
+interface Damageable <<pvz.model.entity>>
+interface Movable <<pvz.model.entity>> {
+  +move()
+}
+interface Attackable <<pvz.model.entity>> {
+  +attack(target: Plant)
+}
+
+abstract class Zombie {
+  -type: ZombieType
+  -x: double
+  -row: int
+  -health: int
+  -maxHealth: int
+  -speed: double
+  -moving: boolean
+  -trapSecondsLeft: double
+  -slowSecondsLeft: double
+  +move()
+  +attack(target: Plant)
+  +onPlantContact(plant: Plant): boolean
+  +takeDamage(damage: int)
+  +heal(amount: int)
+  +trapForSeconds(seconds: double)
+  +applySlow(factor: double, seconds: double)
+  +updateStatusEffects()
+  +applyStatMultipliers(health: double, speed: double)
+  +getScoreValue(): int
+  +{abstract} act(board: GameBoard)
+  +{abstract} specialAbility(board: GameBoard)
+}
+
+class NormalZombie <<package-private>>
+class FastZombie <<package-private>>
+class FatZombie <<package-private>>
+class TankZombie <<package-private>>
+class ParasiteZombie <<package-private>> {
+  +onPlantContact(plant): boolean
+}
+class JumperZombie <<package-private>> {
+  +move()
+  +onPlantContact(plant): boolean
+}
+class HealerZombie <<package-private>> {
+  +act(board)
+}
+class SummonZombie <<package-private>> {
+  +act(board)
+}
+
+enum ZombieType {
+  NORMAL
+  FAST
+  FAT
+  TANK
+  PARASITE
+  SUMMONER
+  JUMPER
+  HEALER
+}
+class ZombieFactory <<final>> {
+  +{static} registerZombie(type, creator)
+  +{static} createZombie(type, row): Zombie
+}
+
+class Bullet <<pvz.model.entity>> {
+  -x: double
+  -y: double
+  -damage: int
+  +move()
+  +hit(zombie: Zombie)
+  +isOffScreen(): boolean
+}
+class IceBullet <<pvz.model.entity>> {
+  -slowSeconds: double
+  +hit(zombie: Zombie)
+}
+
+Damageable <|.. Zombie
+Movable <|.. Zombie
+Attackable <|.. Zombie
+Movable <|.. Bullet
+Bullet <|-- IceBullet
+
+Zombie <|-- NormalZombie
+Zombie <|-- FastZombie
+Zombie <|-- FatZombie
+Zombie <|-- TankZombie
+Zombie <|-- ParasiteZombie
+Zombie <|-- JumperZombie
+Zombie <|-- HealerZombie
+Zombie <|-- SummonZombie
+
+NormalZombie -[hidden]down- ParasiteZombie
+FastZombie -[hidden]down- JumperZombie
+FatZombie -[hidden]down- HealerZombie
+TankZombie -[hidden]down- SummonZombie
+
+Zombie --> "1" ZombieType : type
+ZombieFactory ..> Zombie : <<create>>
+Bullet ..> Zombie : hits
+
+note right of Zombie
+  Polymorphism: CombatSystem calls
+  onPlantContact(plant) and never checks the
+  concrete class. Normal zombies eat (true =
+  blocked); the Parasite infects and walks on
+  (false); the Jumper jumps the first plant.
+end note
+note bottom of IceBullet
+  Overrides hit(...): damage + applySlow(0.5, s)
+end note
+@enduml
