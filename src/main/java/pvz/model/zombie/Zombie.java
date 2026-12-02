@@ -32,12 +32,10 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
     private final int row;
     private double speed;
     private int attackDamage;
-    private long trappedUntilMillis;
-    private long pausedTrapRemainingMillis;
-    // Slow status (from the Ice Plant)
-    private double slowFactor = 1.0;
-    private long slowedUntilMillis;
-    private long pausedSlowRemainingMillis;
+    // Status effects, counted in game time (seconds left)
+    private double trapSecondsLeft;
+    private double slowFactor = 1.0;      // from the Ice Plant
+    private double slowSecondsLeft;
     // Short visual states (counted in game time, read by the sprite)
     private double healGlowSecondsLeft;
     private double riseSecondsLeft;
@@ -203,28 +201,6 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
         return DEFAULT_SCORE_VALUE;
     }
 
-    // ---------- pause ----------
-
-    public void pauseActions() {
-        if (isTrapped()) {
-            pausedTrapRemainingMillis = Math.max(0, trappedUntilMillis - System.currentTimeMillis());
-        }
-        if (isSlowed()) {
-            pausedSlowRemainingMillis = Math.max(0, slowedUntilMillis - System.currentTimeMillis());
-        }
-    }
-
-    public void resumeActions() {
-        if (pausedTrapRemainingMillis > 0) {
-            trappedUntilMillis = System.currentTimeMillis() + pausedTrapRemainingMillis;
-            pausedTrapRemainingMillis = 0;
-        }
-        if (pausedSlowRemainingMillis > 0) {
-            slowedUntilMillis = System.currentTimeMillis() + pausedSlowRemainingMillis;
-            pausedSlowRemainingMillis = 0;
-        }
-    }
-
     // ---------- attacking ----------
 
     public int getAttackDamage() {
@@ -266,15 +242,13 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
 
     // ---------- status effects ----------
 
+    /** The cage: the zombie cannot move for this many seconds (a second cage adds more time). */
     public void trapForSeconds(double seconds) {
-        long durationMillis = Math.max(0L, (long) (seconds * 1000));
-        long now = System.currentTimeMillis();
-
-        trappedUntilMillis = Math.max(trappedUntilMillis, now) + durationMillis;
+        trapSecondsLeft += Math.max(0, seconds);
     }
 
     public boolean isTrapped() {
-        return System.currentTimeMillis() < trappedUntilMillis;
+        return trapSecondsLeft > 1e-9;
     }
 
     /** Slows the zombie: factor 0.5 = half speed, for the given seconds. */
@@ -284,24 +258,26 @@ public abstract class Zombie implements Movable, Attackable, Damageable {
         }
 
         slowFactor = Math.max(0.1, Math.min(1.0, factor));
-        slowedUntilMillis = System.currentTimeMillis() + (long) (seconds * 1000);
+        slowSecondsLeft = seconds;
     }
 
     public boolean isSlowed() {
-        return System.currentTimeMillis() < slowedUntilMillis;
+        return slowSecondsLeft > 1e-9;
     }
 
-    /** Called by the board every game step, also while the zombie is eating or trapped. */
+    /**
+     * Called by the board every game step, also while the zombie is eating or trapped:
+     * the status effects run out (they count game time, so a pause stops them too).
+     */
     public void updateStatusEffects() {
-        if (!isTrapped()) {
-            pausedTrapRemainingMillis = 0;
-        }
-        if (!isSlowed() && slowedUntilMillis != 0 && pausedSlowRemainingMillis == 0) {
-            slowedUntilMillis = 0;
+        double step = GameBoard.TICK_SECONDS;
+        trapSecondsLeft = Math.max(0, trapSecondsLeft - step);
+        slowSecondsLeft = Math.max(0, slowSecondsLeft - step);
+        if (!isSlowed()) {
             slowFactor = 1.0;
         }
-        healGlowSecondsLeft = Math.max(0, healGlowSecondsLeft - GameBoard.TICK_SECONDS);
-        riseSecondsLeft = Math.max(0, riseSecondsLeft - GameBoard.TICK_SECONDS);
+        healGlowSecondsLeft = Math.max(0, healGlowSecondsLeft - step);
+        riseSecondsLeft = Math.max(0, riseSecondsLeft - step);
     }
 
     // ---------- what the sprite needs to know ----------

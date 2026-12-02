@@ -9,12 +9,15 @@ import pvz.model.plant.PlantType;
  * Owns the player's economy: sun, water and the per-plant cooldowns.
  * GameBoard asks this class "can I afford it?" and "spend it" instead of
  * changing the numbers itself (single responsibility, information hiding).
+ *
+ * Cooldowns are counted in GAME time: the board calls update(seconds) every step,
+ * so a cooldown stops while the game is paused (and a test can skip time by hand).
  */
 public final class ResourceManager {
 
     private int sunPoints;
     private int waterPoints;
-    private final Map<PlantType, Long> plantCooldowns = new EnumMap<>(PlantType.class);
+    private final Map<PlantType, Double> cooldownSecondsLeft = new EnumMap<>(PlantType.class);
     private final Map<PlantType, Integer> sunDiscounts = new EnumMap<>(PlantType.class);
 
     public ResourceManager(int startingSun, int startingWater) {
@@ -66,23 +69,19 @@ public final class ResourceManager {
     }
 
     public void startCooldown(PlantType plantType) {
-        plantCooldowns.put(
-                plantType,
-                System.currentTimeMillis() + (long) (plantType.getCooldown() * 1000)
-        );
+        cooldownSecondsLeft.put(plantType, plantType.getCooldown());
+    }
+
+    /** Game time passes: every cooldown gets shorter. */
+    public void update(double seconds) {
+        cooldownSecondsLeft.replaceAll((type, left) -> Math.max(0, left - seconds));
     }
 
     public boolean isOnCooldown(PlantType plantType) {
-        return getRemainingCooldownMillis(plantType) > 0;
+        return cooldownSecondsLeft.getOrDefault(plantType, 0.0) > 1e-9;
     }
 
     public long getRemainingCooldownMillis(PlantType plantType) {
-        Long cooldownEnd = plantCooldowns.get(plantType);
-
-        if (cooldownEnd == null) {
-            return 0;
-        }
-
-        return Math.max(0, cooldownEnd - System.currentTimeMillis());
+        return Math.round(cooldownSecondsLeft.getOrDefault(plantType, 0.0) * 1000);
     }
 }

@@ -53,6 +53,11 @@ final class AbilityManager {
         return cage.getRemainingCooldownMillis();
     }
 
+    /** One game step: the cage cooldown gets shorter. */
+    void update(double seconds) {
+        cage.update(seconds);
+    }
+
     /** Called when the player clicks a zombie: traps it if the cage is in the hand. */
     boolean tryUseCageOnZombie(Zombie zombie) {
         if (!cage.isActive() || zombie == null || zombie.isDead() || !state.getZombies().contains(zombie)) {

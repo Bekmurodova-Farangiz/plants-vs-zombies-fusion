@@ -6,17 +6,18 @@ import pvz.model.zombie.Zombie;
  * The cage power-up: its cost, its 8-second cooldown and whether the
  * player has it "armed" (selected and waiting for a click on a zombie).
  * GameBoard checks resources and game state; this class owns the cage's own rules.
+ * The cooldown is counted in game time (update(seconds), called every game step).
  */
 public final class CageAbility {
 
     public static final int SUN_COST = 50;
     public static final int WATER_COST = 50;
     private static final double DEFAULT_TRAP_SECONDS = 10.0;
-    private static final long COOLDOWN_MILLIS = 8_000L;
+    private static final double COOLDOWN_SECONDS = 8.0;
 
     private final double trapSeconds;
     private boolean active;
-    private long cooldownEndMillis;
+    private double cooldownSecondsLeft;
 
     public CageAbility() {
         this(DEFAULT_TRAP_SECONDS);
@@ -47,17 +48,22 @@ public final class CageAbility {
     }
 
     public boolean isReady() {
-        return getRemainingCooldownMillis() == 0;
+        return cooldownSecondsLeft <= 1e-9;
     }
 
     public long getRemainingCooldownMillis() {
-        return Math.max(0, cooldownEndMillis - System.currentTimeMillis());
+        return Math.round(cooldownSecondsLeft * 1000);
+    }
+
+    /** Game time passes: the cooldown gets shorter. */
+    public void update(double seconds) {
+        cooldownSecondsLeft = Math.max(0, cooldownSecondsLeft - seconds);
     }
 
     /** Traps the zombie, disarms the cage and starts its cooldown. */
     public void trap(Zombie zombie) {
         zombie.trapForSeconds(trapSeconds);
         active = false;
-        cooldownEndMillis = System.currentTimeMillis() + COOLDOWN_MILLIS;
+        cooldownSecondsLeft = COOLDOWN_SECONDS;
     }
 }
