@@ -127,6 +127,8 @@ public class GameBoard {
 
     /** One fixed game step, always in the same order. */
     private void step() {
+        resources.update(TICK_SECONDS);        // plant cooldowns
+        abilities.update(TICK_SECONDS);        // cage cooldown
         spawner.update(TICK_SECONDS);          // wave countdowns, new zombies
         combat.updateZombies();                // walk, eat, special abilities, reach the house
         combat.updatePlants(TICK_SECONDS);     // shoot, produce sun / water, bomb fuse
@@ -408,13 +410,9 @@ public class GameBoard {
             return;
         }
 
+        // update(...) does nothing while paused, so every timer (waves, cooldowns,
+        // traps, the bomb's fuse ...) stops by itself: they all count game time.
         gameState = GameState.PAUSED;
-
-        // update(...) does nothing while paused. Only the trap and slow timers
-        // (which use the real clock) need to remember how much time was left.
-        for (Zombie zombie : state.getZombies()) {
-            zombie.pauseActions();
-        }
     }
 
     public void resumeGame() {
@@ -423,10 +421,6 @@ public class GameBoard {
         }
 
         gameState = GameState.RUNNING;
-
-        for (Zombie zombie : state.getZombies()) {
-            zombie.resumeActions();
-        }
     }
 
     void endGameAsLost() {

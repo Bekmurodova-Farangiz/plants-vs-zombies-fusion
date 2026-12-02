@@ -6,6 +6,7 @@
     mvn javafx:run     start the game
     mvn test           compile everything and run all JUnit 5 tests
     mvn verify         full check (this is what the CI pipeline runs on every push)
+                       + test coverage report: target/site/jacoco/index.html
     mvn package        build target/plantz-vs-zombiie-fusion-<version>.jar
 
   Maven downloads JavaFX and JUnit by itself (from Maven Central),
@@ -96,6 +97,29 @@
                         </manifest>
                     </archive>
                 </configuration>
+            </plugin>
+
+            <!-- JaCoCo measures which lines the tests run (code coverage).
+                 "mvn verify" writes the report to target/site/jacoco/index.html. -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
 
             <!-- "mvn javafx:run" starts the game with JavaFX set up correctly. -->

@@ -15,7 +15,7 @@ It demonstrates software engineering concepts through a fully interactive real-t
 - JavaFX
 - Object-Oriented Programming (OOP)
 - Maven (build automation)
-- JUnit 5 (unit tests)
+- JUnit 5 (unit tests) + JaCoCo (test coverage)
 - GitHub Actions (continuous integration)
 - Git / GitHub
 
@@ -146,6 +146,23 @@ Every push and pull request starts the GitHub Actions workflow in
 installs JDK 21, and runs `mvn -B verify` (compile + all JUnit tests).
 The badge at the top of this page shows the result of the latest run, and the
 test reports are kept as a downloadable artifact of every run.
+
+## Tests
+
+`mvn test` runs **77 JUnit 5 tests**. Because the game model has no JavaFX, the tests
+drive a real match by hand with `board.update(seconds)` (no window, no waiting):
+
+| Test class | What it checks |
+|---|---|
+| `PlacementTest` | cost and cooldown, occupied cells, graves, seed choice, fusion, shovel, events |
+| `CombatTest` | shooting only with a zombie in the lane, pea damage, eating, blocking, parasite, ice slow, bomb 3x3, losing, Jumper, Healer, Summon Captain |
+| `WaveAndMatchTest` | 12 s preparation, spawn timetable, wave breaks, winning, pause, difficulty |
+| `AbilityTest` | cage cost / trap time / cooldown, one tool at a time |
+| `CollisionSystemTest` | hitbox geometry (rows, thin parasite, big captain) |
+| older tests | shop, save / load, level files, registry, resources, waves, `Damageable` |
+
+`mvn verify` also writes a **coverage report** (JaCoCo) to `target/site/jacoco/index.html`;
+the CI keeps it as a downloadable artifact of every run.
 
 ## Future Improvements
 
