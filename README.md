@@ -64,11 +64,13 @@ It demonstrates software engineering concepts through a fully interactive real-t
 
 ## Project Architecture
 
-- GameBoard – Main gameplay engine
-- GameBoardView – Rendering and UI layer
-- Plant – Parent class for all plants
-- Zombie – Parent class for all zombies
-- ZombieFactory – Centralized enemy creation system
+- GameApp – composition root: creates the services, pages and controllers, wires the menu buttons
+- MatchController – runs one match: creates the board, start / restart / pause / resume, rewards, HUD refresh
+- GameWindow / ScreenNavigator / GameScreenBuilder – the scaled window, switching screens, building the battle screen
+- GameBoard – facade of a match (model); delegates to SpawnController, CombatSystem, PlacementService, AbilityManager, CollectibleSystem
+- GameLoop + BoardRenderer + sprites – drive the match every 50 ms and draw it (view)
+- GameBoardView – the clickable grid with the graves
+- Plant / Zombie – parent classes for all plants and zombies (model only, no JavaFX)
 - PlantFactory / ZombieFactory – use the generic `Registry`
 - LevelLoader / LevelCatalog – read and order the campaign levels
 - SaveManager / GameProgress / AutoSaver – saved progress and autosave
@@ -117,7 +119,7 @@ src/test/java/pvz/              JUnit 5 tests (same packages as the classes they
 
 | Package | Responsibility |
 |---|---|
-| `pvz` | `Main` (entry point) and `GameApp` (JavaFX application, screen switching) |
+| `pvz` | `Main` (entry point), `GameApp` (composition root, menu wiring), `MatchController` (one match) |
 | `pvz.model.entity` | shared interfaces (`Movable`, `Damageable`, `Attackable`, `ResourceProducer`), bullets, suns, water drops |
 | `pvz.model.plant` | `Plant` hierarchy, `PlantType`, `PlantFactory` |
 | `pvz.model.zombie` | `Zombie` hierarchy, `ZombieType`, `ZombieFactory` |
@@ -127,7 +129,7 @@ src/test/java/pvz/              JUnit 5 tests (same packages as the classes they
 | `pvz.persistence` | `GameProgress`, `SaveManager`, `AutoSaver` |
 | `pvz.audio` | sound effects |
 | `pvz.minigame` | `MiniGame` (abstract) and the mini games |
-| `pvz.ui` | JavaFX pages, HUD, board grid, `GameLoop` |
+| `pvz.ui` | JavaFX pages, HUD, `GameWindow`, `ScreenNavigator`, `GameScreenBuilder`, board grid, `GameLoop` |
 | `pvz.ui.board` | the match picture: `BoardRenderer` + one sprite per plant / zombie / pea / sun / water drop |
 | `pvz.util` | generic `Registry`, image loading, logging, polymorphism helpers |
 

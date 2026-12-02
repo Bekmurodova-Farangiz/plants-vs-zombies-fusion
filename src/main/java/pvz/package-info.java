@@ -1,5 +1,6 @@
 /**
- * Application entry point: {@code Main} starts the JavaFX application {@code GameApp},
- * which switches between the screens and wires the packages together.
+ * Application layer: {@code Main} starts the JavaFX application {@code GameApp}
+ * (the composition root: it creates the long-lived objects and wires the menus) and
+ * {@code MatchController} runs one match (board, screen, game loop, rewards).
  */
 package pvz;
