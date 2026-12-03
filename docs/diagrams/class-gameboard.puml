@@ -1,0 +1,179 @@
+@startuml class-gameboard
+!include _style.iuml
+title Class diagram - GameBoard: facade of one match (pvz.model.game)
+hide empty members
+
+class GameBoard {
+  +{static} TICK_SECONDS: double = 0.05
+  -gameState: GameState
+  -unusedSeconds: double
+  -listeners: List<GameEventListener>
+  +update(seconds: double)
+  -step()
+  +placePlantAt(row: int, col: int): Plant
+  +activateCageMode(): boolean
+  +tryUseCageOnZombie(zombie: Zombie): boolean
+  +activateShovelMode(): boolean
+  +collectWaterDrop(drop: WaterDrop)
+  +pauseGame()
+  +resumeGame()
+  +dispose()
+  +addGameEventListener(l: GameEventListener)
+  ~notifyListeners(event)
+  ~endGameAsWon()
+  ~endGameAsLost()
+  +getPlantsSnapshot(): List<Plant>
+  +getZombiesSnapshot(): List<Zombie>
+  +getBullets(): List<Bullet>
+}
+
+enum GameState {
+  RUNNING
+  PAUSED
+  WON
+  LOST
+}
+
+class BoardState <<package-private>> {
+  -cells: BoardCell[5][10]
+  -plants: List<Plant>
+  -zombies: List<Zombie>
+  -bullets: List<Bullet>
+  -suns: List<Sun>
+  -waterDrops: List<WaterDrop>
+  -graves: List<Grave>
+  ~cellAt(row, col): BoardCell
+  ~hasZombieInLane(row): boolean
+}
+class BoardCell {
+  -occupant: Plant
+  -grave: Grave
+}
+
+class SpawnController <<package-private>> {
+  -secondsUntilWaveStarts: double
+  -secondsUntilNextZombie: double
+  ~start()
+  ~update(seconds)
+  ~startNextWaveIfCleared()
+  ~spawnZombie(type, row): Zombie
+}
+class CombatSystem <<package-private>> {
+  ~updateZombies()
+  ~updatePlants(seconds)
+  ~updateBullets()
+  ~damageZombiesInArea(row, col, area, damage)
+}
+class PlacementService <<package-private>> {
+  -selectedPlantType: PlantType
+  -allowedPlants: Set<PlantType>
+  ~placePlantAt(row, col): Plant
+  ~digUpPlantAt(row, col): boolean
+  ~removePlant(plant)
+}
+class AbilityManager <<package-private>> {
+  -shovelModeActive: boolean
+  ~activateCage(): boolean
+  ~tryUseCageOnZombie(zombie): boolean
+  ~activateShovel(): boolean
+  ~update(seconds)
+}
+class CollectibleSystem <<package-private>> {
+  ~spawnSunFromPlant(plant, amount)
+  ~spawnWaterDropFromPlant(plant)
+  ~collectWaterDrop(drop)
+  ~update()
+}
+class CollisionSystem <<package-private>> {
+  ~{static} zombieTouchesPlant(z, p): boolean
+  ~{static} bulletHitsZombie(b, z): boolean
+}
+
+class ResourceManager {
+  -sunPoints: int
+  -waterPoints: int
+  -cooldownSecondsLeft: Map<PlantType, Double>
+  +canAfford(type): boolean
+  +spendFor(type)
+  +startCooldown(type)
+  +update(seconds)
+}
+class WaveManager {
+  -waves: List<Wave>
+  -currentWave: int
+  -waveInProgress: boolean
+  +hasMoreZombiesToSpawn(): boolean
+  +recordSpawn()
+  +isLastWave(): boolean
+  +advanceToNextWave()
+}
+class Wave {
+  -totalZombies: int
+  -spawnInterval: double
+  -probabilities: Map<ZombieType, Double>
+  +pickZombieType(): ZombieType
+}
+class CageAbility {
+  -trapSeconds: double
+  -active: boolean
+  -cooldownSecondsLeft: double
+  +trap(zombie)
+  +update(seconds)
+}
+class MatchModifiers <<pvz.shop>>
+class Level <<pvz.level>>
+
+interface GameEventListener {
+  +onWaveStarted(wave, total) {default}
+  +onZombieKilled(zombie) {default}
+  +onPlantPlaced(plant) {default}
+  +onPlantRemoved(plant) {default}
+  +onBulletFired() {default}
+  +onGameWon() {default}
+  +onGameLost() {default}
+}
+class ScoreTracker {
+  -killPoints: int
+  +onZombieKilled(zombie)
+  +getFinalScore(sunLeft): int
+}
+class SoundManager <<pvz.audio>>
+
+GameBoard --> "1" GameState
+GameBoard *-- "1" BoardState
+GameBoard *-- "1" SpawnController
+GameBoard *-- "1" CombatSystem
+GameBoard *-- "1" PlacementService
+GameBoard *-- "1" AbilityManager
+GameBoard *-- "1" CollectibleSystem
+GameBoard o-- "1" ResourceManager : injected
+GameBoard o-- "1" WaveManager : injected
+GameBoard o-- "1" MatchModifiers : injected
+GameBoard --> "1" Level
+AbilityManager o-- "1" CageAbility : injected via GameBoard
+BoardState *-- "50" BoardCell
+WaveManager o-- "1..*" Wave
+CombatSystem ..> CollisionSystem
+GameBoard o-- "*" GameEventListener : notifies
+GameEventListener <|.. ScoreTracker
+GameEventListener <|.. SoundManager
+
+SpawnController ..> GameBoard : mediator
+CombatSystem ..> GameBoard
+PlacementService ..> GameBoard
+AbilityManager ..> GameBoard
+CollectibleSystem ..> GameBoard
+
+note top of GameBoard
+  Facade: the UI and the tests talk only to GameBoard.
+  Mediator: the five helpers never call each other,
+  only GameBoard (dashed "mediator" arrows).
+  Observer: GameBoard is the subject; listeners are
+  told about kills, plants, waves, win and loss.
+end note
+note bottom of ResourceManager
+  Created outside (MatchController.createGameBoard)
+  and passed in the constructor:
+  Dependency Inversion / dependency injection.
+end note
+@enduml

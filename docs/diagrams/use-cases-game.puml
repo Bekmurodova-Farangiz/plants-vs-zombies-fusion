@@ -1,0 +1,70 @@
+@startuml use-cases-game
+' Use case diagram: what the PLAYER can do with the game.
+' Source of use-cases-game.svg / .png  (render: plantuml -tsvg use-cases-game.puml)
+title Plantz Vs Zombiie Fusion - Use cases of the game
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam rectangle {
+  BorderColor #777777
+}
+skinparam actorStyle awesome
+
+actor Player
+actor "File system" as FS <<external system>>
+
+rectangle "Plantz Vs Zombiie Fusion" {
+  rectangle "Campaign" {
+    usecase "UC-01 Play a level" as UC01
+    usecase "UC-02 Choose plants\n(seed selection)" as UC02
+  }
+  rectangle "During a match" {
+    usecase "UC-03 Place a plant" as UC03
+    usecase "UC-04 Fuse two plants" as UC04
+    usecase "UC-05 Collect a water drop" as UC05
+    usecase "UC-06 Trap a zombie\nwith the cage" as UC06
+    usecase "UC-07 Dig up a plant\nwith the shovel" as UC07
+    usecase "UC-08 Pause / resume /\nrestart the match" as UC08
+  }
+  rectangle "Menus" {
+    usecase "UC-09 Buy an item\nin the shop" as UC09
+    usecase "UC-09a Buy an upgrade" as UC09a
+    usecase "UC-09b Buy a mini game" as UC09b
+    usecase "UC-10 Play a mini game" as UC10
+    usecase "UC-11 Read the almanac" as UC11
+    usecase "UC-12 Change the settings" as UC12
+  }
+  usecase "UC-13 Save progress" as UC13
+}
+
+Player --> UC01
+Player --> UC03
+Player --> UC05
+Player --> UC06
+Player --> UC07
+Player --> UC08
+Player --> UC09
+Player --> UC10
+Player --> UC11
+Player --> UC12
+
+UC01 ..> UC02 : <<include>>
+UC03 <.. UC04 : <<extend>>
+UC09 <|-- UC09a
+UC09 <|-- UC09b
+UC01 ..> UC13 : <<include>>
+UC09 ..> UC13 : <<include>>
+UC10 ..> UC13 : <<include>>
+UC12 ..> UC13 : <<include>>
+UC13 --> FS
+
+note right of UC04
+  extension point: the clicked cell
+  already holds a Pea Shooter or a
+  Sunflower of the same type
+end note
+@enduml

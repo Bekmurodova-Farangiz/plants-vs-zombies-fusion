@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1077px" preserveAspectRatio="none" style="width:1308px;height:1077px;" version="1.1" viewBox="0 0 1308 1077" width="1308px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="356" x="479" y="11.625">Package diagram - layers and dependencies (arrows = "uses")</text><!--MD5=[93e5edb32e4e178ad02f58a4650b9daa]
+cluster Application (composition root)--><polygon fill="#FFFFFF" points="744,38.5195,926,38.5195,933,59.0391,936,59.0391,936,139.5195,744,139.5195,744,38.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="744" x2="933" y1="59.0391" y2="59.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="176" x="748" y="52.1445">Application (composition root)</text><!--MD5=[e320b41f2d43b11d6de1346cab4ea5fc]
+cluster View--><polygon fill="#FFFFFF" points="235,172.5195,270,172.5195,277,193.0391,482,193.0391,482,420.5195,235,420.5195,235,172.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="235" x2="277" y1="193.0391" y2="193.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="29" x="239" y="186.1445">View</text><!--MD5=[e86643008d85bf2c79c5bd551a43f9af]
+cluster Model (no JavaFX)--><polygon fill="#F4FAEE" points="185,494.0195,301,494.0195,308,514.5391,554,514.5391,554,916.5195,185,916.5195,185,494.0195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="185" x2="308" y1="514.5391" y2="514.5391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="110" x="189" y="507.6445">Model (no JavaFX)</text><!--MD5=[cdfd548b3455e70392372b1f27091970]
+cluster Services--><polygon fill="#FFFFFF" points="625,319.5195,682,319.5195,689,340.0391,866,340.0391,866,767.5195,625,767.5195,625,319.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="625" x2="689" y1="340.0391" y2="340.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="51" x="629" y="333.1445">Services</text><!--MD5=[0b7db6fcd588f8499928e45a474751dc]
+cluster Utilities--><polygon fill="#FFFFFF" points="578,815.5195,627,815.5195,634,836.0391,684,836.0391,684,916.5195,578,916.5195,578,815.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="578" x2="634" y1="836.0391" y2="836.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="43" x="582" y="829.1445">Utilities</text><!--MD5=[5bb4a983c1f7eec9abd594bdb579e50d]
+cluster javafx (external library)--><polygon fill="#EEEEEE" points="128,964.5195,271,964.5195,278,985.0391,281,985.0391,281,1065.5195,128,1065.5195,128,964.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="128" x2="278" y1="985.0391" y2="985.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="137" x="132" y="978.1445">javafx (external library)</text><!--MD5=[4541fb81c80c07473fe4b07432ef0971]
+entity app--><polygon fill="#FBFBFB" points="813.5,71.5195,842.5,71.5195,849.5,92.0391,866.5,92.0391,866.5,123.5586,813.5,123.5586,813.5,71.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="813.5" x2="849.5" y1="92.0391" y2="92.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="23" x="817.5" y="86.1445">app</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="22" x="823.5" y="110.6641">pvz</text><!--MD5=[bf1b4add2ee2e1b53e65912b20fb7ef4]
+entity ui--><polygon fill="#FBFBFB" points="251,205.5195,267,205.5195,274,226.0391,317,226.0391,317,257.5586,251,257.5586,251,205.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="251" x2="274" y1="226.0391" y2="226.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="10" x="255" y="220.1445">ui</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="36" x="261" y="244.6641">pvz.ui</text><!--MD5=[f7e678251feaf52df82240337d5b6a82]
+entity board--><polygon fill="#FBFBFB" points="251.5,352.5195,292.5,352.5195,299.5,373.0391,356.5,373.0391,356.5,404.5586,251.5,404.5586,251.5,352.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="251.5" x2="299.5" y1="373.0391" y2="373.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="35" x="255.5" y="367.1445">board</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="75" x="261.5" y="391.6641">pvz.ui.board</text><!--MD5=[35d87ec75ffcc5f37bd0f92786258d99]
+entity mini--><polygon fill="#FBFBFB" points="352.5,205.5195,382.5,205.5195,389.5,226.0391,465.5,226.0391,465.5,257.5586,352.5,257.5586,352.5,205.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="352.5" x2="389.5" y1="226.0391" y2="226.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="24" x="356.5" y="220.1445">mini</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="83" x="362.5" y="244.6641">pvz.minigame</text><!--MD5=[60f39db9307333e30ad09f57b45aa936]
+entity game--><polygon fill="#FBFBFB" points="408.5,527.0195,447.5,527.0195,454.5,547.5391,537.5,547.5391,537.5,579.0586,408.5,579.0586,408.5,527.0195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="408.5" x2="454.5" y1="547.5391" y2="547.5391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="33" x="412.5" y="541.6445">game</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="99" x="418.5" y="566.1641">pvz.model.game</text><!--MD5=[cb2ab63aa8f780fb43acb921f683bd7d]
+entity plant--><polygon fill="#FBFBFB" points="201.5,699.5195,236.5,699.5195,243.5,720.0391,326.5,720.0391,326.5,751.5586,201.5,751.5586,201.5,699.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="201.5" x2="243.5" y1="720.0391" y2="720.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="29" x="205.5" y="714.1445">plant</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="95" x="211.5" y="738.6641">pvz.model.plant</text><!--MD5=[2b84a63b6baf11f706b71c246f492b52]
+entity zombie--><polygon fill="#FBFBFB" points="361.5,699.5195,410.5,699.5195,417.5,720.0391,500.5,720.0391,500.5,751.5586,361.5,751.5586,361.5,699.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="361.5" x2="417.5" y1="720.0391" y2="720.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="43" x="365.5" y="714.1445">zombie</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="109" x="371.5" y="738.6641">pvz.model.zombie</text><!--MD5=[fbcd1a1664252f7f7ddf883fed3c1e0a]
+entity entity--><polygon fill="#FBFBFB" points="367,848.5195,405,848.5195,412,869.0391,495,869.0391,495,900.5586,367,900.5586,367,848.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="367" x2="412" y1="869.0391" y2="869.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="32" x="371" y="863.1445">entity</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="98" x="377" y="887.6641">pvz.model.entity</text><!--MD5=[35708e5ce7aff51ec3f79a042a6a0faa]
+entity level--><polygon fill="#FBFBFB" points="656.5,699.5195,689.5,699.5195,696.5,720.0391,739.5,720.0391,739.5,751.5586,656.5,751.5586,656.5,699.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="656.5" x2="696.5" y1="720.0391" y2="720.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="27" x="660.5" y="714.1445">level</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="53" x="666.5" y="738.6641">pvz.level</text><!--MD5=[e84a988d0133c2ef09b109505f1e68c0]
+entity shop--><polygon fill="#FBFBFB" points="764.5,352.5195,799.5,352.5195,806.5,373.0391,849.5,373.0391,849.5,404.5586,764.5,404.5586,764.5,352.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="764.5" x2="806.5" y1="373.0391" y2="373.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="29" x="768.5" y="367.1445">shop</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="55" x="774.5" y="391.6641">pvz.shop</text><!--MD5=[15a87683b3e417ba6ca4d5a8c3a127f0]
+entity pers--><polygon fill="#FBFBFB" points="721.5,527.0195,754.5,527.0195,761.5,547.5391,846.5,547.5391,846.5,579.0586,721.5,579.0586,721.5,527.0195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="721.5" x2="761.5" y1="547.5391" y2="547.5391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="27" x="725.5" y="541.6445">pers</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="95" x="731.5" y="566.1641">pvz.persistence</text><!--MD5=[e5dc3011211fbcc7f21f35ea1fc4bd03]
+entity audio--><polygon fill="#FBFBFB" points="641,352.5195,679,352.5195,686,373.0391,729,373.0391,729,404.5586,641,404.5586,641,352.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="641" x2="686" y1="373.0391" y2="373.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="32" x="645" y="367.1445">audio</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="58" x="651" y="391.6641">pvz.audio</text><!--MD5=[fd35d086f3360a91061ab5b89379d40a]
+entity util--><polygon fill="#FBFBFB" points="594.5,848.5195,617.5,848.5195,624.5,869.0391,667.5,869.0391,667.5,900.5586,594.5,900.5586,594.5,848.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="594.5" x2="624.5" y1="869.0391" y2="869.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="17" x="598.5" y="863.1445">util</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="43" x="604.5" y="887.6641">pvz.util</text><!--MD5=[b33f32fa337413e907b452d2aca0ec76]
+entity fx--><polygon fill="#FBFBFB" points="171,997.5195,189,997.5195,196,1018.0391,237,1018.0391,237,1049.5586,171,1049.5586,171,997.5195" style="stroke: #888888; stroke-width: 1.5;"/><line style="stroke: #888888; stroke-width: 1.5;" x1="171" x2="196" y1="1018.0391" y2="1018.0391"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="12" x="175" y="1012.1445">fx</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="36" x="181" y="1036.6641">javafx</text><path d="M882,482.5195 L882,623.1953 L1172,623.1953 L1172,492.5195 L1162,482.5195 L882,482.5195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><path d="M1162,482.5195 L1162,492.5195 L1172,492.5195 L1162,482.5195 " fill="#FFF8DC" style="stroke: #C8B560; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="235" x="888" y="499.1445">The model packages never import javafx:</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="255" x="888" y="513.6641">they can be run and tested without a window.</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="269" x="888" y="528.1836">From pvz.util the model uses only GameLogger,</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="255" x="888" y="542.7031">Registry and PolymorphismUtils (no JavaFX).</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="212" x="888" y="557.2227">Most other packages also use pvz.util</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="244" x="888" y="571.7422">(logging, images); those arrows are left out.</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="248" x="888" y="586.2617">Known cycles (see design.md, 6): plants and</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="252" x="888" y="600.7813">zombies call back GameBoard in act(board);</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="246" x="888" y="615.3008">level &lt;-&gt; model.game; shop &lt;-&gt; minigame.</text><!--MD5=[9536ce86785894ce76a1d7201f9b7f7f]
+link app to ui--><path d="M813.25,99.3595 C721.09,102.6395 417.9,116.8995 335,164.5195 C320.22,173.0095 308.25,187.6395 299.63,200.9795 " fill="none" id="app-&gt;ui" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="296.84,205.4395,305.007,199.935,299.4938,201.2019,298.2268,195.6888,296.84,205.4395" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[ab85bc98a5abdff97fd8310b34207783]
+link app to game--><path d="M813.17,111.9795 C792.19,123.5895 763.42,142.0095 744,164.5195 C699.08,216.5995 731.34,262.6895 676,303.5195 C657.54,317.1395 644.17,298.9195 625,311.5195 C546.82,362.8895 501.13,469.8795 482.64,522.0795 " fill="none" id="app-&gt;game" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="480.93,526.9595,487.6815,519.7889,482.5837,522.2409,480.1317,517.1431,480.93,526.9595" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[4c8156b2d819a8c9dc2998ce32e24e2f]
+link app to level--><path d="M866.77,101.7895 C954.08,113.1795 1225,154.6495 1225,230.5195 C1225,230.5195 1225,230.5195 1225,554.0195 C1225,588.5995 1217.46,602.4995 1190,623.5195 C1119.97,677.1295 853.41,709.0795 744.64,720.1295 " fill="none" id="app-&gt;level" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="739.58,720.6395,748.9342,723.7215,744.555,720.1406,748.1359,715.7614,739.58,720.6395" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[2f5c7626ddee631f455a7138c53f053d]
+link app to shop--><path d="M837.01,123.7695 C830.94,175.0995 817.18,291.4395 810.62,346.9495 " fill="none" id="app-&gt;shop" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="810,352.1195,815.0256,343.6494,810.585,347.1539,807.0805,342.7133,810,352.1195" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[dc718283524eadd03b644decaa07b5d8]
+link app to pers--><path d="M850.01,123.6695 C853.48,133.4495 856.99,144.8595 859,155.5195 C881.51,274.7995 898.68,311.3395 867,428.5195 C857.25,464.5895 832.02,499.3195 811.92,522.7195 " fill="none" id="app-&gt;pers" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="808.49,526.6595,817.4179,522.5012,811.7744,522.8896,811.386,517.2461,808.49,526.6595" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[352e5e9970f49335d306d302a27160bc]
+link app to audio--><path d="M825.97,123.7695 C797.34,175.3095 732.3,292.3795 701.61,347.6195 " fill="none" id="app-&gt;audio" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="699.11,352.1195,706.9774,346.1947,701.5382,347.7487,699.9842,342.3095,699.11,352.1195" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[26baed146b10553765a958e8e41efe89]
+link ui to board--><path d="M287.48,257.7795 C290.9,282.5795 296.13,320.4295 299.78,346.9295 " fill="none" id="ui-&gt;board" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="300.49,352.0695,303.2191,342.6063,299.8049,347.1167,295.2945,343.7025,300.49,352.0695" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[4959b07179aa785a83821d43369e4979]
+link ui to game--><path d="M317.4,255.7795 C336.03,270.1195 358.53,289.8695 374,311.5195 C422.38,379.2195 452.41,474.0795 465.43,521.9095 " fill="none" id="ui-&gt;game" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="466.79,526.9495,468.3127,517.2191,465.4901,522.1215,460.5878,519.2989,466.79,526.9495" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[f7cfad426a2484f6cb12d4e9cc14ac6e]
+link board to game--><path d="M328.57,404.5995 C359.36,436.0295 412.02,489.7795 444.53,522.9595 " fill="none" id="board-&gt;game" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="448.4,526.9095,444.9575,517.6819,444.9004,523.3385,439.2438,523.2813,448.4,526.9095" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[d3db7e665c050c93847c77fb067a10b5]
+link board to plant--><path d="M301.09,404.6095 C293.91,466.5695 275.34,626.6695 267.54,693.9895 " fill="none" id="board-&gt;plant" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="266.95,699.0595,271.9516,690.5752,267.521,694.0922,264.0039,689.6616,266.95,699.0595" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[f91228924cd5e52e937efbfaa659bdb0]
+link board to zombie--><path d="M312.61,404.5595 C327.91,448.8795 361.07,543.9595 391,623.5195 C400.04,647.5395 410.77,674.5695 418.84,694.6095 " fill="none" id="board-&gt;zombie" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="420.73,699.2895,421.0648,689.4464,418.8558,694.6541,413.6481,692.4451,420.73,699.2895" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[9e0fde693b50a869ef20c63bf6df8a28]
+link mini to pers--><path d="M421.78,257.8395 C445.4,302.4595 499.85,395.7095 569,452.5195 C612.7,488.4195 671.47,514.4595 716.53,530.8695 " fill="none" id="mini-&gt;pers" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="721.39,532.6295,714.2805,525.8137,716.6865,530.9334,711.5668,533.3393,721.39,532.6295" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[3bc71449dbc6868daba93021df09c607]
+link game to plant--><path d="M442.16,579.1795 C404.04,610.2795 339.29,663.0995 299.24,695.7695 " fill="none" id="game-&gt;plant" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="294.97,699.2595,304.467,696.6505,298.8379,696.091,299.3974,690.4619,294.97,699.2595" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[7570001b028ab30b5581b0714546e901]
+link game to zombie--><path d="M466.8,579.1795 C459.27,609.7795 446.55,661.3895 438.48,694.1695 " fill="none" id="game-&gt;zombie" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="437.22,699.2595,443.2403,691.4649,438.4058,694.4022,435.4685,689.5677,437.22,699.2595" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[dfabdc083e247ca5cb16d1d01b766df5]
+link game to entity--><path d="M487.07,579.3395 C508.42,621.2795 543.92,707.2895 518,775.5195 C507.7,802.6395 486.08,827.0495 466.97,844.7295 " fill="none" id="game-&gt;entity" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="463.18,848.1695,472.5266,845.0645,466.8758,844.8019,467.1384,839.1512,463.18,848.1695" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[89dab329f3b2a4303ea6d59a1c5a411c]
+link game to level--><path d="M528.08,579.1295 C590.01,607.4695 682.37,650.0995 685,653.5195 C693.78,664.9095 697.3,680.3595 698.51,693.9395 " fill="none" id="game-&gt;level" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="698.88,699.2295,702.2531,689.9763,698.537,694.2413,694.272,690.5252,698.88,699.2295" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[7a96cc5d3c51cd896a85784d722412c7]
+link level to game--><path d="M667.76,699.4895 C650.92,685.7195 629.48,668.4395 610,653.5195 C577.77,628.8395 540.44,601.8295 512.89,582.1795 " fill="none" id="level-&gt;game" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="508.56,579.0995,513.5699,587.579,512.6325,582.0003,518.2112,581.0629,508.56,579.0995" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="630" y="666.1445">Wave</text><!--MD5=[640d8ea83cee4b678f06ba4e0b9f9418]
+link game to shop--><path d="M524.5,526.9095 C553.68,513.0795 591.03,496.0395 625,482.5195 C663.39,467.2395 676.19,471.2895 713,452.5195 C729.48,444.1195 732.27,439.7095 747,428.5195 C755.56,422.0195 764.62,414.7995 773.04,407.9495 " fill="none" id="game-&gt;shop" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="777.11,404.6195,767.6073,407.2075,773.2351,407.7795,772.6632,413.4074,777.11,404.6195" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="89" x="737" y="449.1445">MatchModifiers</text><!--MD5=[b547005efd024fc9512618504620ad3a]
+link plant to entity--><path d="M292.71,751.7895 C322.07,777.6395 367.62,817.7295 398.34,844.7695 " fill="none" id="plant-&gt;entity" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="402.39,848.3295,398.2846,839.3771,398.6396,845.0228,392.9939,845.3778,402.39,848.3295" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[9c196d95b743c5b323a2a0ec0ff82419]
+link zombie to entity--><path d="M431,751.7895 C431,777.0295 431,815.8595 431,842.8495 " fill="none" id="zombie-&gt;entity" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="431,848.0895,435,839.0895,431,843.0895,427,839.0895,431,848.0895" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[f9fcca87c21a11d02728a13e296bb8d0]
+link shop to pers--><path d="M830.38,404.5195 C840.33,418.1695 848.68,435.6795 844,452.5195 C836.86,478.1795 821.13,503.8295 807.57,522.6595 " fill="none" id="shop-&gt;pers" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="804.53,526.8195,813.0688,521.9116,807.4794,522.7821,806.6089,517.1926,804.53,526.8195" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[ab908cfc958cbc8fff79db2fbff06b2a]
+link audio to game--><path d="M641.73,404.5695 C626.52,413.9795 609.6,425.1595 595,436.5195 C560.48,463.3795 524.53,498.4095 500.68,522.8195 " fill="none" id="audio-&gt;game" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="496.96,526.6395,506.1015,522.9744,500.4452,523.0544,500.3652,517.3981,496.96,526.6395" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="596" y="449.1445">GameEventListener</text><!--MD5=[4189229a826748594e981bb954a1f12c]
+link pers to level--><path d="M774.12,579.3195 C764.54,603.0795 749.13,639.3695 733,669.5195 C728.5,677.9395 723.16,686.7795 718.03,694.8595 " fill="none" id="pers-&gt;level" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="715.2,699.2595,723.4362,693.859,717.9074,695.056,716.7104,689.5272,715.2,699.2595" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[31f9b317428538201a382b4d5061e97c]
+link mini to shop--><path d="M447.73,257.6295 C476.87,275.9895 514.64,298.5195 532,303.5195 C554.97,310.1295 725.32,301.4395 747,311.5195 C763.93,319.3895 778.21,334.4795 788.6,348.2395 " fill="none" id="mini-&gt;shop" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="791.69,352.4595,789.6052,342.8339,788.7381,348.4239,783.1481,347.5569,791.69,352.4595" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="71" x="533" y="300.1445">Purchasable</text><!--MD5=[734da652c56c9d31570ebd67be1643bd]
+link shop to mini--><path d="M790.07,352.3795 C779.32,338.3195 764.22,321.6395 747,311.5195 C659.86,260.3095 541.82,242.2895 470.77,235.9595 " fill="none" id="shop-&gt;mini" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="465.73,235.5195,474.3396,240.3023,470.7103,235.9632,475.0494,232.3339,465.73,235.5195" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="25" x="731" y="300.1445">sells</text><!--MD5=[846d323f48078b46c33d124b20e8ac0d]
+link mini to audio--><path d="M436.66,257.7895 C453.73,272.4795 476.59,290.5895 499,303.5195 C542.93,328.8695 597.23,349.3595 635.79,362.2995 " fill="none" id="mini-&gt;audio" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="640.89,363.9995,633.6228,357.3522,636.148,362.4141,631.0861,364.9394,640.89,363.9995" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[28a64f9f7f7d7a4c6872c4bc178aa4e3]
+link ui to fx--><path d="M250.91,231.8895 C202.04,232.6695 109.99,240.8295 51,287.5195 C15.93,315.2695 6,332.7995 6,377.5195 C6,377.5195 6,377.5195 6,875.5195 C6,954.2695 108.23,995.7495 165.78,1012.8595 " fill="none" id="ui-&gt;fx" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="170.86,1014.3395,163.34,1007.9795,166.06,1012.9395,161.1,1015.6595,170.86,1014.3395" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[f89c3c3ed3822b0563f8a28ab6160aa4]
+link board to fx--><path d="M258.04,404.6895 C212.02,433.6295 148,485.7995 148,552.0195 C148,552.0195 148,552.0195 148,875.5195 C148,918.4195 169.09,964.0295 185.38,992.8595 " fill="none" id="board-&gt;fx" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="187.95,997.3395,186.9369,987.5429,185.4601,993.0036,179.9994,991.5268,187.95,997.3395" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[c4e5b06185cd9fa72b088ee9a03b9ee9]
+link mini to fx--><path d="M352.3,254.2095 C257.48,290.8995 77,362.6795 77,377.5195 C77,377.5195 77,377.5195 77,875.5195 C77,930.7795 129.02,975.5195 166.47,1000.5695 " fill="none" id="mini-&gt;fx" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="170.96,1003.5195,165.6246,995.241,166.7779,1000.7791,161.2399,1001.9323,170.96,1003.5195" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[de8ed58c24c77d1acbf6f5cb283b577f]
+link app to fx--><path d="M866.82,100.4195 C964.57,108.0495 1296,140.5795 1296,230.5195 C1296,230.5195 1296,230.5195 1296,875.5195 C1296,984.1395 436.46,1015.7295 242.55,1021.4795 " fill="none" id="app-&gt;fx" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="237.28,1021.6295,246.4015,1025.344,242.2775,1021.472,246.1495,1017.348,237.28,1021.6295" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[255160f66547565b0174c9a9f638909f]
+link pers to fx--><path d="M785.88,579.1695 C789.4,646.9395 788.79,834.3495 684,924.5195 C617.19,982.0095 343.96,1010.6395 242.32,1019.4695 " fill="none" id="pers-&gt;fx" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="237.32,1019.8995,246.6295,1023.114,242.3016,1019.4713,245.9444,1015.1434,237.32,1019.8995" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="101" x="766" y="796.1445">Platform.runLater</text><!--MD5=[5dae0cd68818b378736749d80027d5c8]
+link util to fx--><path d="M596.19,900.7395 C583.38,909.1695 568.47,918.0595 554,924.5195 C445.9,972.7795 308.26,1002.9395 242.44,1015.6095 " fill="none" id="util-&gt;fx" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="237.45,1016.5595,247.0425,1018.7921,242.3604,1015.6174,245.5351,1010.9354,237.45,1016.5595" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="72" x="527" y="945.1445">ImageAssets</text><!--MD5=[6cfdd2c879222e7ef65ee296850602e9]
+link game to util--><path d="M487.15,579.1695 C498.28,599.1595 514.02,627.9295 527,653.5195 C561.04,720.6395 598.07,800.8695 617.44,843.4695 " fill="none" id="game-&gt;util" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="619.6,848.2195,619.5056,838.3711,617.5256,843.6702,612.2266,841.6902,619.6,848.2195" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[ab9ab936fd412615e8f59e86da4ca1d4]
+link plant to util--><path d="M298.29,751.6795 C311.9,760.5295 328.09,769.7095 344,775.5195 C432.67,807.9295 468.18,768.1695 554,807.5195 C573.02,816.2395 590.97,831.0895 604.75,844.4895 " fill="none" id="plant-&gt;util" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="608.52,848.2295,604.9288,839.0587,604.9631,844.7155,599.3064,844.7498,608.52,848.2295" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[367464f9086b36d3b654fef2852168e7]
+link zombie to util--><path d="M493.3,751.5895 C511.74,760.3795 531.41,771.1795 548,783.5195 C571.15,800.7395 593.08,824.9995 608.58,843.9995 " fill="none" id="zombie-&gt;util" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#444444" points="611.99,848.2095,609.4573,838.6919,608.8526,844.3163,603.2282,843.7117,611.99,848.2095" style="stroke: #444444; stroke-width: 1.0;"/><!--MD5=[34a6693e2040c40fff8e1e7c5190d28e]
+link game to GMN413--><path d="M506.03,526.9495 C538.59,503.0395 590.84,469.3195 642.5,455.5195 C730.95,431.8895 759.79,432.8695 848.5,455.5195 C871.94,461.4995 895.61,471.2695 917.72,482.3595 " fill="none" id="game-GMN413" style="stroke: #444444; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[030a17b39394292f8203557af4f95468]
+@startuml package
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ArrowColor #444444
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  HeaderBackgroundColor #EEF3FA
+}
+skinparam package {
+  BackgroundColor #FBFBFB
+  BorderColor #888888
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C8B560
+}
+skinparam sequence {
+  LifeLineBorderColor #888888
+  ParticipantBackgroundColor #EEF3FA
+  ParticipantBorderColor #555555
+}
+skinparam state {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam activity {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+title Package diagram - layers and dependencies (arrows = "uses")
+skinparam packageStyle folder
+
+package "Application (composition root)" #FFFFFF {
+  package "pvz" as app
+}
+package "View" #FFFFFF {
+  package "pvz.ui" as ui
+  package "pvz.ui.board" as board
+  package "pvz.minigame" as mini
+}
+package "Model (no JavaFX)" #F4FAEE {
+  package "pvz.model.game" as game
+  package "pvz.model.plant" as plant
+  package "pvz.model.zombie" as zombie
+  package "pvz.model.entity" as entity
+}
+package "Services" #FFFFFF {
+  package "pvz.level" as level
+  package "pvz.shop" as shop
+  package "pvz.persistence" as pers
+  package "pvz.audio" as audio
+}
+package "Utilities" #FFFFFF {
+  package "pvz.util" as util
+}
+package "javafx (external library)" #EEEEEE {
+  package "javafx" as fx
+}
+
+app ..> ui
+app ..> game
+app ..> level
+app ..> shop
+app ..> pers
+app ..> audio
+ui ..> board
+ui ..> game
+board ..> game
+board ..> plant
+board ..> zombie
+mini ..> pers
+game ..> plant
+game ..> zombie
+game ..> entity
+game ..> level
+game ..> shop : MatchModifiers
+plant ..> entity
+zombie ..> entity
+level ..> game : Wave
+shop ..> pers
+audio ..> game : GameEventListener
+pers ..> level
+
+mini ..> shop : Purchasable
+shop ..> mini : sells
+mini ..> audio
+
+ui ..> fx
+board ..> fx
+mini ..> fx
+app ..> fx
+pers ..> fx : Platform.runLater
+util ..> fx : ImageAssets
+
+game ..> util
+plant ..> util
+zombie ..> util
+
+note right of game
+  The model packages never import javafx:
+  they can be run and tested without a window.
+  From pvz.util the model uses only GameLogger,
+  Registry and PolymorphismUtils (no JavaFX).
+  Most other packages also use pvz.util
+  (logging, images); those arrows are left out.
+  Known cycles (see design.md, 6): plants and
+  zombies call back GameBoard in act(board);
+  level <-> model.game; shop <-> minigame.
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-1-24.04.4-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

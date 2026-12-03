@@ -1,0 +1,44 @@
+@startuml deployment
+!include _style.iuml
+title Deployment diagram - where the software runs
+skinparam node {
+  BackgroundColor #FBFBFB
+  BorderColor #555555
+}
+skinparam artifact {
+  BackgroundColor #EEF3FA
+}
+
+node "Developer Mac\n<<device>>" as Dev {
+  node "macOS\n<<OS>>" {
+    node "JDK 21 + Maven\n<<execution environment>>" {
+      artifact "source code\n(git working copy)" as Src
+    }
+  }
+}
+
+node "GitHub\n<<cloud service>>" as GH {
+  artifact "repository\n(main, branches, tags)" as Repo
+  node "GitHub Actions runner\n<<virtual machine>>\nubuntu / windows / macos" as Runner {
+    node "Temurin JDK 21 + Maven\n<<execution environment>>" {
+      artifact "ci.yml / release.yml\n(mvn verify, jdeps, jpackage)" as Pipe
+    }
+  }
+  artifact "GitHub Release v1.0.0\n3 zip / tar.gz files" as Rel
+}
+
+node "Player's computer\n<<device>>" as PC {
+  node "Windows / macOS / Linux\n<<OS>>" {
+    node "PlantzVsZombiieFusion app\n<<execution environment>>\nbundled Java 21 runtime\n(java.base, java.desktop, jdk.unsupported)" as RT {
+      artifact "game.jar\n(our classes + JavaFX 21\n+ images, sounds, levels)" as Jar
+    }
+    artifact "progress.properties" as Save
+  }
+}
+
+Src --> Repo : git push (HTTPS)
+Repo --> Pipe : push / pull request / tag v*
+Pipe --> Rel : publishes (on tag)
+Rel --> PC : download (HTTPS)
+Jar --> Save : load / autosave
+@enduml

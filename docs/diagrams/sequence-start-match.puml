@@ -1,0 +1,44 @@
+@startuml sequence-start-match
+!include _style.iuml
+title Sequence diagram - starting a level (UC-01, after UC-02)
+autonumber
+
+actor Player
+participant ":SeedSelectPage" as Seed
+participant ":GameApp" as App
+participant ":MatchController" as MC
+participant ":Shop" as Shop
+participant "board\n:GameBoard" as Board
+participant ":GameScreenBuilder" as GSB
+participant ":GameLoop" as Loop
+participant ":ScreenNavigator" as Nav
+
+Player -> Seed : click Start
+Seed -> App : onStart(loadout)
+App -> App : progress.setLastLoadout(loadout)
+App -> MC : startMatch(level, difficulty)
+activate MC
+MC -> MC : dispose()
+note right: stops the old loop\nand the old board
+MC -> Shop : createModifiers(progress)
+Shop --> MC : modifiers
+MC -> MC : createGameBoard(level, difficulty, modifiers)
+note right
+  creates ResourceManager, WaveManager,
+  CageAbility and injects them
+end note
+MC -> Board ** : new GameBoard(level, difficulty,\nresources, waveManager, cage, modifiers)
+Board -> Board : spawner.start()
+note right: wave 1 in 12 s
+MC -> Board : setAllowedPlants(loadout)
+MC -> Board : addGameEventListener(ScoreTracker)
+MC -> Board : addGameEventListener(SoundManager)
+MC -> Board : addGameEventListener(rewards on win)
+MC -> MC : prepare the HUD\n(theme, waves, cards, costs)
+MC -> GSB : build(board, hud, 1600, 900)
+GSB --> MC : GameScreen(layout, renderer)
+MC -> Loop : start(board, renderer)
+MC -> Nav : setContent(layout)
+deactivate MC
+Nav --> Player : the battle screen
+@enduml

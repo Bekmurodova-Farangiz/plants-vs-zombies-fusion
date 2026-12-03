@@ -1,0 +1,40 @@
+@startuml use-cases-development
+' Use case diagram: how the game is developed, checked and delivered.
+' Source of docs/diagrams/use-cases-development.svg
+title Plantz Vs Zombiie Fusion - Use cases of development and release
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #2C4F7A
+}
+skinparam actorStyle awesome
+
+actor Developer
+actor Reviewer
+actor "GitHub Actions" as GHA <<external system>>
+actor Player
+
+Reviewer --|> Developer
+
+rectangle "Repository on GitHub" {
+  usecase "UC-20 Propose a change\n(branch + pull request)" as UC20
+  usecase "UC-21 Run the CI checks\n(build + 77 tests + coverage)" as UC21
+  usecase "UC-22 Review and merge\na pull request" as UC22
+  usecase "UC-23 Publish a release\n(push a version tag)" as UC23
+  usecase "UC-24 Package the game for\nWindows, macOS, Linux" as UC24
+  usecase "UC-25 Download and\ninstall the game" as UC25
+}
+
+Developer --> UC20
+Reviewer --> UC22
+Developer --> UC23
+UC20 ..> UC21 : <<include>>
+UC22 ..> UC21 : <<include>>\n(must be green)
+UC23 ..> UC24 : <<include>>
+UC24 ..> UC21 : <<include>>
+UC21 --> GHA
+UC24 --> GHA
+Player --> UC25
+@enduml

@@ -1,0 +1,32 @@
+' Shared look of all diagrams (included by every .puml file).
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ArrowColor #444444
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  HeaderBackgroundColor #EEF3FA
+}
+skinparam package {
+  BackgroundColor #FBFBFB
+  BorderColor #888888
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C8B560
+}
+skinparam sequence {
+  LifeLineBorderColor #888888
+  ParticipantBackgroundColor #EEF3FA
+  ParticipantBorderColor #555555
+}
+skinparam state {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam activity {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}

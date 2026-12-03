@@ -1,0 +1,148 @@
+@startuml class-view
+!include _style.iuml
+title Class diagram - application and view (MVC)
+hide empty members
+
+package "pvz (application)" {
+  class GameApp {
+    -selectedLevel: Level
+    +start(stage: Stage)
+    +stop()
+    -createServices()
+    -openSeedSelect(level, page, screens)
+  }
+  class MatchController <<package-private>> {
+    -boardRef: GameBoard[1]
+    -scoreTracker: ScoreTracker
+    ~startMatch(level: Level, difficulty: Difficulty)
+    ~pause()
+    ~resume()
+    ~dispose()
+    -giveRewards(level, board, score)
+    -{static} createGameBoard(level, difficulty, modifiers): GameBoard
+  }
+  class Main {
+    +{static} main(args: String[])
+  }
+}
+
+package "pvz.ui" {
+  class GameWindow {
+    +{static} DESIGN_WIDTH: double = 1600
+    +{static} DESIGN_HEIGHT: double = 900
+    +getScene(): Scene
+    +getScreens(): ScreenNavigator
+    +showSaveStatus(text: String)
+    -updateScale()
+  }
+  class ScreenNavigator {
+    +show(page: Node, backgroundPath: String)
+    +setContent(node: Node)
+    +setBackground(path: String)
+  }
+  class GameScreenBuilder <<utility>> {
+    +{static} build(board, hud, w, h): GameScreen
+  }
+  class "GameScreen" as GameScreen <<record>> {
+    layout: VBox
+    renderer: BoardRenderer
+  }
+  class GameLoop {
+    -loop: Timeline
+    +start(board: GameBoard, renderer: BoardRenderer)
+    +stop()
+  }
+  class GameHud {
+    +update(board: GameBoard)
+    +setupPlantButtons(boardRef: GameBoard[])
+    +showPausedControls()
+    +showWinSummary(text: String)
+  }
+  class GameBoardView {
+    +setCellClickHandler(handler: BiConsumer<Integer, Integer>)
+  }
+  class "MenuPage, LevelSelectPage,\nSeedSelectPage, ShopPage,\nMiniGamesPage, AlmanacPage,\nSettingsPage" as Pages
+}
+
+package "pvz.ui.board" {
+  class BoardRenderer {
+    +render(seconds: double)
+  }
+  class "SpriteLayer<T>" as SpriteLayer <<package-private>> {
+    -sprites: IdentityHashMap<T, Sprite<T>>
+    -spriteFactory: Function<T, Sprite<T>>
+    ~sync(models: List<? extends T>, seconds: double)
+  }
+  abstract class "Sprite<T>" as Sprite <<package-private>> {
+    #model: T
+    ~{abstract} getNode(): Node
+    ~{abstract} update(seconds: double)
+  }
+  abstract class PlantSprite {
+    ~update(seconds) {final}
+    #{abstract} currentImage(seconds): Image
+  }
+  class ShooterPlantSprite
+  class SunflowerSprite
+  class LoopingPlantSprite
+  class StaticPlantSprite
+  class BombPlantSprite
+  class ZombieSprite
+  class BulletSprite
+  class SunSprite
+  class WaterDropSprite
+  class PlantSprites <<factory>> {
+    ~{static} create(plant: Plant): PlantSprite
+  }
+}
+
+package "pvz.model.game (model)" #F4FAEE {
+  class GameBoard
+}
+
+Main ..> GameApp : launch
+GameApp *-- "1" GameWindow
+GameApp *-- "1" MatchController
+GameApp --> Pages
+GameWindow *-- "1" ScreenNavigator
+MatchController *-- "1" GameLoop
+MatchController --> "1" GameHud
+MatchController --> "1" ScreenNavigator
+MatchController ..> GameScreenBuilder
+MatchController --> "0..1" GameBoard : current match
+GameScreenBuilder ..> GameScreen : <<create>>
+GameScreen --> BoardRenderer
+GameScreenBuilder ..> GameBoardView : <<create>>
+GameLoop ..> GameBoard : update(0.05)
+GameLoop ..> BoardRenderer : render()
+BoardRenderer *-- "5" SpriteLayer
+SpriteLayer o-- "*" Sprite
+Sprite <|-- PlantSprite
+Sprite <|-- ZombieSprite
+Sprite <|-- BulletSprite
+Sprite <|-- SunSprite
+Sprite <|-- WaterDropSprite
+PlantSprite <|-- ShooterPlantSprite
+PlantSprite <|-- SunflowerSprite
+PlantSprite <|-- LoopingPlantSprite
+PlantSprite <|-- StaticPlantSprite
+PlantSprite <|-- BombPlantSprite
+PlantSprites ..> PlantSprite : <<create>>
+BoardRenderer ..> GameBoard : reads lists
+GameBoardView ..> GameBoard : placePlantAt(row, col)
+GameHud ..> GameBoard : reads, selects card
+
+note right of GameBoard
+  Model: no JavaFX. It never calls the view.
+end note
+note bottom of SpriteLayer
+  Every render: new model object -> new sprite,
+  removed object -> sprite removed,
+  then every sprite reads its object again.
+end note
+note top of GameLoop
+  The only timer of a match:
+  every 50 ms: board.update(0.05)
+  then renderer.render(...)
+end note
+@enduml

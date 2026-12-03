@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1405px" preserveAspectRatio="none" style="width:651px;height:1405px;" version="1.1" viewBox="0 0 651 1405" width="651px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="269" x="201" y="11.625">Deployment diagram - where the software runs</text><!--MD5=[328621296ce91703f3e995a8eff5b286]
+cluster Dev--><polygon fill="#FBFBFB" points="42,48.5195,52,38.5195,377,38.5195,377,319.5195,367,329.5195,42,329.5195,42,48.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="367" x2="376" y1="48.5195" y2="39.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="42" x2="367" y1="48.5195" y2="48.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="367" x2="367" y1="48.5195" y2="329.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="88" x="161.5" y="63.1445">Developer Mac</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="71" x="170" y="77.6641">&lt;&lt;device&gt;&gt;</text><!--MD5=[4b8f89b202c4e604165df18b3deb09cf]
+cluster macOS\n<<OS>>--><polygon fill="#FBFBFB" points="66,109.5195,76,99.5195,353,99.5195,353,295.5195,343,305.5195,66,305.5195,66,109.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="343" x2="352" y1="109.5195" y2="100.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="66" x2="343" y1="109.5195" y2="109.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="343" x2="343" y1="109.5195" y2="305.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="42" x="184.5" y="124.1445">macOS</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="49" x="181" y="138.6641">&lt;&lt;OS&gt;&gt;</text><!--MD5=[de4407e84f2d45eb95b0547dbefd2327]
+cluster JDK 21 + Maven\n<<execution environment>>--><polygon fill="#FBFBFB" points="90,170.5195,100,160.5195,329,160.5195,329,271.5195,319,281.5195,90,281.5195,90,170.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="319" x2="328" y1="170.5195" y2="161.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="90" x2="319" y1="170.5195" y2="170.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="319" x2="319" y1="170.5195" y2="281.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="94" x="158.5" y="185.1445">JDK 21 + Maven</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="163" x="124" y="199.6641">&lt;&lt;execution environment&gt;&gt;</text><!--MD5=[e93374ca1e758015827dc4875cacd9cf]
+cluster GH--><polygon fill="#FBFBFB" points="22,387.5195,32,377.5195,357,377.5195,357,884.5195,347,894.5195,22,894.5195,22,387.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="347" x2="356" y1="387.5195" y2="378.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="22" x2="347" y1="387.5195" y2="387.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="347" x2="347" y1="387.5195" y2="894.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="40" x="165.5" y="402.1445">GitHub</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="110" x="130.5" y="416.6641">&lt;&lt;cloud service&gt;&gt;</text><!--MD5=[488e1bc4f26e2d0acc79bad8fefeb1c5]
+cluster Runner--><polygon fill="#FBFBFB" points="46,554.5195,56,544.5195,333,544.5195,333,754.5195,323,764.5195,46,764.5195,46,554.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="323" x2="332" y1="554.5195" y2="545.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="46" x2="323" y1="554.5195" y2="554.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="323" x2="323" y1="554.5195" y2="764.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="128" x="121.5" y="569.1445">GitHub Actions runner</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="120" x="125.5" y="583.6641">&lt;&lt;virtual machine&gt;&gt;</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="153" x="109" y="598.1836">ubuntu / windows / macos</text><!--MD5=[9ee6b75e410d51a6cde014888a75985f]
+cluster Temurin JDK 21 + Maven\n<<execution environment>>--><polygon fill="#FBFBFB" points="70,629.5195,80,619.5195,309,619.5195,309,730.5195,299,740.5195,70,740.5195,70,629.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="299" x2="308" y1="629.5195" y2="620.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="70" x2="299" y1="629.5195" y2="629.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="299" x2="299" y1="629.5195" y2="740.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="145" x="113" y="644.1445">Temurin JDK 21 + Maven</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="163" x="104" y="658.6641">&lt;&lt;execution environment&gt;&gt;</text><!--MD5=[47973610d6dc68264315f43ad8ea827e]
+cluster PC--><polygon fill="#FBFBFB" points="179,960.5195,189,950.5195,629,950.5195,629,1383.5195,619,1393.5195,179,1393.5195,179,960.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="619" x2="628" y1="960.5195" y2="951.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="179" x2="619" y1="960.5195" y2="960.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="619" x2="619" y1="960.5195" y2="1393.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="107" x="346.5" y="975.1445">Player's computer</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="71" x="364.5" y="989.6641">&lt;&lt;device&gt;&gt;</text><!--MD5=[7fe277d5ba55a8ea9526ab451d9819c1]
+cluster Windows / macOS / Linux\n<<OS>>--><polygon fill="#FBFBFB" points="219,1029.5195,229,1019.5195,597,1019.5195,597,1351.5195,587,1361.5195,219,1361.5195,219,1029.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="587" x2="596" y1="1029.5195" y2="1020.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="219" x2="587" y1="1029.5195" y2="1029.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="587" x2="587" y1="1029.5195" y2="1361.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="149" x="329.5" y="1044.1445">Windows / macOS / Linux</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="49" x="379.5" y="1058.6641">&lt;&lt;OS&gt;&gt;</text><!--MD5=[61bd8d960380b38d2ba082f172fe834b]
+cluster RT--><polygon fill="#FBFBFB" points="243,1090.5195,253,1080.5195,573,1080.5195,573,1235.5195,563,1245.5195,243,1245.5195,243,1090.5195" style="stroke: #555555; stroke-width: 1.5;"/><line style="stroke: #555555; stroke-width: 1.5;" x1="563" x2="572" y1="1090.5195" y2="1081.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="243" x2="563" y1="1090.5195" y2="1090.5195"/><line style="stroke: #555555; stroke-width: 1.5;" x1="563" x2="563" y1="1090.5195" y2="1245.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="163" x="322.5" y="1105.1445">PlantzVsZombiieFusion app</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="163" x="322.5" y="1119.6641">&lt;&lt;execution environment&gt;&gt;</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="142" x="333" y="1134.1836">bundled Java 21 runtime</text><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="254" x="277" y="1148.7031">(java.base, java.desktop, jdk.unsupported)</text><!--MD5=[13252657ada6ca82cbc2aae5927e680b]
+entity Src--><rect fill="#EEF3FA" height="52.0391" style="stroke: #000000; stroke-width: 1.5;" width="132" x="121" y="213.5195"/><polygon fill="#EEF3FA" points="236,218.5195,236,232.5195,248,232.5195,248,224.5195,242,218.5195,236,218.5195" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="242" x2="242" y1="218.5195" y2="224.5195"/><line style="stroke: #000000; stroke-width: 1.5;" x1="248" x2="242" y1="224.5195" y2="224.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="70" x="131" y="238.1445">source code</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="131" y="252.6641">(git working copy)</text><!--MD5=[b9043c2a9c0284b5105a937d12c4195f]
+entity Repo--><rect fill="#EEF3FA" height="52.0391" style="stroke: #000000; stroke-width: 1.5;" width="155" x="109.5" y="430.5195"/><polygon fill="#EEF3FA" points="247.5,435.5195,247.5,449.5195,259.5,449.5195,259.5,441.5195,253.5,435.5195,247.5,435.5195" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="253.5" x2="253.5" y1="435.5195" y2="441.5195"/><line style="stroke: #000000; stroke-width: 1.5;" x1="259.5" x2="253.5" y1="441.5195" y2="441.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="119.5" y="455.1445">repository</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="125" x="119.5" y="469.6641">(main, branches, tags)</text><!--MD5=[6fc455826c98a6c9c88b855fa60d23bd]
+entity Rel--><rect fill="#EEF3FA" height="52.0391" style="stroke: #000000; stroke-width: 1.5;" width="154" x="110" y="826.5195"/><polygon fill="#EEF3FA" points="247,831.5195,247,845.5195,259,845.5195,259,837.5195,253,831.5195,247,831.5195" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="253" x2="253" y1="831.5195" y2="837.5195"/><line style="stroke: #000000; stroke-width: 1.5;" x1="259" x2="253" y1="837.5195" y2="837.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="124" x="120" y="851.1445">GitHub Release v1.0.0</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="120" y="865.6641">3 zip / tar.gz files</text><!--MD5=[b609d04cec25ea4be0f637ca463a4159]
+entity Pipe--><rect fill="#EEF3FA" height="52.0391" style="stroke: #000000; stroke-width: 1.5;" width="193" x="90.5" y="672.5195"/><polygon fill="#EEF3FA" points="266.5,677.5195,266.5,691.5195,278.5,691.5195,278.5,683.5195,272.5,677.5195,266.5,677.5195" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="272.5" x2="272.5" y1="677.5195" y2="683.5195"/><line style="stroke: #000000; stroke-width: 1.5;" x1="278.5" x2="272.5" y1="683.5195" y2="683.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="100.5" y="697.1445">ci.yml / release.yml</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="163" x="100.5" y="711.6641">(mvn verify, jdeps, jpackage)</text><!--MD5=[e1ae88b597a82c4bc7648485929abeb6]
+entity Save--><rect fill="#EEF3FA" height="37.5195" style="stroke: #000000; stroke-width: 1.5;" width="141" x="337.5" y="1307.5195"/><polygon fill="#EEF3FA" points="461.5,1312.5195,461.5,1326.5195,473.5,1326.5195,473.5,1318.5195,467.5,1312.5195,461.5,1312.5195" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="467.5" x2="467.5" y1="1312.5195" y2="1318.5195"/><line style="stroke: #000000; stroke-width: 1.5;" x1="473.5" x2="467.5" y1="1318.5195" y2="1318.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="111" x="347.5" y="1332.1445">progress.properties</text><!--MD5=[4d7224996d996f24563f68219584fdff]
+entity Jar--><rect fill="#EEF3FA" height="66.5586" style="stroke: #000000; stroke-width: 1.5;" width="171" x="322.5" y="1162.5195"/><polygon fill="#EEF3FA" points="476.5,1167.5195,476.5,1181.5195,488.5,1181.5195,488.5,1173.5195,482.5,1167.5195,476.5,1167.5195" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="482.5" x2="482.5" y1="1167.5195" y2="1173.5195"/><line style="stroke: #000000; stroke-width: 1.5;" x1="488.5" x2="482.5" y1="1173.5195" y2="1173.5195"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="50" x="332.5" y="1187.1445">game.jar</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="140" x="332.5" y="1201.6641">(our classes + JavaFX 21</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="141" x="332.5" y="1216.1836">+ images, sounds, levels)</text><!--MD5=[513266a874e1f8f4cb7504df7804015c]
+link Src to Repo--><path d="M187,265.5995 C187,305.3095 187,382.4995 187,425.2295 " fill="none" id="Src-&gt;Repo" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="187,430.2595,191,421.2595,187,425.2595,183,421.2595,187,430.2595" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="96" x="188" y="358.1445">git push (HTTPS)</text><!--MD5=[4b6a1777244c23fa29383744792c74cf]
+link Repo to Pipe--><path d="M187,482.7495 C187,527.2195 187,619.3795 187,667.2195 " fill="none" id="Repo-&gt;Pipe" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="187,672.2695,191,663.2695,187,667.2695,183,663.2695,187,672.2695" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="147" x="188" y="525.1445">push / pull request / tag v*</text><!--MD5=[baa182748cacd500527c1cc895202871]
+link Pipe to Rel--><path d="M187,724.6195 C187,751.1295 187,792.9395 187,821.2595 " fill="none" id="Pipe-&gt;Rel" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="187,826.3795,191,817.3795,187,821.3795,183,817.3795,187,826.3795" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="99" x="188" y="793.1445">publishes (on tag)</text><!--MD5=[e006baa559b417829d8cbc023b4b7820]
+link Rel to PC--><path d="M187,878.6295 C187,888.4108 187,900.6325 187,914.5389 C187,921.4921 187,928.8664 187,936.5675 C187,940.418 187,944.3502 187,948.3523 C187,948.8525 187,949.3539 187,949.8563 " fill="none" id="Rel-&gt;PC" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="187,949.8563,191,940.8563,187,944.8563,183,940.8563,187,949.8563" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="107" x="188" y="923.1445">download (HTTPS)</text><!--MD5=[79d935a552ba0f24c5aaaf7d5d9f3bd1]
+link Jar to Save--><path d="M408,1229.7795 C408,1252.4395 408,1282.0495 408,1302.2995 " fill="none" id="Jar-&gt;Save" style="stroke: #444444; stroke-width: 1.0;"/><polygon fill="#444444" points="408,1307.4895,412,1298.4895,408,1302.4895,404,1298.4895,408,1307.4895" style="stroke: #444444; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="86" x="409" y="1274.1445">load / autosave</text><!--MD5=[584cf91590e63237683eb8146c176683]
+@startuml deployment
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ArrowColor #444444
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  HeaderBackgroundColor #EEF3FA
+}
+skinparam package {
+  BackgroundColor #FBFBFB
+  BorderColor #888888
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C8B560
+}
+skinparam sequence {
+  LifeLineBorderColor #888888
+  ParticipantBackgroundColor #EEF3FA
+  ParticipantBorderColor #555555
+}
+skinparam state {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+skinparam activity {
+  BackgroundColor #F4FAEE
+  BorderColor #4A7A2C
+}
+title Deployment diagram - where the software runs
+skinparam node {
+  BackgroundColor #FBFBFB
+  BorderColor #555555
+}
+skinparam artifact {
+  BackgroundColor #EEF3FA
+}
+
+node "Developer Mac\n<<device>>" as Dev {
+  node "macOS\n<<OS>>" {
+    node "JDK 21 + Maven\n<<execution environment>>" {
+      artifact "source code\n(git working copy)" as Src
+    }
+  }
+}
+
+node "GitHub\n<<cloud service>>" as GH {
+  artifact "repository\n(main, branches, tags)" as Repo
+  node "GitHub Actions runner\n<<virtual machine>>\nubuntu / windows / macos" as Runner {
+    node "Temurin JDK 21 + Maven\n<<execution environment>>" {
+      artifact "ci.yml / release.yml\n(mvn verify, jdeps, jpackage)" as Pipe
+    }
+  }
+  artifact "GitHub Release v1.0.0\n3 zip / tar.gz files" as Rel
+}
+
+node "Player's computer\n<<device>>" as PC {
+  node "Windows / macOS / Linux\n<<OS>>" {
+    node "PlantzVsZombiieFusion app\n<<execution environment>>\nbundled Java 21 runtime\n(java.base, java.desktop, jdk.unsupported)" as RT {
+      artifact "game.jar\n(our classes + JavaFX 21\n+ images, sounds, levels)" as Jar
+    }
+    artifact "progress.properties" as Save
+  }
+}
+
+Src - -> Repo : git push (HTTPS)
+Repo - -> Pipe : push / pull request / tag v*
+Pipe - -> Rel : publishes (on tag)
+Rel - -> PC : download (HTTPS)
+Jar - -> Save : load / autosave
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-1-24.04.4-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

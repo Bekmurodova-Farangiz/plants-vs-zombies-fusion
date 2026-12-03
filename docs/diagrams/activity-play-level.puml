@@ -1,0 +1,53 @@
+@startuml activity-play-level
+!include _style.iuml
+title Activity diagram - playing the campaign (UC-01, UC-02, UC-13)
+
+|Player|
+start
+:Click Day Mode or Night Mode;
+|Game|
+:Show the 5 levels of the track
+(locked ones are greyed out);
+|Player|
+:Click an unlocked level;
+repeat
+  |Game|
+  :Show "Choose your plants"
+  with the last choice;
+  |Player|
+  :Choose up to 10 plants, click Start;
+  |Game|
+  :Save the choice (loadout);
+  repeat
+    |Game|
+    :Start the match
+    (starting sun and water by difficulty);
+    fork
+      :Waves: 12 s preparation,
+      then the zombies come;
+    fork again
+      |Player|
+      :Place plants, fuse, collect water,
+      use the cage and the shovel;
+    end fork
+    |Game|
+    if (Result?) then (won)
+      :Show the win screen;
+      :Add coins, keep the best score,
+      unlock the next level;
+      :AutoSaver writes the save file
+      (within 5 s);
+    else (lost)
+      :Show the game-over screen;
+    endif
+    |Player|
+    :Click Restart, Next level
+    or Main menu;
+  repeat while (Restart?) is (yes)
+  -> no;
+  |Game|
+repeat while (Next level?\n(only after a win)) is (yes) not (Main menu)
+
+:Show the main menu;
+stop
+@enduml

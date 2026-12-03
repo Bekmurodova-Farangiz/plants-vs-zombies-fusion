@@ -143,6 +143,7 @@ src/test/java/pvz/              JUnit 5 tests (same packages as the classes they
 .github/workflows/ci.yml        continuous integration pipeline
 .github/workflows/release.yml   release pipeline (builds the downloads)
 CHANGELOG.md                    what changed in every version
+docs/                           software engineering documents (requirements, design, UML diagrams)
 ```
 
 ### Packages
@@ -245,6 +246,17 @@ drive a real match by hand with `board.update(seconds)` (no window, no waiting):
 
 `mvn verify` also writes a **coverage report** (JaCoCo) to `target/site/jacoco/index.html`;
 the CI keeps it as a downloadable artifact of every run.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Requirements](docs/requirements.md) | feasibility, user and system requirements, use case diagrams and descriptions, non-functional requirements, validation and traceability to the tests |
+| [Design](docs/design.md) | architecture (layers, MVC), UML package, component, class, object, sequence, state, activity and deployment diagrams, design patterns, SE principles, known limitations |
+| [Changelog](CHANGELOG.md) | what changed in every version |
+
+The diagrams are written in PlantUML (`docs/diagrams/*.puml`); the `.svg` / `.png`
+files next to them are the rendered pictures (`plantuml -tsvg docs/diagrams/*.puml`).
 
 ## Future Improvements
 

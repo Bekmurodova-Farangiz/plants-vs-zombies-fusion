@@ -1,0 +1,39 @@
+@startuml activity-wave-cycle
+!include _style.iuml
+title Activity diagram - waves of one match (SpawnController + WaveManager)
+
+start
+:wave = 1;
+:Wait the preparation time (12 s of game time);
+repeat
+  :notify onWaveStarted(wave, total);
+  repeat
+    :Pick a zombie type
+    (random, by the wave's mix);
+    if (night level, grave chance hit?) then (yes)
+      :Zombie rises from a grave;
+    else (no)
+      :Zombie enters at the right
+      edge of a random row;
+    endif
+    :Apply the difficulty
+    (health, speed);
+  backward:Wait the spawn interval;
+  repeat while (more zombies in this wave?) is (yes)
+  -> no;
+  :Wave finished spawning;
+  :Wait until no zombie
+  is left on the lawn;
+  note right
+    the match can end here as
+    LOST if a zombie reaches the house
+  end note
+  if (last wave?) then (yes)
+    :endGameAsWon();
+    stop
+  else (no)
+  endif
+  :wave = wave + 1;
+  backward:Wait the break (5 s);
+repeat while (next wave)
+@enduml

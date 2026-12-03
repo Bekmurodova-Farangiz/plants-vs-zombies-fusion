@@ -1,0 +1,59 @@
+@startuml sequence-game-step
+!include _style.iuml
+title Sequence diagram - one tick of the game loop (every 50 ms)
+autonumber
+
+participant ":Timeline" as TL
+participant ":GameLoop" as Loop
+participant ":GameBoard" as Board
+participant ":ResourceManager" as Res
+participant ":AbilityManager" as Ab
+participant ":SpawnController" as Spawn
+participant ":CombatSystem" as Combat
+participant ":CollectibleSystem" as Coll
+participant "listener\n:GameEventListener" as L
+participant ":BoardRenderer" as R
+
+TL -> Loop : key frame (50 ms)
+Loop -> Board : update(0.05)
+activate Board
+alt match RUNNING
+  Board -> Board : step()
+  activate Board
+  Board -> Res : update(0.05)
+  note right: plant cooldowns
+  Board -> Ab : update(0.05)
+  note right: cage cooldown
+  Board -> Spawn : update(0.05)
+  note right: wave countdown,\nnext zombie
+  Board -> Combat : updateZombies()
+  note right: walk, eat, special\nabilities, reach house?
+  Board -> Combat : updatePlants(0.05)
+  note right: shoot (only with a zombie\nin the lane), sun, water, bomb
+  Board -> Combat : updateBullets()
+  activate Combat
+  opt a pea kills a zombie
+    Combat -> Board : notifyListeners(onZombieKilled)
+    Board -> L : onZombieKilled(zombie)
+    note right: ScoreTracker adds points,\nSoundManager plays a sound
+  end
+  deactivate Combat
+  Board -> Coll : update()
+  note right: suns fly to the counter,\nwater drops evaporate
+  Board -> Spawn : startNextWaveIfCleared()
+  opt last wave over and no zombie left
+    Spawn -> Board : endGameAsWon()
+    Board -> L : onGameWon()
+  end
+  deactivate Board
+else PAUSED, WON or LOST
+  Board --> Loop : nothing happens
+end
+deactivate Board
+Loop -> R : render(0.05, or 0 if not running)
+activate R
+R -> Board : getPlantsSnapshot(), getZombiesSnapshot(),\ngetBullets(), getSuns(), getWaterDrops()
+R -> R : each SpriteLayer.sync(list)
+note right: add / remove / update sprites
+deactivate R
+@enduml

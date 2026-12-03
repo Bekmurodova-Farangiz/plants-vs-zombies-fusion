@@ -1,0 +1,44 @@
+@startuml state-zombie
+!include _style.iuml
+title State machine - a zombie (normal behaviour)
+
+[*] --> Alive : spawned by SpawnController\n/ applyStatMultipliers(difficulty)
+
+state Alive {
+  state Movement {
+    [*] --> Walking
+    Walking : do / x -= currentSpeed every tick
+    Eating : do / attack(plant) every tick
+    Trapped : cage closed,\ndoes not move or eat
+
+    Walking --> Eating : touches a plant\n[plant.blocksZombies()]
+    Eating --> Walking : plant destroyed /\nboard.removePlant(plant)
+    Walking --> Trapped : trapForSeconds(s)
+    Eating --> Trapped : trapForSeconds(s)
+    Trapped --> Walking : [trap time over]
+  }
+  --
+  state Speed {
+    [*] --> NormalSpeed
+    NormalSpeed --> Slowed : applySlow(0.5, s)\n(hit by an ice pea)
+    Slowed --> Slowed : applySlow(...) / timer restarts
+    Slowed --> NormalSpeed : [slow time over]
+  }
+}
+
+Alive --> Dead : [health <= 0]\n/ notify onZombieKilled
+Alive --> ReachedHouse : [x <= 0]\n/ board.endGameAsLost()
+Dead --> [*]
+ReachedHouse --> [*]
+
+note right of Alive
+  The two regions run in parallel:
+  a zombie can be eating AND slowed.
+  All timers count game time
+  (updateStatusEffects() every tick),
+  so a pause freezes them.
+  Variants: the Parasite infects the plant
+  and keeps walking; the Jumper jumps over
+  its first plant instead of eating it.
+end note
+@enduml

@@ -1,0 +1,18 @@
+@startuml state-bomb-plant
+!include _style.iuml
+title State machine - Bomb Plant
+
+[*] --> FuseBurning : placed\n(costs 150 sun)
+
+FuseBurning : do / fuseSecondsLeft -= 0.05
+FuseBurning : blocksZombies() = true
+Exploding : do / next explosion picture every 0.1 s
+Exploding : blocksZombies() = false
+Defused : never explodes
+
+FuseBurning --> Exploding : [fuse = 0 (after 2 s)]\n/ damageZombiesInArea(3 x 3, 150)
+Exploding --> Removed : [3 pictures shown]\n/ board.removePlant(this)
+FuseBurning --> Defused : infect()\n(touched by a Parasite)
+FuseBurning --> Removed : [health <= 0] (eaten)\nor dug up with the shovel
+Removed --> [*]
+@enduml

@@ -1,0 +1,128 @@
+@startuml class-plants
+!include _style.iuml
+title Class diagram - plants (model)
+hide empty members
+
+interface Damageable <<pvz.model.entity>> {
+  +takeDamage(damage: int)
+  +getHealth(): int
+  +isAlive(): boolean
+  +isDead(): boolean {default}
+}
+interface ResourceProducer <<pvz.model.entity>> {
+  +produce(board: GameBoard)
+  +getSecondsUntilNextProduction(): double
+}
+interface Explosive {
+  +isExploding(): boolean
+  +getExplosionFrame(): int
+  +getBlastArea(): BlastArea
+}
+
+abstract class Plant {
+  -type: PlantType
+  -health: int
+  -row: int
+  -col: int
+  -infected: boolean
+  -secondsSinceLastShot: double
+  -windUpSecondsLeft: double
+  -shotCount: int
+  +update(board: GameBoard, seconds: double) {final}
+  #onUpdate(board: GameBoard, seconds: double)
+  +tickShotTimer(seconds: double): boolean
+  #startWindUp(seconds: double)
+  #releaseShot(board: GameBoard)
+  +{abstract} act(board: GameBoard)
+  +{abstract} specialAbility(board: GameBoard)
+  +canFuseWith(type: PlantType): boolean
+  +fuse()
+  +getFusionLevel(): int
+  +infect()
+  #onInfected()
+  +blocksZombies(): boolean
+}
+
+class PeaShooter <<package-private>> {
+  +act(board)
+  #releaseShot(board)
+  +canFuseWith(type): boolean
+  +fuse()
+}
+class IcePlant <<package-private>> {
+  +act(board)
+  #releaseShot(board)
+}
+class Sunflower <<package-private>> {
+  #onUpdate(board, seconds)
+  +produce(board)
+  +canFuseWith(type): boolean
+  +fuse()
+}
+class WaterPlant <<package-private>> {
+  #onUpdate(board, seconds)
+  +produce(board)
+}
+class WallPlant <<package-private>>
+class BombPlant <<package-private>> {
+  -fuseSecondsLeft: double
+  -exploding: boolean
+  #onUpdate(board, seconds)
+  #onInfected()
+  +blocksZombies(): boolean
+}
+
+enum PlantType {
+  PEA_SHOOTER
+  WALL_PLANT
+  SUNFLOWER
+  WATER_PLANT
+  BOMB_PLANT
+  ICE_PLANT
+  --
+  -sunCost: int
+  -waterCost: int
+  -cooldown: double
+  -description: String
+}
+
+class PlantFactory <<final>> {
+  -{static} REGISTRY: Registry<PlantType, PlantCreator>
+  +{static} registerPlant(type, creator)
+  +{static} createPlant(type, row, col, board): Plant
+}
+class "Registry<K extends Enum<K>, T>" as Registry <<pvz.util>> {
+  +register(key: K, value: T)
+  +get(key: K): T
+  +contains(key: K): boolean
+}
+
+Damageable <|.. Plant
+Plant <|-- PeaShooter
+Plant <|-- IcePlant
+Plant <|-- Sunflower
+Plant <|-- WaterPlant
+Plant <|-- WallPlant
+Plant <|-- BombPlant
+ResourceProducer <|.. Sunflower
+ResourceProducer <|.. WaterPlant
+Explosive <|.. BombPlant
+Plant --> "1" PlantType : type
+PlantFactory ..> Plant : <<create>>
+PlantFactory *-- "1" Registry
+
+note right of Plant
+  Template Method: update(...) is final.
+  It releases a shot that is winding up,
+  then calls the hook onUpdate(...).
+  The subclasses only fill in the hooks
+  and the abstract act(...).
+end note
+note bottom of PlantFactory
+  Factory + generic Registry: a new plant =
+  a new subclass + an enum constant +
+  one registerPlant(...) line.
+  The subclasses are package-private:
+  other packages only see Plant.
+end note
+@enduml
